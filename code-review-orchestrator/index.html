@@ -38,6 +38,7 @@
             <li><a href="#story">ShiftLab #2</a></li>
             <li><a href="#isolation">Aislamiento posterior</a></li>
             <li><a href="#pr-review">Revisar una PR</a></li>
+            <li><a href="#compare-reviews">Comparar revisiones</a></li>
             <li><a href="#sources">Fuentes</a></li>
           </ul>
         </nav>
@@ -75,6 +76,12 @@
           <p>Inspecciona la propuesta y ajusta los archivos o los criterios. Con <code>preview</code> puedes ver en tu clon los textos y el diff entre el ancestro común y el candidato fijados, aunque la PR haya avanzado. Tú decides si autorizas el envío al revisor. <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v1.5.0/docs/revision-diff.md#planificar-desde-una-petición-en-castellano" hreflang="es">Guía de planificación</a> · <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/releases/tag/v1.5.0" hreflang="es">Versión v1.5.0</a>.</p>
           <p><strong>ShiftLab #3 · revisión real antes del merge.</strong> El informe tuvo cero hallazgos y sugirió comprobar qué ocurría si otro proceso creaba el destino durante la carga. Al reproducir ese caso, el exportador lanzó <code>FileExistsError</code> y conservó el archivo existente. La decisión de fusionar se mantuvo. <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/main/docs/evaluacion-review-diff.md#revisión-antes-del-merge-de-shiftlab-3">Comprobación sobre el candidato</a>.</p>
           <p><strong>Orquestador #42 · validación con revisor simulado.</strong> La vista previa consultó la PR en GitHub. Desde otro directorio se repitió el diff con los SHA fijados y se lanzó la revisión con un simulador. El informe se guardó con exactamente los materiales de la vista previa. <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/pull/42">Cambio revisado</a> · <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/pull/44">Prueba de repetición</a>.</p>
+        </section>
+        <section class="case-step" id="compare-reviews" aria-labelledby="compare-reviews-title">
+          <h2 id="compare-reviews-title">Comparar revisiones guardadas</h2>
+          <p>Después de v1.6.0, las PR #65 y #66 incorporaron a <code>main</code> la comparación sin conexión de dos revisiones guardadas. Si la correspondencia entre hallazgos es ambigua, puedes guardar una decisión justificada y volver a aplicarla a los mismos informes.</p>
+          <p><strong>Dos hallazgos en la misma línea.</strong> En la revisión independiente, dos hallazgos posteriores citaban la misma línea. La persona descartó una correspondencia y confirmó la otra. El hallazgo distinto siguió visible como novedad y el comparador devolvió el código 1. Así puedes resolver una duda al revisar una PR y seguir viendo el otro problema señalado en esa línea.</p>
+          <p>La demo del repositorio usa un ejemplo de parámetros renombrados. Al confirmar la pareja, el código de salida del comparador pasa de 2 a 0. <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/5615c01dd2dcab5d8873ff4c631563f803bf4a46/docs/comparar-revisiones.md#resolver-parejas-indeterminadas" hreflang="es">Guía y comando de la demo</a>.</p>
         </section>
         <aside class="case-sources" id="sources" aria-labelledby="sources-title">
           <h2 id="sources-title">Fuentes del caso</h2>
