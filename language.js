@@ -75,12 +75,12 @@
       "es": "Mis proyectos combinan Codex CLI, contexto versionado en Git, salidas estructuradas y evaluación independiente. Trabajo con criterios de aceptación, pruebas automatizadas y GitHub Actions para contrastar los cambios generados y conservar evidencia antes de su incorporación bajo supervisión humana."
     },
     "orchestrator.status": {
-      "en": "Latest stable release: v1.5.0",
-      "es": "Última versión estable: v1.5.0"
+      "en": "Latest stable release: v1.6.0",
+      "es": "Última versión estable: v1.6.0"
     },
     "orchestrator.summary": {
-      "en": "Describe in Spanish what you want reviewed in a pull request and inspect the proposed files and criteria before authorizing the code review.",
-      "es": "Describe en castellano qué quieres revisar en una pull request e inspecciona los archivos y criterios propuestos antes de autorizar la revisión."
+      "en": "Compare two local branches before opening a pull request. Inspect which eligible files the planner selected for review and which it left out.",
+      "es": "Compara dos ramas locales antes de abrir una PR. Inspecciona qué archivos elegibles seleccionó el planificador para la revisión y cuáles quedaron fuera."
     },
     "orchestrator.results": {
       "en": "Release scope, compatibility and validation:",
@@ -91,28 +91,28 @@
       "es": "La suite ordinaria usa agentes simulados. Un job de CI separado ejecuta pruebas Python en contenedores reales de Podman rootless."
     },
     "orchestrator.problem": {
-      "en": "What should the reviewer check in this pull request?",
-      "es": "¿Qué debería comprobar el revisor en esta PR?"
+      "en": "What should I review before opening a pull request?",
+      "es": "¿Qué conviene revisar antes de abrir una PR?"
     },
     "orchestrator.limits": {
       "en": "These results do not establish general reliability or measure an AI success rate.",
       "es": "Estos resultados no acreditan fiabilidad general ni miden una tasa de éxito de la IA."
     },
     "orchestrator.release": {
-      "en": "Release v1.5.0",
-      "es": "Versión v1.5.0"
+      "en": "Release v1.6.0",
+      "es": "Versión v1.6.0"
     },
     "orchestrator.ci": {
-      "en": "Merge CI · 945 ordinary tests passed",
-      "es": "CI del merge · 945 pruebas ordinarias correctas"
+      "en": "Earlier merge CI · 945 ordinary tests passed",
+      "es": "CI de un merge anterior · 945 pruebas ordinarias correctas"
     },
     "orchestrator.podmanCi": {
       "en": "PR #56 · 13/13 rootless Podman integrations",
       "es": "PR #56 · 13/13 integraciones con Podman rootless"
     },
     "orchestrator.versionResults": {
-      "en": "v1.5.0 notes & limits",
-      "es": "Notas y límites de v1.5.0"
+      "en": "v1.6.0 notes & limits",
+      "es": "Notas y límites de v1.6.0"
     },
     "orchestrator.technologies": {
       "en": "code-review-orchestrator technologies",
