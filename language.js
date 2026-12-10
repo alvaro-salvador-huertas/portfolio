@@ -75,12 +75,12 @@
       "es": "Mis proyectos combinan Codex CLI, contexto versionado en Git, salidas estructuradas y evaluación independiente. Trabajo con criterios de aceptación, pruebas automatizadas y GitHub Actions para contrastar los cambios generados y conservar evidencia antes de su incorporación bajo supervisión humana."
     },
     "orchestrator.status": {
-      "en": "Latest stable release: v1.6.0",
-      "es": "Última versión estable: v1.6.0"
+      "en": "Latest stable release: v1.7.0",
+      "es": "Última versión estable: v1.7.0"
     },
     "orchestrator.summary": {
-      "en": "Compare two local branches before opening a pull request. Inspect which eligible files the planner selected for review and which it left out.",
-      "es": "Compara dos ramas locales antes de abrir una PR. Inspecciona qué archivos elegibles seleccionó el planificador para la revisión y cuáles quedaron fuera."
+      "en": "Find saved reviews by file or commit, choose which came first, and compare the same pair again to see what changed.",
+      "es": "Encuentra revisiones guardadas por archivo o commit, elige cuál va primero y vuelve a comparar la misma pareja para ver qué cambió."
     },
     "orchestrator.results": {
       "en": "Release scope, compatibility and validation:",
@@ -91,16 +91,16 @@
       "es": "La suite ordinaria usa agentes simulados. Un job de CI separado ejecuta pruebas Python en contenedores reales de Podman rootless."
     },
     "orchestrator.problem": {
-      "en": "What should I review before opening a pull request?",
-      "es": "¿Qué conviene revisar antes de abrir una PR?"
+      "en": "How did a finding change between two reviews?",
+      "es": "¿Cómo cambió un hallazgo entre dos revisiones?"
     },
     "orchestrator.limits": {
       "en": "These results do not establish general reliability or measure an AI success rate.",
       "es": "Estos resultados no acreditan fiabilidad general ni miden una tasa de éxito de la IA."
     },
     "orchestrator.release": {
-      "en": "Release v1.6.0",
-      "es": "Versión v1.6.0"
+      "en": "Release v1.7.0",
+      "es": "Versión v1.7.0"
     },
     "orchestrator.ci": {
       "en": "Earlier merge CI · 945 ordinary tests passed",
@@ -111,8 +111,16 @@
       "es": "PR #56 · 13/13 integraciones con Podman rootless"
     },
     "orchestrator.versionResults": {
-      "en": "v1.6.0 notes & limits",
-      "es": "Notas y límites de v1.6.0"
+      "en": "v1.7.0 notes & limits",
+      "es": "Notas y límites de v1.7.0"
+    },
+    "orchestrator.versionResultsHref": {
+      "en": "https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v1.7.0/docs/release-notes-v1.7.0.md",
+      "es": "https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v1.7.0/docs/notas-v1.7.0.md"
+    },
+    "orchestrator.versionResultsLanguage": {
+      "en": "en",
+      "es": "es"
     },
     "orchestrator.technologies": {
       "en": "code-review-orchestrator technologies",
@@ -438,6 +446,7 @@
   const targets = [
     ['data-i18n', null],
     ['data-i18n-href', 'href'],
+    ['data-i18n-hreflang', 'hreflang'],
     ['data-i18n-aria-label', 'aria-label'],
     ['data-i18n-content', 'content'],
     ['data-i18n-alt', 'alt'],
