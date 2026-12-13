@@ -75,50 +75,30 @@
       "es": "Mis proyectos combinan Codex CLI, contexto versionado en Git, salidas estructuradas y evaluación independiente. Trabajo con criterios de aceptación, pruebas automatizadas y GitHub Actions para contrastar los cambios generados y conservar evidencia antes de su incorporación bajo supervisión humana."
     },
     "orchestrator.status": {
-      "en": "Latest stable release: v1.7.0",
-      "es": "Última versión estable: v1.7.0"
-    },
-    "orchestrator.summary": {
-      "en": "Find saved reviews by file or commit, choose which came first, and compare the same pair again to see what changed.",
-      "es": "Encuentra revisiones guardadas por archivo o commit, elige cuál va primero y vuelve a comparar la misma pareja para ver qué cambió."
-    },
-    "orchestrator.results": {
-      "en": "Release scope, compatibility and validation:",
-      "es": "Alcance, compatibilidad y validación de la versión:"
-    },
-    "orchestrator.tests": {
-      "en": "The ordinary suite uses simulated agents. A separate CI job runs Python tests in real rootless Podman containers.",
-      "es": "La suite ordinaria usa agentes simulados. Un job de CI separado ejecuta pruebas Python en contenedores reales de Podman rootless."
+      "en": "Stable release · v2.0.0",
+      "es": "Versión estable · v2.0.0"
     },
     "orchestrator.problem": {
-      "en": "How did a finding change between two reviews?",
-      "es": "¿Cómo cambió un hallazgo entre dos revisiones?"
+      "en": "How do I check a code change proposed by an AI agent?",
+      "es": "¿Cómo compruebo un cambio de código propuesto por un agente de IA?"
     },
-    "orchestrator.limits": {
-      "en": "These results do not establish general reliability or measure an AI success rate.",
-      "es": "Estos resultados no acreditan fiabilidad general ni miden una tasa de éxito de la IA."
+    "orchestrator.summary": {
+      "en": "I built a Python tool that runs independent tests in isolation, lets me inspect the diff before review and saves the evidence behind each decision.",
+      "es": "Creé una herramienta en Python que ejecuta pruebas independientes en un entorno aislado, me permite inspeccionar el diff antes de la revisión y guarda las evidencias de cada decisión."
     },
     "orchestrator.release": {
-      "en": "Release v1.7.0",
-      "es": "Versión v1.7.0"
+      "en": "Release v2.0.0",
+      "es": "Versión v2.0.0"
     },
-    "orchestrator.ci": {
-      "en": "Earlier merge CI · 945 ordinary tests passed",
-      "es": "CI de un merge anterior · 945 pruebas ordinarias correctas"
+    "orchestrator.research": {
+      "en": "Can a reviewer get every file they need with a limit of three? I evaluated file selection in three offline studies with 390 synthetic requests.",
+      "es": "¿Qué archivos debería ver el revisor si solo puede recibir tres? Evalué la selección de archivos en tres estudios sin conexión con 390 consultas sintéticas."
     },
-    "orchestrator.podmanCi": {
-      "en": "PR #56 · 13/13 rootless Podman integrations",
-      "es": "PR #56 · 13/13 integraciones con Podman rootless"
+    "orchestrator.evaluation": {
+      "en": "Explore the experiment",
+      "es": "Ver evaluación experimental"
     },
-    "orchestrator.versionResults": {
-      "en": "v1.7.0 notes & limits",
-      "es": "Notas y límites de v1.7.0"
-    },
-    "orchestrator.versionResultsHref": {
-      "en": "https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v1.7.0/docs/release-notes-v1.7.0.md",
-      "es": "https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v1.7.0/docs/notas-v1.7.0.md"
-    },
-    "orchestrator.versionResultsLanguage": {
+    "orchestrator.caseLanguage": {
       "en": "en",
       "es": "es"
     },
@@ -435,8 +415,8 @@
       "es": "Ver captura a tamaño completo"
     },
     "orchestrator.evidenceTitle": {
-      "en": "Evidence & limits",
-      "es": "Evidencia y límites"
+      "en": "Intelligent Review Scope",
+      "es": "Intelligent Review Scope"
     }
   };
   const storageKey = 'portfolio-language';
