@@ -11,12 +11,12 @@
       "es": "code-review-orchestrator/"
     },
     "page.title": {
-      "en": "Álvaro Salvador Huertas - AI Agents, Evals & Developer Tooling",
-      "es": "Álvaro Salvador Huertas - Agentes de IA, evaluación y herramientas de desarrollo"
+      "en": "Álvaro Salvador Huertas - Software Engineering & Applied AI",
+      "es": "Álvaro Salvador Huertas - Ingeniería de software e IA aplicada"
     },
     "page.description": {
-      "en": "Third-year Computer Engineering student at the University of Granada. I build Python tools for AI agent orchestration, evaluation and software quality.",
-      "es": "Estudiante de tercero de Ingeniería Informática en la Universidad de Granada. Desarrollo herramientas en Python para orquestación de agentes de IA, evaluación y calidad de software."
+      "en": "I’m a third-year Computer Engineering student at the University of Granada. I build developer tools and run reproducible experiments to evaluate AI systems.",
+      "es": "Estudio tercero de Ingeniería Informática en la Universidad de Granada. Desarrollo herramientas para programadores y evalúo sistemas de IA con experimentos reproducibles."
     },
     "skip": {
       "en": "Skip to content",
@@ -59,20 +59,20 @@
       "es": "Contacto"
     },
     "hero.description": {
-      "en": "I design tools to orchestrate AI agents and evaluate the software they generate.",
-      "es": "Diseño herramientas para orquestar agentes de IA y evaluar el software que generan."
+      "en": "I’m a third-year Computer Engineering student at the University of Granada. I build developer tools and run reproducible experiments to evaluate AI systems.",
+      "es": "Estudio tercero de Ingeniería Informática en la Universidad de Granada. Desarrollo herramientas para programadores y evalúo sistemas de IA con experimentos reproducibles."
     },
     "hero.projects": {
       "en": "View projects",
       "es": "Ver proyectos"
     },
     "about.intro": {
-      "en": "I’m a third-year Computer Engineering student at the University of Granada. I develop Python tools that integrate AI agents into workflows for querying documentation, planning, development and code review.",
-      "es": "Soy estudiante de tercero de Ingeniería Informática en la Universidad de Granada. Desarrollo herramientas en Python que integran agentes de IA en flujos de consulta documental, planificación, desarrollo y revisión de código."
+      "en": "I’m looking for a software engineering or applied AI internship where I can contribute to a team and learn from experienced engineers.",
+      "es": "Busco prácticas en ingeniería de software o IA aplicada para contribuir al trabajo de un equipo y aprender de ingenieros con experiencia."
     },
     "about.focus": {
-      "en": "My projects combine Codex CLI, context versioned in Git, structured outputs and independent evaluation. I use acceptance criteria, automated tests and GitHub Actions to check generated changes and retain evidence before integration under human supervision.",
-      "es": "Mis proyectos combinan Codex CLI, contexto versionado en Git, salidas estructuradas y evaluación independiente. Trabajo con criterios de aceptación, pruebas automatizadas y GitHub Actions para contrastar los cambios generados y conservar evidencia antes de su incorporación bajo supervisión humana."
+      "en": "I use Python to reproduce failures and independently test changes suggested by AI agents. In a code review experiment, I measured how often each method found every file the reviewer needed. The results didn’t justify adopting the new method.",
+      "es": "Uso Python para reproducir fallos y comprobar con pruebas independientes los cambios que proponen los agentes de IA. En un experimento de revisión de código, medí con qué frecuencia cada método encontraba todos los archivos necesarios. Los resultados no justificaban adoptar el nuevo método."
     },
     "orchestrator.status": {
       "en": "Stable release · v2.0.0",
@@ -207,52 +207,12 @@
       "es": "Uso Codex como apoyo para desarrollar estos proyectos. Reviso el código y compruebo cómo funciona."
     },
     "skills.title": {
-      "en": "Capabilities",
-      "es": "Capacidades"
+      "en": "Skills",
+      "es": "Competencias"
     },
     "skills.workspace": {
-      "en": "AI agents, evaluation & developer tooling",
-      "es": "Agentes de IA, evaluación y herramientas de desarrollo"
-    },
-    "skills.orchestration": {
-      "en": "Agent Orchestration",
-      "es": "Orquestación de agentes"
-    },
-    "skills.orchestrationDetail": {
-      "en": "Codex CLI integration and coordination of specialized agents in supervised planning, development and review workflows.",
-      "es": "Integración de Codex CLI y coordinación de agentes especializados en flujos supervisados de planificación, desarrollo y revisión."
-    },
-    "skills.evaluation": {
-      "en": "LLM & Agent Evaluation",
-      "es": "Evaluación de LLM y agentes"
-    },
-    "skills.evaluationDetail": {
-      "en": "Evaluation cases and criteria, answer and citation review, acceptance tests and failure analysis.",
-      "es": "Casos y criterios de evaluación, revisión de respuestas y citas, pruebas de aceptación y análisis de fallos."
-    },
-    "skills.context": {
-      "en": "Context Engineering",
-      "es": "Ingeniería de contexto"
-    },
-    "skills.contextDetail": {
-      "en": "Document context, Git-versioned references, separation of instructions from data and validation of structured outputs.",
-      "es": "Contexto documental, referencias versionadas en Git, separación de instrucciones y datos y validación de salidas estructuradas."
-    },
-    "skills.quality": {
-      "en": "Software Quality & CI",
-      "es": "Calidad de software y CI"
-    },
-    "skills.qualityDetail": {
-      "en": "Testing with unittest, acceptance and regression checks, pull request reviews and continuous integration with GitHub Actions.",
-      "es": "Pruebas con unittest, aceptación y regresión, revisión mediante pull requests e integración continua con GitHub Actions."
-    },
-    "skills.programming": {
-      "en": "Programming & Data",
-      "es": "Programación y datos"
-    },
-    "skills.programmingDetail": {
-      "en": "Python, C++, SQL and relational databases. Linux and Git throughout the development workflow.",
-      "es": "Python, C++, SQL y bases de datos relacionales. Linux y Git como herramientas transversales de desarrollo."
+      "en": "Explore the methods, code and results behind my projects.",
+      "es": "Consulta los métodos, el código y los resultados de mis proyectos."
     },
     "learning.title": {
       "en": "Currently learning",
@@ -417,6 +377,114 @@
     "orchestrator.evidenceTitle": {
       "en": "Intelligent Review Scope",
       "es": "Intelligent Review Scope"
+    },
+    "skills.reviewHref": {
+      "en": "code-review-orchestrator/en.html#pr-review",
+      "es": "code-review-orchestrator/#pr-review"
+    },
+    "skills.scopeHref": {
+      "en": "code-review-orchestrator/en.html#scope",
+      "es": "code-review-orchestrator/#scope"
+    },
+    "skills.failureHref": {
+      "en": "code-review-orchestrator/en.html#story",
+      "es": "code-review-orchestrator/#story"
+    },
+    "skills.isolationHref": {
+      "en": "code-review-orchestrator/en.html#isolation",
+      "es": "code-review-orchestrator/#isolation"
+    },
+    "skills.orchestration": {
+      "en": "AI Agent Orchestration",
+      "es": "Orquestación de agentes de IA"
+    },
+    "skills.orchestrationDetail": {
+      "en": "I use Codex CLI to coordinate development and review agents. An independent evaluator checks Python changes against acceptance tests. I decide whether to merge.",
+      "es": "Con Codex CLI coordino agentes de desarrollo y revisión. Un evaluador independiente ejecuta las pruebas de aceptación de los cambios en Python. Yo decido si los integro."
+    },
+    "skills.orchestrationLink1": {
+      "en": "Review workflow",
+      "es": "Flujo de revisión"
+    },
+    "skills.ml": {
+      "en": "Machine Learning & Evaluation",
+      "es": "Machine learning y evaluación"
+    },
+    "skills.mlDetail": {
+      "en": "I trained and compared five classifier configurations on handwritten digits, testing how noise and blur affected predictions. I kept training, validation and test data separate.",
+      "es": "Entrené y comparé cinco configuraciones de clasificación de dígitos manuscritos. Medí el efecto del ruido y el desenfoque. Separé los datos de entrenamiento, validación y prueba."
+    },
+    "skills.mlLink1": {
+      "en": "ShiftLab protocol (Spanish)",
+      "es": "Protocolo de ShiftLab"
+    },
+    "skills.mlLink2": {
+      "en": "Data leakage in Data Crime Scene (Spanish)",
+      "es": "Fugas en Data Crime Scene"
+    },
+    "skills.retrieval": {
+      "en": "Information Retrieval & Ranking",
+      "es": "Recuperación de información y ranking"
+    },
+    "skills.retrievalDetail": {
+      "en": "I compared BM25 with a supervised ranker on synthetic review requests. The public evaluator recomputes metrics from frozen predictions and labels for selections of up to three files.",
+      "es": "Comparé BM25 con un modelo de ranking supervisado en consultas sintéticas de revisión. El evaluador público recalcula métricas con predicciones y etiquetas congeladas, con un límite de tres archivos."
+    },
+    "skills.retrievalLink1": {
+      "en": "File selection results",
+      "es": "Selección de archivos"
+    },
+    "skills.retrievalLink2": {
+      "en": "Offline evaluation",
+      "es": "Evaluación sin conexión (inglés)"
+    },
+    "skills.statistics": {
+      "en": "Experimental Design & Statistics",
+      "es": "Diseño experimental y estadística"
+    },
+    "skills.statisticsDetail": {
+      "en": "I compared two selectors on the same requests, resampling whole project families to estimate uncertainty. I counted complete file sets separately from average recall.",
+      "es": "Comparé dos métodos de selección con las mismas consultas. Para estimar la incertidumbre, apliqué bootstrap por familias de proyectos. Medí por separado el recall medio y la proporción de selecciones completas."
+    },
+    "skills.statisticsLink1": {
+      "en": "Paired comparisons",
+      "es": "Comparaciones emparejadas (inglés)"
+    },
+    "skills.statisticsLink2": {
+      "en": "Error analysis",
+      "es": "Análisis de errores (inglés)"
+    },
+    "skills.quality": {
+      "en": "Software Engineering & CI",
+      "es": "Ingeniería de software e integración continua"
+    },
+    "skills.qualityDetail": {
+      "en": "I reproduced a partial export failure in ShiftLab and added a regression test. GitHub Actions runs the test suite on pull requests.",
+      "es": "Reproduje un fallo que dejaba una exportación incompleta en ShiftLab y añadí una prueba de regresión. GitHub Actions ejecuta las pruebas en cada pull request."
+    },
+    "skills.qualityLink1": {
+      "en": "ShiftLab export failure",
+      "es": "Fallo de exportación en ShiftLab"
+    },
+    "skills.qualityLink2": {
+      "en": "ShiftLab CI workflow",
+      "es": "CI de ShiftLab (inglés)"
+    },
+    "skills.programming": {
+      "en": "Programming & Systems",
+      "es": "Programación y sistemas"
+    },
+    "skills.programmingDetail": {
+      "en": "I build Python command-line tools on Linux and use Git to compare changes. My coursework covers C++, SQL and relational databases.",
+      "es": "Desarrollo herramientas de terminal en Python sobre Linux y uso Git para comparar cambios. En la carrera trabajo con C++, SQL y bases de datos relacionales."
+    },
+    "skills.programmingLink1": {
+      "en": "Python CLI source",
+      "es": "Código de la CLI en Python (inglés)"
+    },
+    "skills.programmingLink2": {
+      "en": "Python tests with rootless Podman",
+      "es": "Pruebas con Podman sin privilegios"
     }
   };
   const storageKey = 'portfolio-language';
@@ -464,7 +532,13 @@
   setLanguage(initialLanguage);
   buttons.forEach(button => button.addEventListener('click', () => {
     const language = button.dataset.language;
+    // Translated projects can move the Skills anchor. Preserve it only at arrival,
+    // allowing for subpixel rounding of the browser's scroll position.
+    const skills = document.querySelector('#skills:target');
+    const atStart = skills && Math.abs(skills.getBoundingClientRect().top -
+      parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)) <= 1;
     setLanguage(language);
+    if (atStart) skills.scrollIntoView({ block: 'start', behavior: 'instant' });
     try {
       window.localStorage.setItem(storageKey, language);
     } catch {

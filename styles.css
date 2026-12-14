@@ -101,7 +101,6 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 3px s
 .project-status { display: inline-block; margin-bottom: 1rem; padding: 0.2rem 0.65rem; border-radius: 3px; background: var(--wash); color: var(--muted); font-size: 0.75rem; }
 .project-problem { margin-bottom: 1rem; font-size: clamp(1.125rem, 1.6vw, 1.375rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.55; }
 .project-summary { font-size: 1rem; line-height: 1.75; color: var(--muted); }
-.featured-project .project-summary { color: var(--ink); font-size: 1.25rem; line-height: 1.65; letter-spacing: -0.025em; }
 .tech-list { display: flex; flex-wrap: wrap; gap: 0.4rem 1.15rem; margin-top: 1.25rem; font-size: 0.75rem; color: var(--muted); }
 .project-links { display: flex; flex-wrap: wrap; align-items: start; gap: 0.25rem 1.25rem; margin-top: 1.25rem; }
 .project-links li:first-child { flex-basis: 100%; }
@@ -166,11 +165,11 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 3px s
 .answer-points dd { font-size: 0.875rem; line-height: 1.55; }
 .answer-sources { max-width: none; margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.75rem; line-height: 1.6; }
 .answer-sources cite { font-family: var(--font-mono); font-style: normal; }
-.featured-project .git-join { height: 28px; }
-.featured-project .result-connector { height: 24px; }
-.featured-project .agent-core { padding-block: 0.625rem; }
-.featured-project .question-panel p, .featured-project .note-files { margin-top: 0.5rem; }
-.featured-project .answer-sources { margin-top: 0.75rem; }
+.git-docs-project .git-join { height: 28px; }
+.git-docs-project .result-connector { height: 24px; }
+.git-docs-project .agent-core { padding-block: 0.625rem; }
+.git-docs-project .question-panel p, .git-docs-project .note-files { margin-top: 0.5rem; }
+.git-docs-project .answer-sources { margin-top: 0.75rem; }
 
 /* Narrow figures become vertical, with a continuous side rail for the two
    independent Git inputs. Text stays full size; only the paths change. */
@@ -185,7 +184,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 3px s
   .answer-points { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
 }
 
-/* All five capability titles share one optical and typographic scale. */
+/* All capability titles share one optical and typographic scale. */
 .tool-workbench { container-type: inline-size; }
 .tool-bar { padding-bottom: 1.5rem; color: var(--muted); font-size: 0.875rem; }
 .tool-capabilities, .tool-support { display: contents; }
