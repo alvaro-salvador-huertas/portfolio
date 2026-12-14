@@ -207,8 +207,8 @@
       "es": "Uso Codex como apoyo para desarrollar estos proyectos. Reviso el código y compruebo cómo funciona."
     },
     "skills.title": {
-      "en": "Capabilities",
-      "es": "Capacidades"
+      "en": "Skills",
+      "es": "Competencias"
     },
     "skills.workspace": {
       "en": "Explore the methods, code and results behind my projects.",
@@ -427,7 +427,7 @@
       "es": "Recuperación de información y ranking"
     },
     "skills.retrievalDetail": {
-      "en": "I compared BM25 with a supervised ranker on synthetic review requests. The public evaluator checks three-file selections using frozen predictions and labels.",
+      "en": "I compared BM25 with a supervised ranker on synthetic review requests. The public evaluator recomputes metrics from frozen predictions and labels for selections of up to three files.",
       "es": "Comparé BM25 con un modelo de ranking supervisado en consultas sintéticas de revisión. El evaluador público recalcula métricas con predicciones y etiquetas congeladas, con un límite de tres archivos."
     },
     "skills.retrievalLink1": {
@@ -532,7 +532,13 @@
   setLanguage(initialLanguage);
   buttons.forEach(button => button.addEventListener('click', () => {
     const language = button.dataset.language;
+    // Translated projects can move the Skills anchor. Preserve it only at arrival,
+    // allowing for subpixel rounding of the browser's scroll position.
+    const skills = document.querySelector('#skills:target');
+    const atStart = skills && Math.abs(skills.getBoundingClientRect().top -
+      parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)) <= 1;
     setLanguage(language);
+    if (atStart) skills.scrollIntoView({ block: 'start', behavior: 'instant' });
     try {
       window.localStorage.setItem(storageKey, language);
     } catch {

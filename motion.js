@@ -489,7 +489,13 @@
     document.querySelectorAll('.project-screenshot').forEach(image => { image.style.transform = ''; });
   }
 
-  reduced.addEventListener('change', () => { if (reduced.matches) stop(); else start(); });
+  reduced.addEventListener('change', () => {
+    if (!reduced.matches) return start();
+    const focusedLink = metrics.capability?.inView ? capabilityViewport.querySelector('a:focus-visible') : null;
+    stop();
+    // Switching to the static rows changes the position of the focused evidence.
+    focusedLink?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  });
   window.addEventListener('afterprint', () => { if (!reduced.matches) start(); });
   try { start(); } catch { stop(); }
 })();

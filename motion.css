@@ -44,7 +44,8 @@
 }
 
 @media (min-width: 1000px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
-  .motion-ready .opening.hero-pinned { height: 180svh; }
+  /* Reserve the scroll range before the browser resolves a fragment on load. */
+  .motion-ready .opening { height: 180svh; }
   .motion-ready .hero-pinned .hero {
     position: sticky; top: var(--header-space, 6rem);
     height: calc(100svh - var(--header-space, 6rem)); min-height: 0;
