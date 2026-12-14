@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light">
     <meta name="theme-color" content="#173449">
-    <meta name="description" content="Cómo una revisión de code-review-orchestrator encontró una salida parcial en ShiftLab, se reprodujo el fallo y se verificó la corrección antes de incorporarla.">
-    <title>code-review-orchestrator · Caso técnico | Álvaro Salvador Huertas</title>
+    <meta name="description" content="Cómo compruebo cambios de agentes de IA con Python y Podman, y qué aprendí al evaluar la selección de archivos en 390 consultas sintéticas.">
+    <title>Code Review Orchestrator · Caso técnico | Álvaro Salvador Huertas</title>
     <link rel="alternate" hreflang="es" href="index.html">
     <link rel="alternate" hreflang="en" href="en.html">
     <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -31,71 +31,145 @@
         </div>
       </header>
       <div class="case-hero site-shell">
-        <h1 translate="no">code-review-<wbr>orchestrator</h1>
-        <p>Del fallo de exportación en ShiftLab a la revisión de una PR de GitHub.</p>
+        <h1 translate="no">Code Review Orchestrator</h1>
+        <p>¿Qué necesito comprobar antes de aceptar el código que propone un agente de IA?</p>
         <nav aria-label="Caso técnico">
           <ul class="case-index">
-            <li><a href="#story">ShiftLab #2</a></li>
-            <li><a href="#isolation">Aislamiento posterior</a></li>
-            <li><a href="#pr-review">Revisar una PR</a></li>
-            <li><a href="#compare-reviews">Comparar revisiones</a></li>
-            <li><a href="#sources">Fuentes</a></li>
+            <li><a href="#pr-review">Flujo de revisión</a></li>
+            <li><a href="#story">ShiftLab</a></li>
+            <li><a href="#scope">Experimento de IA</a></li>
+            <li><a href="#sources">Reproducir resultados</a></li>
           </ul>
         </nav>
       </div>
     </div>
     <main class="site-shell" id="main" tabindex="-1">
-      <article class="case-reading" id="story" aria-label="Casos de revisión de código">
-          <section class="case-step" aria-labelledby="step-1-title">
-            <h2 id="step-1-title">1. Regenerar sin reentrenar</h2>
-            <p>ShiftLab añadió <code>--from-results</code> para regenerar <code>results.json</code>, <code>cobertura-error.html</code> e <code>informe.txt</code> desde un JSON histórico. Debía conservar el umbral y los recuentos, sin reentrenar.</p>
-          </section>
-          <section class="case-step" aria-labelledby="step-2-title">
-            <h2 id="step-2-title">2. Revisar con criterios</h2>
-            <p><code>review_diff.py</code> evaluó el cambio con criterios explícitos. El revisor señaló un fallo concreto: un carácter Unicode inválido podía dejar una salida parcial. El hallazgo se trató como una hipótesis que había que reproducir.</p>
-          </section>
-          <section class="case-step" aria-labelledby="step-3-title">
-            <h2 id="step-3-title">3. Reproducir y corregir</h2>
-            <p>Se reprodujo el fallo. La corrección preparó y codificó los tres contenidos en UTF-8 <strong>antes de crear la carpeta de salida</strong>, evitando dejar archivos parciales por ese error. Se añadió una prueba de regresión.</p>
-          </section>
-          <section class="case-step" aria-labelledby="step-4-title">
-            <h2 id="step-4-title">4. Verificar e incorporar</h2>
-            <p>Pasaron <strong>61 pruebas de ShiftLab</strong>. La segunda revisión quedó sin hallazgos y la ejecución con el JSON histórico confirmó los tres archivos, el mismo umbral y los mismos recuentos. La PR se fusionó en <a href="https://github.com/alvaro-salvador-huertas/shift-lab/commit/5d3ad83ef20c7ad009cb2044b71dbd6c52fd3ddc"><code>5d3ad83</code></a>.</p>
-          </section>
-        <section class="case-step" id="isolation" aria-labelledby="isolation-title">
-          <h2 id="isolation-title">Después: aislar la evaluación</h2>
-            <p>El inventario dinámico y la evaluación iniciados desde <code>orchestrate_project.py</code> ejecutan código del proyecto: descubrir pruebas también puede importarlo.</p>
-            <p>La PR #27 aisló <code>inventory_base()</code> y <code>evaluate_flow()</code>, incluidas tareas configurables y entregas con varios archivos, en <strong>Podman rootless, sin red y con entradas de solo lectura</strong>. Las invocaciones directas de otros runners y los agentes quedan fuera de ese alcance.</p>
-            <p>Las cuotas por evaluación limitan resultados a 32 MiB y 1024 inodos; stdout y stderr, a 4 MiB cada uno. Si falla el aislamiento, el flujo se detiene sin ejecutar el candidato en el anfitrión.</p>
-            <p>Evidencia local de ese cambio: <strong>10 integraciones reales con Podman correctas</strong> y <strong>834 pruebas ordinarias correctas</strong> (otras 10 opt-in omitidas). Son evidencias separadas de las 61 de ShiftLab; la CI enlazada también terminó correctamente.</p>
-            <p><strong>La revisión de ShiftLab no usó este evaluador aislado.</strong> La incorporación de cambios sigue bajo decisión humana.</p>
-        </section>
-        <section class="case-step" id="pr-review" aria-labelledby="pr-review-title">
-          <h2 id="pr-review-title">Revisar una PR con v1.5.0</h2>
-          <p>Describe en castellano qué quieres comprobar. El planificador propone hasta tres archivos de Python, Java o C++ y los criterios para revisar sus cambios. Si pide una aclaración, puedes responder con <code>answer</code> y continuar sobre los mismos commits.</p>
-          <p>Inspecciona la propuesta y ajusta los archivos o los criterios. Con <code>preview</code> puedes ver en tu clon los textos y el diff entre el ancestro común y el candidato fijados, aunque la PR haya avanzado. Tú decides si autorizas el envío al revisor. <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v1.5.0/docs/revision-diff.md#planificar-desde-una-petición-en-castellano" hreflang="es">Guía de planificación</a> · <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/releases/tag/v1.5.0" hreflang="es">Versión v1.5.0</a>.</p>
-          <p><strong>ShiftLab #3 · revisión real antes del merge.</strong> El informe tuvo cero hallazgos y sugirió comprobar qué ocurría si otro proceso creaba el destino durante la carga. Al reproducir ese caso, el exportador lanzó <code>FileExistsError</code> y conservó el archivo existente. La decisión de fusionar se mantuvo. <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/main/docs/evaluacion-review-diff.md#revisión-antes-del-merge-de-shiftlab-3">Comprobación sobre el candidato</a>.</p>
-          <p><strong>Orquestador #42 · validación con revisor simulado.</strong> La vista previa consultó la PR en GitHub. Desde otro directorio se repitió el diff con los SHA fijados y se lanzó la revisión con un simulador. El informe se guardó con exactamente los materiales de la vista previa. <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/pull/42">Cambio revisado</a> · <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/pull/44">Prueba de repetición</a>.</p>
-        </section>
-        <section class="case-step" id="compare-reviews" aria-labelledby="compare-reviews-title">
-          <h2 id="compare-reviews-title">Comparar revisiones guardadas con v1.7.0</h2>
-          <p><strong>Ejemplo sintético.</strong> Busca en el inventario la ruta exacta <code>src/informe final.py</code>. <code>later</code> aparece primero. Elige <code>older</code> como revisión anterior y <code>later</code> como posterior, y guarda la pareja.</p>
-          <p>Al reabrir el plan, el comparador verifica las huellas de los informes y los roles guardados. El resultado muestra un hallazgo nuevo sobre el subtotal en la revisión posterior. <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v1.7.0/README.es.md#inicio-rápido-sin-credenciales" hreflang="es">Ejecutar la demo <code>--seleccion</code></a> · <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v1.7.0/docs/notas-v1.7.0.md" hreflang="es">Notas de v1.7.0</a>.</p>
-          <p>Después de v1.6.0, las PR #65 y #66 incorporaron a <code>main</code> la comparación sin conexión de dos revisiones guardadas. Si la correspondencia entre hallazgos es ambigua, puedes guardar una decisión justificada y volver a aplicarla a los mismos informes.</p>
-          <p><strong>Dos hallazgos en la misma línea.</strong> En la revisión independiente, dos hallazgos posteriores citaban la misma línea. La persona descartó una correspondencia y confirmó la otra. El hallazgo distinto siguió visible como novedad y el comparador devolvió el código 1. Así puedes resolver una duda al revisar una PR y seguir viendo el otro problema señalado en esa línea.</p>
-          <p>Otra demo usa un ejemplo de parámetros renombrados. Al confirmar la pareja, el código de salida del comparador pasa de 2 a 0. <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/5615c01dd2dcab5d8873ff4c631563f803bf4a46/docs/comparar-revisiones.md#resolver-parejas-indeterminadas" hreflang="es">Guía y comando de la demo</a>.</p>
-        </section>
-        <aside class="case-sources" id="sources" aria-labelledby="sources-title">
-          <h2 id="sources-title">Fuentes del caso</h2>
-          <ul>
-              <li><a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/pull/26">Herramienta de revisión · PR #26</a></li>
-              <li><a href="https://github.com/alvaro-salvador-huertas/shift-lab/pull/2">Cambio en ShiftLab · PR #2</a></li>
-              <li><a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/pull/27">Aislamiento y cuotas · PR #27</a></li>
-              <li><a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/43446261444">CI del cambio de aislamiento</a></li>
-          </ul>
-          <p>Las cifras describen esas verificaciones; no son una tasa general de acierto de la IA.</p>
-        </aside>
-      </article>
+      <section class="case-step split" id="pr-review" aria-labelledby="pr-review-title">
+        <div>
+          <p class="kicker">Python · v2.0.0</p>
+          <h2 id="pr-review-title">Separar la propuesta de la verificación</h2>
+          <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator">Ver repositorio ↗</a>
+        </div>
+        <div>
+          <p>Desarrollé esta herramienta con ayuda de IA para poder reconstruir por qué acepté un cambio. En una tarea de Python, un agente trabaja sobre una copia. Un evaluador independiente ejecuta las pruebas de aceptación. El revisor recibe el cambio y las evidencias guardadas. <strong>Yo decido si lo incorporo.</strong></p>
+          <h3>¿Qué va a ver el revisor?</h3>
+          <p>Para revisar una PR, describo en castellano qué quiero comprobar. El planificador propone hasta tres archivos de Python, Java o C++ y criterios explícitos. Puedo ajustar ambos e inspeccionar el código y el diff entre dos commits fijos, el ancestro común y el candidato, antes de autorizar la llamada al modelo. La revisión estática no ejecuta el código.</p>
+          <h3 id="isolation"><span id="isolation-title">El aislamiento empieza al buscar las pruebas</span></h3>
+          <p>Localizar las pruebas puede implicar importar el proyecto. Por eso, en el flujo de Python compatible, tanto la búsqueda como la evaluación se ejecutan en <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.0.0/docs/aislamiento-evaluador-python.md">Podman rootless</a>, sin red, con entradas de solo lectura y cuotas de salida. Si falla el aislamiento, el proceso se detiene. Los agentes y otros ejecutores independientes quedan fuera de ese entorno.</p>
+        </div>
+      </section>
+      <section class="case-step split" id="story" aria-labelledby="step-1-title">
+        <div>
+          <p class="kicker">ShiftLab · PR #2</p>
+          <h2 id="step-1-title">¿Tres archivos o una exportación a medias?</h2>
+          <a href="https://github.com/alvaro-salvador-huertas/shift-lab/pull/2">Ver el cambio ↗</a>
+        </div>
+        <div>
+          <p>En ShiftLab, la opción <code>--from-results</code> debía regenerar tres informes a partir de un JSON guardado, sin reentrenar ni alterar el umbral o los recuentos. Esta revisión fue anterior al evaluador aislado.</p>
+          <h3 id="step-2-title">Un hallazgo que había que reproducir</h3>
+          <p>El revisor señaló que un carácter Unicode no válido podía dejar la exportación a medias. Tras reproducir el fallo, la solución fue <strong>codificar las tres salidas en UTF-8 antes de crear el directorio</strong>.</p>
+          <p id="step-3-title">Una prueba de regresión cubrió el fallo. Pasaron las 61 pruebas de ShiftLab, la segunda revisión terminó sin hallazgos y el JSON histórico produjo los tres informes con el umbral y los recuentos originales. El cambio se integró en <a href="https://github.com/alvaro-salvador-huertas/shift-lab/commit/5d3ad83ef20c7ad009cb2044b71dbd6c52fd3ddc"><code>5d3ad83</code></a>.</p>
+          <h3 id="step-4-title">Una comprobación más antes del merge</h3>
+          <p>En la <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.0.0/docs/evaluacion-review-diff.md#revisión-antes-del-merge-de-shiftlab-3">PR #3 de ShiftLab</a>, el revisor no detectó problemas, pero sugirió una comprobación más. ¿Qué pasaría si apareciese el destino durante la carga? El asistente de IA probó ese caso sobre el commit candidato fijado. El exportador lanzó <code>FileExistsError</code> y conservó el archivo existente. Cuando pasó la CI, di el visto bueno al merge.</p>
+        </div>
+      </section>
+      <section class="case-step split" id="compare-reviews" aria-labelledby="compare-reviews-title">
+        <div>
+          <p class="kicker">Revisiones guardadas</p>
+          <h2 id="compare-reviews-title">¿Qué hallazgo es nuevo?</h2>
+        </div>
+        <div>
+          <p>En la <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/README.md#quick-start" hreflang="en">demo sin conexión</a>, el inventario ordena los informes sintéticos por nombre de directorio. Por eso, al buscar <code>src/informe final.py</code>, aparece <code>later</code> antes que <code>older</code>. Yo indico expresamente que <code>older</code> es la revisión anterior y <code>later</code> la posterior. Al reabrir la pareja, el comparador verifica ambas huellas y muestra un hallazgo nuevo sobre el subtotal.</p>
+          <p>Incluso puede haber dos hallazgos en la misma línea. En otra comparación, confirmar una coincidencia y descartar la otra permitió mantener visible el problema nuevo. Puedo guardar la decisión y el motivo para reutilizarlos con esos mismos informes.</p>
+        </div>
+      </section>
+      <section class="case-step" id="scope" aria-labelledby="scope-title">
+        <p class="kicker">Intelligent Review Scope · Evaluación experimental</p>
+        <h2 id="scope-title">¿Puede el sistema encontrar todos los archivos necesarios si solo puede proponer tres?</h2>
+        <p class="lead">Después de v2.0.0, estudié la selección de archivos con 390 consultas sintéticas. Cada estudio tenía su propio conjunto de evaluación. Las consultas positivas tenían un objetivo revisable y había que encontrar todos los archivos imprescindibles. En las negativas, lo adecuado era abstenerse.</p>
+        <div class="study-pair">
+          <div>
+            <h3>Recuperación · 84 consultas</h3>
+            <p>Con solo las rutas, TF-IDF encontró todos los archivos necesarios en <strong>21/60</strong> consultas positivas. Al incluir el código modificado, llegó a <strong>29/60</strong>. Una puntuación fija que combina señales del texto y del código (B5) alcanzó <strong>39/60</strong>. El modelo supervisado por pares igualó esa cifra.</p>
+          </div>
+          <div>
+            <h3>Cuándo responder · 162 consultas</h3>
+            <p>El ranking léxico (B5) situó todos los archivos necesarios entre los tres primeros en <strong>72/100</strong> consultas positivas. Las dos políticas respondieron a las mismas 62 de las 100 y se abstuvieron en las demás. Al filtrar esos tres archivos antes de enviarlos (C0), se entregaron <strong>38/100</strong> selecciones completas. Al enviar los tres (C2), se llegó a <strong>46/100</strong>.</p>
+            <p>Con la selección más amplia, los archivos adicionales en consultas positivas pasaron de 30 a 89. Ambas políticas respondieron a 21/62 consultas negativas.</p>
+          </div>
+        </div>
+        <div class="primary">
+          <h3>Cobertura funcional · 144 consultas</h3>
+          <p>De un máximo de ocho candidatos, el selector voraz elegía en cada paso el archivo que más aportaba, hasta reunir tres. La referencia elegida en desarrollo combina listas por turnos. Para las tareas que exigían tres archivos, el objetivo prerregistrado era superar su tasa de selecciones completas en diez puntos porcentuales.</p>
+          <p class="result">Ambos métodos resolvieron 2/48 tareas. No se alcanzó el objetivo.</p>
+          <p><strong>Mantuve el selector voraz en fase experimental.</strong> Los resultados no justificaban usarlo para elegir archivos en revisiones reales.</p>
+          <figure class="scope-figure">
+            <figcaption>Cada símbolo representa una de las 48 tareas que exigían tres archivos.</figcaption>
+            <div class="scope-grid">
+              <svg class="scope-map" viewBox="0 0 284 92" aria-hidden="true" focusable="false">
+                <defs>
+                  <g id="miss" fill="none" stroke="#526473" stroke-width="1.5">
+                    <rect x="1" y="1" width="18" height="18" rx="3"/>
+                    <path d="M5 15 15 5"/>
+                  </g>
+                  <g id="drop">
+                    <rect width="20" height="20" rx="3" fill="#245baa"/>
+                    <path d="M5 10H15" stroke="white" stroke-width="2"/>
+                  </g>
+                  <g id="hit">
+                    <circle cx="10" cy="10" r="10" fill="#16654f"/>
+                    <path d="m5 10 3 3 7-7" fill="none" stroke="white" stroke-width="2"/>
+                  </g>
+                  <g id="row-miss">
+                    <use href="#miss" x="0"/><use href="#miss" x="24"/><use href="#miss" x="48"/>
+                    <use href="#miss" x="72"/><use href="#miss" x="96"/><use href="#miss" x="120"/>
+                    <use href="#miss" x="144"/><use href="#miss" x="168"/><use href="#miss" x="192"/>
+                    <use href="#miss" x="216"/><use href="#miss" x="240"/><use href="#miss" x="264"/>
+                  </g>
+                  <g id="ten-drops">
+                    <use href="#drop" x="0"/><use href="#drop" x="24"/><use href="#drop" x="48"/>
+                    <use href="#drop" x="72"/><use href="#drop" x="96"/><use href="#drop" x="120"/>
+                    <use href="#drop" x="144"/><use href="#drop" x="168"/><use href="#drop" x="192"/>
+                    <use href="#drop" x="216"/>
+                  </g>
+                </defs>
+                <use href="#row-miss"/>
+                <use href="#row-miss" y="24"/>
+                <use href="#ten-drops" y="48"/><use href="#drop" x="240" y="48"/><use href="#drop" x="264" y="48"/>
+                <use href="#ten-drops" y="72"/><use href="#hit" x="240" y="72"/><use href="#hit" x="264" y="72"/>
+              </svg>
+              <ul>
+                <li><svg width="20" height="20" aria-hidden="true"><use href="#miss"/></svg><strong>24</strong> Faltaba al menos un archivo imprescindible entre los candidatos</li>
+                <li><svg width="20" height="20" aria-hidden="true"><use href="#drop"/></svg><strong>22</strong> El selector dejó fuera un archivo necesario</li>
+                <li><svg width="20" height="20" aria-hidden="true"><use href="#hit"/></svg><strong>2</strong> Selección completa</li>
+              </ul>
+            </div>
+            <p>En 24 tareas estaban los tres archivos entre los candidatos. Ese era el máximo posible para un selector perfecto (24/48). El selector voraz resolvió 2 y falló en las otras 22.</p>
+          </figure>
+          <h3>Cómo puede subir el recall y quedar incompleta la revisión</h3>
+          <p>Encontrar dos de tres archivos da un recall de dos tercios, pero al revisor le sigue faltando un archivo. En las 112 positivas, el selector voraz completó <strong>45/112</strong> frente a <strong>33/112</strong> de B5. El Recall@3 macro (la media por consulta) subió del 49,70 % al 60,57 % (+10,86 puntos porcentuales antes de redondear). Esta comparación secundaria usa otra referencia e incluye las tareas de uno y dos archivos.</p>
+          <h3>Un acierto con una pista engañosa</h3>
+          <p>Para <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/evals/review_scope/docs/findings.md" hreflang="en"><code>lib/Strands2.cpp</code></a>, el registro citaba el dígito 2 de un identificador generado artificialmente. La operación relevante era multiplicar por 90. El archivo era el correcto, pero esa pista no explicaba el cálculo.</p>
+          <p>Los nombres sintéticos pueden dar pistas accidentales. La evaluación humana sigue pendiente y queda por comprobar si los resultados se trasladan a repositorios reales.</p>
+        </div>
+      </section>
+      <section class="case-step split" id="sources" aria-labelledby="sources-title">
+        <div>
+          <p class="kicker">Python 3.12</p>
+          <h2 id="sources-title">Cómo probarlo en local</h2>
+        </div>
+        <div>
+          <h3>CLI estable · v2.0.0</h3>
+          <p>En v2.0.0, una única CLI con subcomandos sustituyó a los once scripts de la raíz. Las implementaciones se agrupan en paquetes Python. Para reproducir revisiones históricas se conservan el controlador original y sus dependencias. Desde la raíz de <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.0.0/docs/notas-v2.0.0.md">v2.0.0</a> se puede consultar una ejecución guardada.</p>
+          <pre><code>python3 -B -m code_review_orchestrator <span>inspect-run --run</span> <span>examples/inspect_run/aprobada</span> <span>--format json</span></code></pre>
+          <h3>Evaluación experimental · main tras la <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/pull/81">PR #81</a></h3>
+          <p>Desde la raíz de una copia de <code>main</code> que incluya el estudio, el evaluador recalcula las métricas con etiquetas y predicciones congeladas. Solo necesita la biblioteca estándar. Funciona sin conexión, credenciales ni descargas de modelos. El paquete público excluye los modelos originales, los generadores de datos y los barridos de parámetros. No entrena modelos ni genera predicciones.</p>
+          <pre><code>python3 -B -m evals.review_scope</code></pre>
+          <p class="proof"><a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/evals/review_scope/README.md" hreflang="en">Estudio y resultados</a> <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/evals/review_scope/docs/methodology.md" hreflang="en">Metodología</a></p>
+          <h3>Pruebas sobre el código integrado</h3>
+          <p>En <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/49138198810/job/151156758147">main</a> pasaron 1.076 pruebas, incluidas las 34 del evaluador. Las 13 integraciones que se omitieron allí pasaron en el <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/49135173139/job/151147161336">job de Podman rootless de la PR</a> sobre el mismo árbol Git.</p>
+        </div>
+      </section>
     </main>
     <footer class="site-footer site-shell case-footer">
       <span>Álvaro Salvador Huertas</span>

@@ -77,26 +77,23 @@
                     </header>
                     <div class="project-layout">
                       <div class="project-copy">
-                        <p class="project-status" data-i18n="orchestrator.status">Latest stable release: v1.7.0</p>
-                        <p class="project-problem" data-i18n="orchestrator.problem">How did a finding change between two reviews?</p>
-                        <p class="project-summary" data-i18n="orchestrator.summary">Find saved reviews by file or commit, choose which came first, and compare the same pair again to see what changed.</p>
+                        <p class="project-status" data-i18n="orchestrator.status">Stable release · v2.0.0</p>
+                        <p class="project-problem" data-i18n="orchestrator.problem">How do I check a code change proposed by an AI agent?</p>
+                        <p class="project-summary" data-i18n="orchestrator.summary">I built a Python tool that runs independent tests in isolation, lets me inspect the diff before review and saves the evidence behind each decision.</p>
                         <ul class="tech-list" aria-label="code-review-orchestrator technologies" data-i18n-aria-label="orchestrator.technologies">
                           <li>Python</li><li>Codex CLI</li><li>Podman rootless</li><li>unittest</li><li>JSON</li>
                         </ul>
                         <ul class="project-links" aria-label="code-review-orchestrator resources" data-i18n-aria-label="orchestrator.resources">
                           <li><a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator"><span data-i18n="repository">View repository</span> <span class="link-arrow" aria-hidden="true">↗</span></a></li>
-                          <li><a href="code-review-orchestrator/en.html" data-i18n-href="orchestrator.caseStudyHref"><span data-i18n="orchestrator.caseStudy">View case study</span> <span class="link-arrow" aria-hidden="true">↗</span></a></li>
-                          <li><a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/releases/tag/v1.7.0" hreflang="en"><span data-i18n="orchestrator.release">Release v1.7.0</span> <span class="link-arrow" aria-hidden="true">↗</span></a></li>
-                          <li><a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/47081812787/job/144167411158"><span data-i18n="orchestrator.ci">Earlier merge CI · 945 ordinary tests passed</span> <span class="link-arrow" aria-hidden="true">↗</span></a></li>
-                          <li><a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/46923251873/job/143610620972"><span data-i18n="orchestrator.podmanCi">PR #56 · 13/13 rootless Podman integrations</span> <span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                          <li><a href="code-review-orchestrator/en.html" data-i18n-href="orchestrator.caseStudyHref" hreflang="en" data-i18n-hreflang="orchestrator.caseLanguage"><span data-i18n="orchestrator.caseStudy">View case study</span> <span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                          <li><a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/releases/tag/v2.0.0" hreflang="en"><span data-i18n="orchestrator.release">Release v2.0.0</span> <span class="link-arrow" aria-hidden="true">↗</span></a></li>
                         </ul>
                       </div>
-                        <div class="orchestrator-evidence">
-                          <h4 data-i18n="orchestrator.evidenceTitle">Evidence &amp; limits</h4>
-                          <p data-i18n="orchestrator.tests">The ordinary suite uses simulated agents. A separate CI job runs Python tests in real rootless Podman containers.</p>
-                          <p><span data-i18n="orchestrator.results">Release scope, compatibility and validation:</span> <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v1.7.0/docs/release-notes-v1.7.0.md" hreflang="en" data-i18n-href="orchestrator.versionResultsHref" data-i18n-hreflang="orchestrator.versionResultsLanguage" data-i18n="orchestrator.versionResults">v1.7.0 notes &amp; limits</a>.</p>
-                          <p data-i18n="orchestrator.limits">These results do not establish general reliability or measure an AI success rate.</p>
-                        </div>
+                      <div class="orchestrator-evidence">
+                        <h4 translate="no" data-i18n="orchestrator.evidenceTitle">Intelligent Review Scope</h4>
+                        <p data-i18n="orchestrator.research">Can a reviewer get every file they need with a three-file limit? I evaluated file selection in three offline studies with 390 synthetic requests.</p>
+                        <p><a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/evals/review_scope/README.md" hreflang="en"><span data-i18n="orchestrator.evaluation">Explore the experiment</span> <span aria-hidden="true">↗</span></a></p>
+                      </div>
                       <figure class="project-visual orchestrator-visual" aria-labelledby="orchestrator-caption">
                         <figcaption id="orchestrator-caption" data-i18n="orchestrator.caption">Benchmark exercises: illustrative flow, not a recorded run.</figcaption>
                         <!-- Simplified benchmark workflow, not the JSON task or a replay of an observed execution.
