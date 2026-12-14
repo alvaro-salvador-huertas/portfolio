@@ -70,7 +70,7 @@
           <p>El revisor señaló que un carácter Unicode no válido podía dejar la exportación a medias. Tras reproducir el fallo, la solución fue <strong>codificar las tres salidas en UTF-8 antes de crear el directorio</strong>.</p>
           <p id="step-3-title">Una prueba de regresión cubrió el fallo. Pasaron las 61 pruebas de ShiftLab, la segunda revisión terminó sin hallazgos y el JSON histórico produjo los tres informes con el umbral y los recuentos originales. El cambio se integró en <a href="https://github.com/alvaro-salvador-huertas/shift-lab/commit/5d3ad83ef20c7ad009cb2044b71dbd6c52fd3ddc"><code>5d3ad83</code></a>.</p>
           <h3 id="step-4-title">Una comprobación más antes del merge</h3>
-          <p>En la <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.0.0/docs/evaluacion-review-diff.md#revisión-antes-del-merge-de-shiftlab-3">PR #3 de ShiftLab</a>, el informe no detectó problemas, pero planteó una pregunta útil. ¿Qué pasaría si apareciese el destino durante la carga? Al comprobarlo en el commit candidato, el exportador lanzó <code>FileExistsError</code> y conservó el archivo existente.</p>
+          <p>En la <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.0.0/docs/evaluacion-review-diff.md#revisión-antes-del-merge-de-shiftlab-3">PR #3 de ShiftLab</a>, el revisor no detectó problemas, pero sugirió una comprobación más. ¿Qué pasaría si apareciese el destino durante la carga? El asistente de IA probó ese caso sobre el commit candidato fijado. El exportador lanzó <code>FileExistsError</code> y conservó el archivo existente. Cuando pasó la CI, di el visto bueno al merge.</p>
         </div>
       </section>
       <section class="case-step split" id="compare-reviews" aria-labelledby="compare-reviews-title">
@@ -79,7 +79,7 @@
           <h2 id="compare-reviews-title">¿Qué hallazgo es nuevo?</h2>
         </div>
         <div>
-          <p>En la <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/README.md#quick-start" hreflang="en">demo sin conexión</a> con informes sintéticos, al buscar <code>src/informe final.py</code> aparece primero la revisión más reciente. Indico qué informe es anterior y cuál posterior. Al reabrir la pareja, el comparador verifica las huellas y muestra un hallazgo nuevo sobre el subtotal.</p>
+          <p>En la <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/README.md#quick-start" hreflang="en">demo sin conexión</a>, el inventario ordena los informes sintéticos por nombre de directorio. Por eso, al buscar <code>src/informe final.py</code>, aparece <code>later</code> antes que <code>older</code>. Yo indico expresamente que <code>older</code> es la revisión anterior y <code>later</code> la posterior. Al reabrir la pareja, el comparador verifica ambas huellas y muestra un hallazgo nuevo sobre el subtotal.</p>
           <p>Incluso puede haber dos hallazgos en la misma línea. En otra comparación, confirmar una coincidencia y descartar la otra permitió mantener visible el problema nuevo. Puedo guardar la decisión y el motivo para reutilizarlos con esos mismos informes.</p>
         </div>
       </section>
@@ -90,17 +90,19 @@
         <div class="study-pair">
           <div>
             <h3>Recuperación · 84 consultas</h3>
-            <p>Con solo las rutas, TF-IDF recuperó todos los archivos necesarios en <strong>21/60</strong> consultas positivas. Al añadir el contenido de los cambios, llegó a <strong>29/60</strong>. Tanto la puntuación léxica fija (B5) como el modelo supervisado por pares alcanzaron <strong>39/60</strong>. El aprendizaje no aportó una mejora en esta muestra.</p>
+            <p>Con solo las rutas, TF-IDF encontró todos los archivos necesarios en <strong>21/60</strong> consultas positivas. Al incluir el código modificado, llegó a <strong>29/60</strong>. Una puntuación fija que combina señales del texto y del código (B5) alcanzó <strong>39/60</strong>. El modelo supervisado por pares igualó esa cifra.</p>
           </div>
           <div>
             <h3>Cuándo responder · 162 consultas</h3>
-            <p>Las tres primeras posiciones de B5 cubrían <strong>72/100</strong> positivas. Dos políticas respondieron a las mismas consultas. Al recortar la lista (C0) se entregaron <strong>38/100</strong> selecciones completas. Al conservar los tres archivos (C2), <strong>46/100</strong>. Los archivos adicionales en positivas pasaron de 30 a 89. Ambas políticas respondieron a 21/62 negativas.</p>
+            <p>El ranking léxico (B5) situó todos los archivos necesarios entre los tres primeros en <strong>72/100</strong> consultas positivas. Las dos políticas respondieron a las mismas 62 de las 100 y se abstuvieron en las demás. Al filtrar esos tres archivos antes de enviarlos (C0), se entregaron <strong>38/100</strong> selecciones completas. Al enviar los tres (C2), se llegó a <strong>46/100</strong>.</p>
+            <p>Con la selección más amplia, los archivos adicionales en consultas positivas pasaron de 30 a 89. Ambas políticas respondieron a 21/62 consultas negativas.</p>
           </div>
         </div>
         <div class="primary">
           <h3>Cobertura funcional · 144 consultas</h3>
-          <p>De un máximo de ocho candidatos, el selector voraz elegía en cada paso el archivo que más aportaba, hasta reunir tres. En las tareas que exigían tres archivos, el objetivo prerregistrado era superar en diez puntos porcentuales a la referencia elegida en desarrollo, que combina listas por turnos.</p>
+          <p>De un máximo de ocho candidatos, el selector voraz elegía en cada paso el archivo que más aportaba, hasta reunir tres. La referencia elegida en desarrollo combina listas por turnos. Para las tareas que exigían tres archivos, el objetivo prerregistrado era superar su tasa de selecciones completas en diez puntos porcentuales.</p>
           <p class="result">Ambos métodos resolvieron 2/48 tareas. No se alcanzó el objetivo.</p>
+          <p><strong>Mantuve el selector voraz en fase experimental.</strong> Los resultados no justificaban usarlo para elegir archivos en revisiones reales.</p>
           <figure class="scope-figure">
             <figcaption>Cada símbolo representa una de las 48 tareas que exigían tres archivos.</figcaption>
             <div class="scope-grid">
@@ -148,7 +150,7 @@
           <p>Encontrar dos de tres archivos da un recall de dos tercios, pero al revisor le sigue faltando un archivo. En las 112 positivas, el selector voraz completó <strong>45/112</strong> frente a <strong>33/112</strong> de B5. El Recall@3 macro (la media por consulta) subió del 49,70 % al 60,57 % (+10,86 puntos porcentuales antes de redondear). Esta comparación secundaria usa otra referencia e incluye las tareas de uno y dos archivos.</p>
           <h3>Un acierto con una pista engañosa</h3>
           <p>Para <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/evals/review_scope/docs/findings.md" hreflang="en"><code>lib/Strands2.cpp</code></a>, el registro citaba el dígito 2 de un identificador generado artificialmente. La operación relevante era multiplicar por 90. El archivo era el correcto, pero esa pista no explicaba el cálculo.</p>
-          <p><strong>Decidí mantener el selector en fase experimental.</strong> La mejora en tareas más sencillas no se trasladó a las de tres archivos y los nombres sintéticos pueden dar pistas accidentales. La evaluación humana sigue pendiente y queda por comprobar si los resultados se trasladan a repositorios reales.</p>
+          <p>Los nombres sintéticos pueden dar pistas accidentales. La evaluación humana sigue pendiente y queda por comprobar si los resultados se trasladan a repositorios reales.</p>
         </div>
       </section>
       <section class="case-step split" id="sources" aria-labelledby="sources-title">
@@ -159,7 +161,7 @@
         <div>
           <h3>CLI estable · v2.0.0</h3>
           <p>En v2.0.0, una única CLI con subcomandos sustituyó a los once scripts de la raíz. Las implementaciones se agrupan en paquetes Python. Para reproducir revisiones históricas se conservan el controlador original y sus dependencias. Desde la raíz de <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.0.0/docs/notas-v2.0.0.md">v2.0.0</a> se puede consultar una ejecución guardada.</p>
-          <pre><code>python3 -B -m code_review_orchestrator inspect-run --run examples/inspect_run/aprobada --format json</code></pre>
+          <pre><code>python3 -B -m code_review_orchestrator <span>inspect-run --run</span> <span>examples/inspect_run/aprobada</span> <span>--format json</span></code></pre>
           <h3>Evaluación experimental · main tras la <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/pull/81">PR #81</a></h3>
           <p>Desde la raíz de una copia de <code>main</code> que incluya el estudio, el evaluador recalcula las métricas con etiquetas y predicciones congeladas. Solo necesita la biblioteca estándar. Funciona sin conexión, credenciales ni descargas de modelos. El paquete público excluye los modelos originales, los generadores de datos y los barridos de parámetros. No entrena modelos ni genera predicciones.</p>
           <pre><code>python3 -B -m evals.review_scope</code></pre>

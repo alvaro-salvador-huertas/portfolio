@@ -70,7 +70,7 @@
           <p>The reviewer flagged a case where an invalid Unicode character could leave a partial export. Once reproduced, the fix was to <strong>encode all three outputs as UTF-8 before creating the directory</strong>.</p>
           <p id="step-3-title">A regression test covered the failure. All 61 ShiftLab tests passed, the second review found no issues and the historical input produced all three reports with the original threshold and counts. The change landed in <a href="https://github.com/alvaro-salvador-huertas/shift-lab/commit/5d3ad83ef20c7ad009cb2044b71dbd6c52fd3ddc"><code>5d3ad83</code></a>.</p>
           <h3 id="step-4-title">One more check before merging</h3>
-          <p>In <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.0.0/docs/evaluacion-review-diff.md#revisión-antes-del-merge-de-shiftlab-3" hreflang="es">ShiftLab #3</a>, a report with zero findings still suggested a useful check. What if the destination appeared while the input was loading? On the pinned candidate, the exporter raised <code>FileExistsError</code> and preserved the existing file.</p>
+          <p>In <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.0.0/docs/evaluacion-review-diff.md#revisión-antes-del-merge-de-shiftlab-3" hreflang="es">ShiftLab #3</a>, the reviewer reported no findings but suggested one more check. What if the destination appeared while the input was loading? The AI assistant tested that scenario on the pinned candidate. The exporter raised <code>FileExistsError</code> and preserved the existing file. Once CI passed, I gave the go-ahead to merge.</p>
         </div>
       </section>
       <section class="case-step split" id="compare-reviews" aria-labelledby="compare-reviews-title">
@@ -79,7 +79,7 @@
           <h2 id="compare-reviews-title">Which finding is new?</h2>
         </div>
         <div>
-          <p>In the <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/README.md#quick-start">offline demo</a> with synthetic reports, searching for <code>src/informe final.py</code> lists the newest review first. I assign the earlier and later reports explicitly. Reopening the pair checks their fingerprints and shows a new finding about the subtotal.</p>
+          <p>In the <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/README.md#quick-start">offline demo</a>, the inventory sorts synthetic reports by directory name. For <code>src/informe final.py</code>, that puts <code>later</code> before <code>older</code>. I explicitly choose <code>older</code> as the earlier review and <code>later</code> as the later one. Reopening the pair verifies both fingerprints and reveals a new finding about the subtotal.</p>
           <p>Two findings can even point to the same line. In a separate comparison, confirming one match and ruling out the other kept the new issue visible. I can record that decision and its rationale and reuse it with the same reports.</p>
         </div>
       </section>
@@ -90,17 +90,19 @@
         <div class="study-pair">
           <div>
             <h3>Retrieval · 84 requests</h3>
-            <p>With file paths alone, TF-IDF found the complete set in <strong>21/60</strong> positive cases. Adding change content raised that to <strong>29/60</strong>. A fixed lexical score (B5) and a supervised pairwise ranker both reached <strong>39/60</strong>. Learning showed no further gain here.</p>
+            <p>Using file paths alone, TF-IDF found all required files for <strong>21/60</strong> positive requests. Including the changed code raised that to <strong>29/60</strong>. A fixed score combining text and code signals (B5) reached <strong>39/60</strong>. A supervised pairwise ranker matched that count.</p>
           </div>
           <div>
             <h3>When to answer · 162 requests</h3>
-            <p>B5’s top three covered <strong>72/100</strong> positives. Two policies answered the same requests. Trimming the list (C0) delivered <strong>38/100</strong> complete sets. Keeping all three files (C2) delivered <strong>46/100</strong>. Extra files on positives rose from 30 to 89. Both policies answered 21/62 negatives.</p>
+            <p>The lexical ranking (B5) put every required file in the top three for <strong>72/100</strong> positive requests. Both policies answered the same 62 out of 100 and abstained on the rest. Filtering those three files before sending them (C0) delivered <strong>38/100</strong> complete sets. Sending all three (C2) delivered <strong>46/100</strong>.</p>
+            <p>The wider selection increased extra files on positive requests from 30 to 89. Both policies answered 21/62 negative requests.</p>
           </div>
         </div>
         <div class="primary">
           <h3>Functional coverage · 144 requests</h3>
-          <p>The greedy selector chose up to three files from a pool of up to eight, adding the file that contributed most at each step. For tasks requiring three files, I preregistered a target. Greedy coverage had to improve complete selection by ten percentage points over the round-robin ranking chosen during development.</p>
+          <p>The greedy selector picked up to three files from a pool of up to eight, adding the file that contributed most at each step. The baseline chosen during development combined rankings in round-robin order. For tasks requiring three files, the preregistered goal was to beat its complete selection rate by ten percentage points.</p>
           <p class="result">Both methods completed 2/48 tasks. The target was missed.</p>
+          <p><strong>I kept the greedy selector experimental.</strong> The results didn’t justify using it to choose files for live reviews.</p>
           <figure class="scope-figure">
             <figcaption>Each symbol represents one of the 48 tasks that required three files.</figcaption>
             <div class="scope-grid">
@@ -148,7 +150,7 @@
           <p>Finding two of three files earns two thirds recall but leaves the reviewer one file short. Across all 112 positives, greedy coverage completed <strong>45/112</strong> versus <strong>33/112</strong> for B5. Macro Recall@3 (the average across requests) rose from 49.70% to 60.57% (+10.86 percentage points before rounding). This secondary comparison used a different baseline and included one- and two-file tasks.</p>
           <h3>A correct file for a weak reason</h3>
           <p>For <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/evals/review_scope/docs/findings.md"><code>lib/Strands2.cpp</code></a>, the archived trace cited the digit 2 in a generated identifier. The relevant operation was multiplication by 90. The file matched the label, but that clue didn’t explain the calculation.</p>
-          <p><strong>I kept the experimental selector out of the stable workflow.</strong> The gains on simpler tasks didn’t carry over to three-file requests, and synthetic names can give away clues. Human evaluation is pending. We don’t yet know how well the selector transfers to real repositories.</p>
+          <p>Synthetic names can give away clues. Human evaluation is still pending, and we don’t yet know how well the selector would work on real repositories.</p>
         </div>
       </section>
       <section class="case-step split" id="sources" aria-labelledby="sources-title">
@@ -159,7 +161,7 @@
         <div>
           <h3>Stable CLI · v2.0.0</h3>
           <p>In v2.0.0, a single CLI with subcommands replaced eleven root scripts. The implementations now live in Python packages. Frozen reviews can still use their archived controller and dependencies. From the root of <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.0.0/docs/release-notes-v2.0.0.md">v2.0.0</a>, inspect a saved run.</p>
-          <pre><code>python3 -B -m code_review_orchestrator inspect-run --run examples/inspect_run/aprobada --format json</code></pre>
+          <pre><code>python3 -B -m code_review_orchestrator <span>inspect-run --run</span> <span>examples/inspect_run/aprobada</span> <span>--format json</span></code></pre>
           <h3>Experimental evaluation · main after <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/pull/81">PR #81</a></h3>
           <p>From the root of <code>main</code> including the study, recalculate metrics from frozen labels and predictions using only the standard library. This runs offline without credentials or model downloads. The public package leaves out the original models, data generators and parameter sweeps. It never trains models or generates new predictions.</p>
           <pre><code>python3 -B -m evals.review_scope</code></pre>

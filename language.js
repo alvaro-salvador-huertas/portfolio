@@ -91,12 +91,12 @@
       "es": "Versión v2.0.0"
     },
     "orchestrator.research": {
-      "en": "Can a reviewer get every file they need with a limit of three? I evaluated file selection in three offline studies with 390 synthetic requests.",
-      "es": "¿Qué archivos debería ver el revisor si solo puede recibir tres? Evalué la selección de archivos en tres estudios sin conexión con 390 consultas sintéticas."
+      "en": "Can a reviewer get every file they need with a three-file limit? I evaluated file selection in three offline studies with 390 synthetic requests.",
+      "es": "¿Puede el revisor recibir todos los archivos que necesita si el límite es de tres? Evalué la selección de archivos en tres estudios sin conexión con 390 consultas sintéticas."
     },
     "orchestrator.evaluation": {
       "en": "Explore the experiment",
-      "es": "Ver evaluación experimental"
+      "es": "Ver experimento"
     },
     "orchestrator.caseLanguage": {
       "en": "en",

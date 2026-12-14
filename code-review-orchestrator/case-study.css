@@ -27,13 +27,17 @@
 }
 .orchestrator-case code { font: 0.9em var(--font-mono); }
 .orchestrator-case pre {
-  padding: 1.25rem;
+  padding: clamp(0.75rem, 3vw, 1.25rem);
+  overflow-x: auto;
+  overflow-wrap: normal;
   border-radius: 6px;
   background: var(--night);
   color: #f1f6fa;
   white-space: pre-wrap;
   font: 1rem/1.6 var(--font-mono);
 }
+/* Keep shell arguments intact while allowing visual breaks at spaces. */
+.orchestrator-case pre span { white-space: nowrap; }
 .orchestrator-case h3:first-child { margin-top: 0; }
 .proof { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
 #scope .lead { margin-top: 1.25rem; font-size: 1.125rem; }
