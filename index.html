@@ -5,14 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light">
     <meta name="theme-color" content="#173449">
-    <meta name="description" content="Third-year Computer Engineering student at the University of Granada. I build Python tools for AI agent orchestration, evaluation and software quality." data-i18n-content="page.description">
-    <title data-i18n="page.title">Álvaro Salvador Huertas - AI Agents, Evals &amp; Developer Tooling</title>
+    <meta name="description" content="I’m a third-year Computer Engineering student at the University of Granada. I build developer tools and run reproducible experiments to evaluate AI systems." data-i18n-content="page.description">
+    <title data-i18n="page.title">Álvaro Salvador Huertas - Software Engineering &amp; Applied AI</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="assets/fonts/manrope-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="styles.css">
-    <script src="language.js" defer></script>
-    <link rel="stylesheet" href="motion.css?v=20261120-capabilities">
-    <script src="motion.js?v=20261120-capabilities" defer></script>
+    <link rel="stylesheet" href="styles.css?v=20261214-profile">
+    <script src="language.js?v=20261214-profile" defer></script>
+    <link rel="stylesheet" href="motion.css?v=20261214-profile">
+    <script src="motion.js?v=20261214-profile" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
@@ -41,7 +41,7 @@
           <span class="hero-surname"><span class="name-mask"><span class="name-text">Salvador</span></span> <span class="name-mask"><span class="name-text">Huertas<span class="name-period" aria-hidden="true">.</span></span></span></span>
         </h1>
         <div class="hero-bottom">
-          <p class="hero-description" data-i18n="hero.description">I design tools to orchestrate AI agents and evaluate the software they generate.</p>
+          <p class="hero-description" data-i18n="hero.description">I’m a third-year Computer Engineering student at the University of Granada. I build developer tools and run reproducible experiments to evaluate AI systems.</p>
           <a class="project-cta" href="#projects"><span data-i18n="hero.projects">View projects</span><span class="link-arrow arrow-down" aria-hidden="true">↓</span></a>
         </div>
       </section>
@@ -55,8 +55,8 @@
             <span class="section-rule" aria-hidden="true"></span>
           </div>
           <div class="about-layout">
-            <p class="intro-lead" data-i18n="about.intro">I’m a third-year Computer Engineering student at the University of Granada. I develop Python tools that integrate AI agents into workflows for querying documentation, planning, development and code review.</p>
-            <p class="intro-copy" id="focus-title" data-i18n="about.focus">My projects combine Codex CLI, context versioned in Git, structured outputs and independent evaluation. I use acceptance criteria, automated tests and GitHub Actions to check generated changes and retain evidence before integration under human supervision.</p>
+            <p class="intro-lead" data-i18n="about.intro">I’m looking for a software engineering or applied AI internship where I can contribute to a team and learn from experienced engineers.</p>
+            <p class="intro-copy" id="focus-title" data-i18n="about.focus">I use Python to reproduce failures and independently test changes suggested by AI agents. In a code review experiment, I measured how often each method found every file the reviewer needed. The results didn’t justify adopting the new method.</p>
           </div>
         </div>
       </section>
@@ -131,7 +131,70 @@
                 </div>
 
                 <div class="project-slot">
-                  <article class="project project-window featured-project" aria-labelledby="git-docs-title">
+                  <article class="project project-window" aria-labelledby="data-crime-scene-title">
+                    <header class="project-bar">
+                      <h3 id="data-crime-scene-title" translate="no">Data Crime Scene</h3>
+                    </header>
+                    <div class="project-layout">
+                      <div class="project-copy">
+                        <p class="project-status" data-i18n="crime.status">Public code and demo</p>
+                        <p class="project-problem" data-i18n="crime.problem">An interactive machine learning lab for investigating data leakage and comparing evaluation procedures.</p>
+                        <p class="project-summary" data-i18n="crime.summary">Guided, Laboratory and Detective modes combine real training on synthetic data, eight case files with evidence and interventions, and reproducible JSON reports. The project puts experimental design, model evaluation and automated testing into practice.</p>
+                        <ul class="tech-list" aria-label="Data Crime Scene technologies" data-i18n-aria-label="crime.technologies">
+                          <li>Python</li><li>scikit-learn</li><li>Streamlit</li><li>Plotly</li>
+                        </ul>
+                        <ul class="project-links" aria-label="Data Crime Scene resources" data-i18n-aria-label="crime.resources">
+                          <li><a href="https://data-crime-scene-eghdf4uzpugjdkobrn4g3t.streamlit.app/" hreflang="es"><span data-i18n="crime.demo">Try demo</span> <span class="link-language" data-i18n="evaluation.language">(in Spanish)</span> <span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                          <li><a href="https://github.com/alvaro-salvador-huertas/data-crime-scene"><span data-i18n="crime.code">View code</span> <span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                          <li><a href="data-crime-scene/en.html" data-i18n-href="crime.caseStudyHref"><span data-i18n="crime.caseStudy">View case study</span> <span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                          <li><a href="https://github.com/alvaro-salvador-huertas/data-crime-scene/blob/e2651ab6686fa9358d2e135dc48be418c117e3e5/docs/metodologia.md" hreflang="es"><span data-i18n="crime.methodology">Methodology</span> <span class="link-language" data-i18n="evaluation.language">(in Spanish)</span> <span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                          <li><a href="https://github.com/alvaro-salvador-huertas/data-crime-scene/actions/runs/41821340440"><span data-i18n="crime.tests">276 automated tests</span> <span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                        </ul>
+                      </div>
+                      <figure class="project-visual" aria-labelledby="data-crime-scene-caption">
+                        <img class="project-screenshot" src="assets/projects/data-crime-scene-guided.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="Data Crime Scene’s Guided Mode: mode selector and initial case brief, with the prediction objective and timing. Interface in Spanish." data-i18n-alt="crime.imageAlt">
+                        <figcaption id="data-crime-scene-caption">
+                          <span data-i18n="crime.caption">Guided Mode · real application screenshot, before running the experiment.</span>
+                          <a class="screenshot-link" href="assets/projects/data-crime-scene-guided.webp" data-i18n="crime.imageLink">View full-size screenshot (in Spanish)</a>
+                        </figcaption>
+                      </figure>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="project-slot">
+                  <article class="project project-window" aria-labelledby="shiftlab-title">
+                    <header class="project-bar">
+                      <h3 id="shiftlab-title" translate="no">ShiftLab</h3>
+                    </header>
+                    <div class="project-layout">
+                      <div class="project-copy">
+                        <p class="project-status" data-i18n="shift.status">Public code · local application</p>
+                        <p class="project-problem" data-i18n="shift.problem">How do image classifiers behave when their inputs change?</p>
+                        <p class="project-summary" data-i18n="shift.summary">I built a robustness lab comparing five classifiers on handwritten digits under noise, blur and contrast changes, with and without training augmentation. It separates training, validation and test, and provides per-image predictions and reproducible JSON reports.</p>
+                        <p class="project-summary" data-i18n="shift.limits">A small benchmark with synthetic image corruptions; it does not establish production robustness or generalisation to unseen writers. The interface explores archived results without retraining.</p>
+                        <ul class="tech-list" aria-label="ShiftLab technologies" data-i18n-aria-label="shift.technologies">
+                          <li>Python</li><li>scikit-learn</li><li>Streamlit</li><li>Plotly</li>
+                        </ul>
+                        <ul class="project-links" aria-label="ShiftLab resources" data-i18n-aria-label="shift.resources">
+                          <li><a href="https://github.com/alvaro-salvador-huertas/shift-lab"><span data-i18n="shift.code">View code</span> <span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                          <li><a href="https://github.com/alvaro-salvador-huertas/shift-lab/blob/85a87ab440bcabff192d4656da7c78e13d70a4db/docs/protocolo.md" hreflang="es"><span data-i18n="shift.protocol">Protocol and data</span> <span class="link-language" data-i18n="evaluation.language">(in Spanish)</span> <span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                          <li><a href="https://github.com/alvaro-salvador-huertas/shift-lab/actions/runs/41904458938"><span data-i18n="shift.tests">42 automated tests</span> <span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                        </ul>
+                      </div>
+                      <figure class="project-visual" aria-labelledby="shiftlab-caption">
+                        <img class="project-screenshot" src="assets/projects/shiftlab-validation.png" width="1440" height="1000" loading="lazy" decoding="async" alt="ShiftLab validation screen comparing five classifiers on clean and noisy digit images. Interface in Spanish; these are development results, not the final test." data-i18n-alt="shift.imageAlt">
+                        <figcaption id="shiftlab-caption">
+                          <span data-i18n="shift.caption">Real validation screenshot, captured before the final test. Interface in Spanish.</span>
+                          <a class="screenshot-link" href="assets/projects/shiftlab-validation.png" data-i18n="shift.imageLink">View full-size screenshot</a>
+                        </figcaption>
+                      </figure>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="project-slot">
+                  <article class="project project-window git-docs-project" aria-labelledby="git-docs-title">
                     <header class="project-bar">
                       <h3 id="git-docs-title" translate="no">git-docs-agent</h3>
                     </header>
@@ -194,69 +257,6 @@
                     </div>
                   </article>
                 </div>
-
-                <div class="project-slot">
-                  <article class="project project-window" aria-labelledby="data-crime-scene-title">
-                    <header class="project-bar">
-                      <h3 id="data-crime-scene-title" translate="no">Data Crime Scene</h3>
-                    </header>
-                    <div class="project-layout">
-                      <div class="project-copy">
-                        <p class="project-status" data-i18n="crime.status">Public code and demo</p>
-                        <p class="project-problem" data-i18n="crime.problem">An interactive machine learning lab for investigating data leakage and comparing evaluation procedures.</p>
-                        <p class="project-summary" data-i18n="crime.summary">Guided, Laboratory and Detective modes combine real training on synthetic data, eight case files with evidence and interventions, and reproducible JSON reports. The project puts experimental design, model evaluation and automated testing into practice.</p>
-                        <ul class="tech-list" aria-label="Data Crime Scene technologies" data-i18n-aria-label="crime.technologies">
-                          <li>Python</li><li>scikit-learn</li><li>Streamlit</li><li>Plotly</li>
-                        </ul>
-                        <ul class="project-links" aria-label="Data Crime Scene resources" data-i18n-aria-label="crime.resources">
-                          <li><a href="https://data-crime-scene-eghdf4uzpugjdkobrn4g3t.streamlit.app/" hreflang="es"><span data-i18n="crime.demo">Try demo</span> <span class="link-language" data-i18n="evaluation.language">(in Spanish)</span> <span class="link-arrow" aria-hidden="true">↗</span></a></li>
-                          <li><a href="https://github.com/alvaro-salvador-huertas/data-crime-scene"><span data-i18n="crime.code">View code</span> <span class="link-arrow" aria-hidden="true">↗</span></a></li>
-                          <li><a href="data-crime-scene/en.html" data-i18n-href="crime.caseStudyHref"><span data-i18n="crime.caseStudy">View case study</span> <span class="link-arrow" aria-hidden="true">↗</span></a></li>
-                          <li><a href="https://github.com/alvaro-salvador-huertas/data-crime-scene/blob/e2651ab6686fa9358d2e135dc48be418c117e3e5/docs/metodologia.md" hreflang="es"><span data-i18n="crime.methodology">Methodology</span> <span class="link-language" data-i18n="evaluation.language">(in Spanish)</span> <span class="link-arrow" aria-hidden="true">↗</span></a></li>
-                          <li><a href="https://github.com/alvaro-salvador-huertas/data-crime-scene/actions/runs/41821340440"><span data-i18n="crime.tests">276 automated tests</span> <span class="link-arrow" aria-hidden="true">↗</span></a></li>
-                        </ul>
-                      </div>
-                      <figure class="project-visual" aria-labelledby="data-crime-scene-caption">
-                        <img class="project-screenshot" src="assets/projects/data-crime-scene-guided.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="Data Crime Scene’s Guided Mode: mode selector and initial case brief, with the prediction objective and timing. Interface in Spanish." data-i18n-alt="crime.imageAlt">
-                        <figcaption id="data-crime-scene-caption">
-                          <span data-i18n="crime.caption">Guided Mode · real application screenshot, before running the experiment.</span>
-                          <a class="screenshot-link" href="assets/projects/data-crime-scene-guided.webp" data-i18n="crime.imageLink">View full-size screenshot (in Spanish)</a>
-                        </figcaption>
-                      </figure>
-                    </div>
-                  </article>
-                </div>
-
-                <div class="project-slot">
-                  <article class="project project-window" aria-labelledby="shiftlab-title">
-                    <header class="project-bar">
-                      <h3 id="shiftlab-title" translate="no">ShiftLab</h3>
-                    </header>
-                    <div class="project-layout">
-                      <div class="project-copy">
-                        <p class="project-status" data-i18n="shift.status">Public code · local application</p>
-                        <p class="project-problem" data-i18n="shift.problem">How do image classifiers behave when their inputs change?</p>
-                        <p class="project-summary" data-i18n="shift.summary">I built a robustness lab comparing five classifiers on handwritten digits under noise, blur and contrast changes, with and without training augmentation. It separates training, validation and test, and provides per-image predictions and reproducible JSON reports.</p>
-                        <p class="project-summary" data-i18n="shift.limits">A small benchmark with synthetic image corruptions; it does not establish production robustness or generalisation to unseen writers. The interface explores archived results without retraining.</p>
-                        <ul class="tech-list" aria-label="ShiftLab technologies" data-i18n-aria-label="shift.technologies">
-                          <li>Python</li><li>scikit-learn</li><li>Streamlit</li><li>Plotly</li>
-                        </ul>
-                        <ul class="project-links" aria-label="ShiftLab resources" data-i18n-aria-label="shift.resources">
-                          <li><a href="https://github.com/alvaro-salvador-huertas/shift-lab"><span data-i18n="shift.code">View code</span> <span class="link-arrow" aria-hidden="true">↗</span></a></li>
-                          <li><a href="https://github.com/alvaro-salvador-huertas/shift-lab/blob/85a87ab440bcabff192d4656da7c78e13d70a4db/docs/protocolo.md" hreflang="es"><span data-i18n="shift.protocol">Protocol and data</span> <span class="link-language" data-i18n="evaluation.language">(in Spanish)</span> <span class="link-arrow" aria-hidden="true">↗</span></a></li>
-                          <li><a href="https://github.com/alvaro-salvador-huertas/shift-lab/actions/runs/41904458938"><span data-i18n="shift.tests">42 automated tests</span> <span class="link-arrow" aria-hidden="true">↗</span></a></li>
-                        </ul>
-                      </div>
-                      <figure class="project-visual" aria-labelledby="shiftlab-caption">
-                        <img class="project-screenshot" src="assets/projects/shiftlab-validation.png" width="1440" height="1000" loading="lazy" decoding="async" alt="ShiftLab validation screen comparing five classifiers on clean and noisy digit images. Interface in Spanish; these are development results, not the final test." data-i18n-alt="shift.imageAlt">
-                        <figcaption id="shiftlab-caption">
-                          <span data-i18n="shift.caption">Real validation screenshot, captured before the final test. Interface in Spanish.</span>
-                          <a class="screenshot-link" href="assets/projects/shiftlab-validation.png" data-i18n="shift.imageLink">View full-size screenshot</a>
-                        </figcaption>
-                      </figure>
-                    </div>
-                  </article>
-                </div>
               </div>
             </div>
           </div>
@@ -271,29 +271,74 @@
           <span class="section-rule" aria-hidden="true"></span>
         </div>
         <div class="skills-layout tool-workbench">
-          <div class="tool-bar"><span data-i18n="skills.workspace">AI agents, evaluation &amp; developer tooling</span></div>
+          <div class="tool-bar"><span data-i18n="skills.workspace">Explore the methods, code and results behind my projects.</span></div>
           <div class="tool-capabilities">
-            <article class="tool-group tool-primary">
+            <article class="tool-group">
               <img class="tool-icon" src="assets/vendor/tabler-icons/git-branch.svg" width="32" height="32" alt="">
-              <div><h3 data-i18n="skills.orchestration">Agent Orchestration</h3><p data-i18n="skills.orchestrationDetail">Codex CLI integration and coordination of specialized agents in supervised planning, development and review workflows.</p></div>
+              <div>
+                <h3 data-i18n="skills.orchestration">AI Agent Orchestration</h3>
+                <p data-i18n="skills.orchestrationDetail">I use Codex CLI to coordinate development and review agents. An independent evaluator checks Python changes against acceptance tests. I decide whether to merge.</p>
+                <div class="tool-evidence">
+                  <a href="code-review-orchestrator/en.html#pr-review" data-i18n-href="skills.reviewHref" hreflang="en" data-i18n-hreflang="orchestrator.caseLanguage"><span data-i18n="skills.orchestrationLink1">Review workflow</span>&nbsp;<span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
             </article>
-            <article class="tool-group tool-primary">
+            <article class="tool-group">
               <img class="tool-icon" src="assets/vendor/tabler-icons/brand-python.svg" width="32" height="32" alt="">
-              <div><h3 data-i18n="skills.evaluation">LLM &amp; Agent Evaluation</h3><p data-i18n="skills.evaluationDetail">Evaluation cases and criteria, answer and citation review, acceptance tests and failure analysis.</p></div>
+              <div>
+                <h3 data-i18n="skills.ml">Machine Learning &amp; Evaluation</h3>
+                <p data-i18n="skills.mlDetail">I trained and compared five classifier configurations on handwritten digits, testing how noise and blur affected predictions. I kept training, validation and test data separate.</p>
+                <div class="tool-evidence">
+                  <a href="https://github.com/alvaro-salvador-huertas/shift-lab/blob/85a87ab440bcabff192d4656da7c78e13d70a4db/docs/protocolo.md" hreflang="es"><span data-i18n="skills.mlLink1">ShiftLab protocol (Spanish)</span>&nbsp;<span aria-hidden="true">↗</span></a>
+                  <a href="https://github.com/alvaro-salvador-huertas/data-crime-scene/blob/e2651ab6686fa9358d2e135dc48be418c117e3e5/docs/metodologia.md" hreflang="es"><span data-i18n="skills.mlLink2">Data leakage in Data Crime Scene (Spanish)</span>&nbsp;<span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
+            </article>
+            <article class="tool-group">
+              <img class="tool-icon" src="assets/vendor/tabler-icons/database.svg" width="32" height="32" alt="">
+              <div>
+                <h3 data-i18n="skills.retrieval">Information Retrieval &amp; Ranking</h3>
+                <p data-i18n="skills.retrievalDetail">I compared BM25 with a supervised ranker on synthetic review requests. The public evaluator checks three-file selections using frozen predictions and labels.</p>
+                <div class="tool-evidence">
+                  <a href="code-review-orchestrator/en.html#scope" data-i18n-href="skills.scopeHref" hreflang="en" data-i18n-hreflang="orchestrator.caseLanguage"><span data-i18n="skills.retrievalLink1">File selection results</span>&nbsp;<span aria-hidden="true">↗</span></a>
+                  <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/evals/review_scope/README.md" hreflang="en"><span data-i18n="skills.retrievalLink2">Offline evaluation</span>&nbsp;<span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
             </article>
           </div>
           <div class="tool-support">
             <article class="tool-group">
-              <img class="tool-icon" src="assets/vendor/tabler-icons/database.svg" width="24" height="24" alt="">
-              <div><h3 data-i18n="skills.context">Context Engineering</h3><p data-i18n="skills.contextDetail">Document context, Git-versioned references, separation of instructions from data and validation of structured outputs.</p></div>
+              <img class="tool-icon" src="assets/intervals.svg" width="32" height="32" alt="">
+              <div>
+                <h3 data-i18n="skills.statistics">Experimental Design &amp; Statistics</h3>
+                <p data-i18n="skills.statisticsDetail">I compared two selectors on the same requests, resampling whole project families to estimate uncertainty. I counted complete file sets separately from average recall.</p>
+                <div class="tool-evidence">
+                  <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/evals/review_scope/docs/methodology.md" hreflang="en"><span data-i18n="skills.statisticsLink1">Paired comparisons</span>&nbsp;<span aria-hidden="true">↗</span></a>
+                  <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/evals/review_scope/docs/findings.md" hreflang="en"><span data-i18n="skills.statisticsLink2">Error analysis</span>&nbsp;<span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
             </article>
             <article class="tool-group">
-              <img class="tool-icon" src="assets/vendor/tabler-icons/git-branch.svg" width="24" height="24" alt="">
-              <div><h3 data-i18n="skills.quality">Software Quality &amp; CI</h3><p data-i18n="skills.qualityDetail">Testing with unittest, acceptance and regression checks, pull request reviews and continuous integration with GitHub Actions.</p></div>
+              <img class="tool-icon" src="assets/checks.svg" width="32" height="32" alt="">
+              <div>
+                <h3 data-i18n="skills.quality">Software Engineering &amp; CI</h3>
+                <p data-i18n="skills.qualityDetail">I reproduced a partial export failure in ShiftLab and added a regression test. GitHub Actions runs the test suite on pull requests.</p>
+                <div class="tool-evidence">
+                  <a href="code-review-orchestrator/en.html#story" data-i18n-href="skills.failureHref" hreflang="en" data-i18n-hreflang="orchestrator.caseLanguage"><span data-i18n="skills.qualityLink1">ShiftLab export failure</span>&nbsp;<span aria-hidden="true">↗</span></a>
+                  <a href="https://github.com/alvaro-salvador-huertas/shift-lab/blob/9787bc65b060488f5c731cf941dec83d31db95eb/.github/workflows/ci.yml" hreflang="en"><span data-i18n="skills.qualityLink2">ShiftLab CI workflow</span>&nbsp;<span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
             </article>
             <article class="tool-group">
-              <img class="tool-icon" src="assets/vendor/tabler-icons/brand-cpp.svg" width="24" height="24" alt="">
-              <div><h3 data-i18n="skills.programming">Programming &amp; Data</h3><p data-i18n="skills.programmingDetail">Python, C++, SQL and relational databases. Linux and Git throughout the development workflow.</p></div>
+              <img class="tool-icon" src="assets/vendor/tabler-icons/brand-cpp.svg" width="32" height="32" alt="">
+              <div>
+                <h3 data-i18n="skills.programming">Programming &amp; Systems</h3>
+                <p data-i18n="skills.programmingDetail">I build Python command-line tools on Linux and use Git to compare changes. My coursework covers C++, SQL and relational databases.</p>
+                <div class="tool-evidence">
+                  <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/code_review_orchestrator/__main__.py" hreflang="en"><span data-i18n="skills.programmingLink1">Python CLI source</span>&nbsp;<span aria-hidden="true">↗</span></a>
+                  <a href="code-review-orchestrator/en.html#isolation" data-i18n-href="skills.isolationHref" hreflang="en" data-i18n-hreflang="orchestrator.caseLanguage"><span data-i18n="skills.programmingLink2">Python tests with rootless Podman</span>&nbsp;<span aria-hidden="true">↗</span></a>
+                </div>
+              </div>
             </article>
           </div>
           <div class="tool-notes">

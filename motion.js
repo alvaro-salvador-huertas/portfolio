@@ -149,22 +149,23 @@
         parts[0]?.before(art);
         art.append(...parts);
       }
-      project.style.setProperty('--project-accent', ['#245baa', '#39776b', '#76589a', '#a35c35'][index]);
+      project.style.setProperty('--project-accent', ['#245baa', '#76589a', '#a35c35', '#39776b'][index]);
     });
     document.querySelector('.project-stack')?.before(projectNav);
   }
 
   function measure() {
+    const previous = activeCapability;
+    const focused = capabilityCards.findIndex(card => card.contains(document.activeElement));
+    const old = metrics.capability;
     const headerSpace = header.getBoundingClientRect().height + (innerWidth < 768 ? 24 : 40);
     root.style.setProperty('--header-space', headerSpace + 'px');
     const dockHeight = projectNav.offsetHeight;
     const projectOffset = headerSpace + (innerWidth >= 1000 ? dockHeight + 28 : 16);
     root.style.setProperty('--project-offset', projectOffset + 'px');
     opening.classList.toggle('hero-pinned', wide.matches);
-    // Measure the intrinsic stage before reserving scroll distance.
     skills.classList.toggle('capabilities-pinned', wide.matches);
-    capabilityScene.style.height = '';
-    capabilityTrack.style.transform = '';
+    // Keep the existing scroll range until the new stage height is known.
     const stageHeight = capabilityStage.offsetHeight;
     const canPin = wide.matches && stageHeight + headerSpace + 40 <= innerHeight;
     skills.classList.toggle('capabilities-pinned', canPin);
@@ -177,6 +178,9 @@
     if (canPin) {
       capabilityViewport.scrollLeft = 0;
       capabilityScene.style.height = (stageHeight + lead + distance + tail) + 'px';
+    } else {
+      capabilityScene.style.height = '';
+      capabilityTrack.style.transform = '';
     }
     syncCapabilityLabels();
     activeCapability = -1;
@@ -191,6 +195,8 @@
         height: project.offsetHeight,
       };
     });
+    const sceneTop = capabilityScene.getBoundingClientRect().top + scrollY;
+    const start = sceneTop - stageTop + lead;
     metrics = {
       maxScroll: Math.max(1, root.scrollHeight - innerHeight),
       heroStart: opening.getBoundingClientRect().top + scrollY,
@@ -200,11 +206,26 @@
         pinned: canPin,
         travel,
         distance,
-        start: capabilityScene.getBoundingClientRect().top + scrollY - stageTop + lead,
+        enter: sceneTop - innerHeight + capabilityViewport.offsetTop,
+        // Once the stage releases, keep scrolling into Contact even during a language change.
+        leave: canPin ? start + distance + tail : sceneTop + stageHeight - headerSpace - capabilityFooter.offsetHeight,
+        start,
       },
       projects: projectMetrics,
     };
     needsMeasure = false;
+    // Keep the selected card through reflow without pulling readers back from Contact.
+    const changed = old && (canPin !== old.pinned || travel !== old.travel ||
+      (canPin && old.start !== metrics.capability.start));
+    if (changed && old.inView && previous >= 0) {
+      const index = focused >= 0 ? focused : previous;
+      if (!canPin || focused >= 0 || index > 0) {
+        goToCapability(index, 'instant');
+      }
+      if (!canPin && focused >= 0) {
+        document.activeElement.scrollIntoView({block: 'nearest', inline: 'nearest', behavior: 'instant'});
+      }
+    }
   }
 
   function render() {
@@ -228,6 +249,7 @@
       : clamp(capabilityViewport.scrollLeft / Math.max(1, capability.travel));
     if (capability.pinned) capabilityTrack.style.transform =
       'translate3d(' + (-capabilityPosition * capability.travel).toFixed(3) + 'px, 0, 0)';
+    capability.inView = y > capability.enter && y < capability.leave;
     updateCapability(capabilityPosition);
     let current = 0;
     metrics.projects.forEach((project, index) => {
@@ -339,15 +361,21 @@
     capabilityButtons.forEach((button, current) => button.setAttribute('aria-pressed', String(current === index)));
   }
 
-  function goToCapability(index) {
+  function goToCapability(index, behavior = 'smooth') {
     const position = clamp(index, 0, capabilityCards.length - 1) / (capabilityCards.length - 1);
     const capability = metrics.capability;
     if (!capability) return;
-    if (capability.pinned) window.scrollTo({top: capability.start + position * capability.distance, behavior: 'smooth'});
-    else capabilityViewport.scrollTo({left: position * capability.travel, behavior: 'smooth'});
+    if (capability.pinned) window.scrollTo({top: capability.start + position * capability.distance, behavior});
+    else {
+      const card = capabilityCards[clamp(index, 0, capabilityCards.length - 1)];
+      const left = card.offsetLeft - capabilityCards[0].offsetLeft +
+        (card.offsetWidth - capabilityTrack.clientWidth) / 2;
+      capabilityViewport.scrollTo({left, behavior});
+    }
   }
 
   function capabilityKeyboard(event) {
+    if (event.target !== capabilityViewport) return;
     const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
     if (!keys.includes(event.key)) return;
     event.preventDefault();
@@ -373,6 +401,19 @@
     on(document, 'keydown', event => { if (event.key === 'Escape') settle(); });
     on(document, 'focusin', settle);
     on(capabilityViewport, 'keydown', capabilityKeyboard);
+    // Browser focus scrolling cannot reveal a link behind a transformed, clipped track.
+    on(capabilityViewport, 'focusin', event => {
+      const index = capabilityCards.indexOf(event.target.closest('.tool-group'));
+      if (index < 0 || !event.target.matches(':focus-visible')) return;
+      requestAnimationFrame(() => {
+        if (!enabled || document.activeElement !== event.target) return;
+        goToCapability(index, 'instant');
+        if (!metrics.capability?.pinned) {
+          event.target.scrollIntoView({block: 'nearest', inline: 'nearest', behavior: 'instant'});
+        }
+        schedule();
+      });
+    });
     on(capabilityViewport, 'scroll', () => schedule(), {passive: true});
     capabilityButtons.forEach((button, index) => on(button, 'click', () => goToCapability(index)));
     on(hero, 'pointermove', event => {
@@ -437,6 +478,7 @@
     if (capabilityScene) capabilityScene.style.height = '';
     if (capabilityTrack) capabilityTrack.style.transform = '';
     capabilityViewport?.removeAttribute('tabindex');
+    metrics = {};
     capabilityCards.forEach(card => card.classList.remove('capability-active'));
 
     if (heroFrame) heroFrame.style.transform = '';
