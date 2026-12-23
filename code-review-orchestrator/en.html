@@ -13,7 +13,7 @@
     <link rel="preload" href="../assets/fonts/manrope-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../styles.css">
     <link rel="stylesheet" href="../data-crime-scene/case-study.css">
-    <link rel="stylesheet" href="case-study.css">
+    <link rel="stylesheet" href="case-study.css?v=20261223-cro">
     <script src="case-study.js" defer></script>
   </head>
   <body class="case-page orchestrator-case">
@@ -32,13 +32,14 @@
       </header>
       <div class="case-hero site-shell">
         <h1 translate="no">Code Review Orchestrator</h1>
-        <p>What do I need to check before accepting a code change from an AI agent?</p>
+        <p>If I asked an AI to review my last change, what would it see? What would it miss?</p>
         <nav aria-label="Case study">
           <ul class="case-index">
-            <li><a href="#pr-review">Review workflow</a></li>
+            <li><a href="#pr-review">Local demo</a></li>
+            <li><a href="#evidence">Excluded files</a></li>
             <li><a href="#story">ShiftLab</a></li>
             <li><a href="#scope">AI experiment</a></li>
-            <li><a href="#sources">Reproduce results</a></li>
+            <li><a href="#sources">Tests and results</a></li>
           </ul>
         </nav>
       </div>
@@ -46,16 +47,55 @@
     <main class="site-shell" id="main" tabindex="-1">
       <section class="case-step split" id="pr-review" aria-labelledby="pr-review-title">
         <div>
-          <p class="kicker">Python · v2.0.0</p>
-          <h2 id="pr-review-title">Separate the proposal from the checks</h2>
-          <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator">View repository ↗</a>
+          <p class="kicker">Python 3.12 · Git · v2.2.0</p>
+          <h2 id="pr-review-title">The subtotal starts at 0 instead of 1. Is that a bug?</h2>
+          <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/releases/tag/v2.2.0">Download v2.2.0 ↗</a>
+          <p>The patch confirms the change. To judge it, I need the calculation rule. I designed this tool with help from ChatGPT and Codex to check what evidence I have before requesting a review.</p>
         </div>
         <div>
-          <p>I built this tool with AI assistance so I could trace a merge decision back to the code, tests and review. For a Python task, a developer agent works on a copy. An independent evaluator runs the acceptance tests. The reviewer gets the change and the recorded evidence. <strong>I decide whether to merge.</strong></p>
-          <h3>What will the reviewer see?</h3>
-          <p>For a pull request, I describe what to check in Spanish. The planner suggests up to three Python, Java or C++ files and explicit criteria. I can edit both, then inspect the source and diff between the pinned common ancestor and candidate before authorizing a model call. The static review never runs the candidate.</p>
+          <figure class="local-patch">
+            <figcaption>Actual excerpt from the synthetic demo</figcaption>
+            <pre><code>./cro demo</code></pre>
+            <pre lang="es"><code>Extracto del parche · src/informe final.py
+<span class="removed">  | -subtotal = 1</span>
+<span class="added">  | +subtotal = 0</span></code></pre>
+          </figure>
+          <p>Run the command in the extracted folder. If the file isn’t executable, use <code>python3 cro demo</code>. It works offline without credentials. Output is in Spanish.</p>
+        </div>
+        <div>
+          <h3>Two choices in your own repository</h3>
+          <pre class="preview-command"><code>./cro preview "../my project"</code></pre>
+        </div>
+        <div>
+          <p>Use the root of your Git working tree. The CLI compares the last commit with its first parent and leaves out uncommitted edits. Both commits must be available locally. In a terminal, pick one to three files and enter a question.</p>
+          <p><strong>Full file versions may contain private data.</strong> Press <code>d</code> for details, <code>g</code> to save or <code>s</code> to stop. None of these actions shares code, runs it or calls a model.</p>
+        </div>
+      </section>
+      <section class="case-step split" id="evidence" aria-labelledby="evidence-title">
+        <div>
+          <p class="kicker">Review scope · <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/pull/85">PR #85</a></p>
+          <h2 id="evidence-title">Five files, one eligible</h2>
+          <figure class="file-scope">
+            <div aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <figcaption>1 eligible · 3 over 24 KiB per version · 1 excluded by file type</figcaption>
+          </figure>
+        </div>
+        <div>
+          <p>With <code>plan_pr_review.py</code>, I could check how exclusions appeared. Were they correct? That required <code>review_diff.py</code>, the classifier itself. It exceeded the size limit, as did two test files. The Markdown guide was also excluded.</p>
+          <p>I would narrow the question to presentation or inspect the classifier separately. <strong>A valid preview can still be incomplete.</strong></p>
+        </div>
+      </section>
+      <section class="case-step split" aria-labelledby="checks-title">
+        <div>
+          <p class="kicker">Architecture</p>
+          <h2 id="checks-title">Keeping review and execution separate</h2>
+          <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.2.0/README.md">Read the guide and explore the code ↗</a>
+        </div>
+        <div>
+          <h3>AI-assisted review</h3>
+          <p>In the advanced workflow I can authorize a planner to suggest files and criteria. I check both versions and the patch before I authorize a separate call to the reviewer. Git IDs pin the code. SHA-256 fingerprints help detect changes to saved materials.</p>
           <h3 id="isolation"><span id="isolation-title">Even test discovery can run code</span></h3>
-          <p>Discovering tests can import the project. That’s why the supported Python workflow runs both discovery and evaluation in <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.0.0/docs/aislamiento-evaluador-python.md" hreflang="es">rootless Podman</a>, with networking disabled, read-only inputs and output quotas. If isolation fails, the run stops. This boundary excludes agents and other standalone runners.</p>
+          <p>For a Python task, an agent works on a copy. The independent evaluator may import code during test discovery, so I isolate both discovery and execution with <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.2.0/docs/aislamiento-evaluador-python.md" hreflang="es">rootless Podman</a>, read-only inputs, output quotas and no external network. If isolation fails, the workflow stops. Agents run outside this boundary. I decide whether to merge.</p>
         </div>
       </section>
       <section class="case-step split" id="story" aria-labelledby="step-1-title">
@@ -79,7 +119,7 @@
           <h2 id="compare-reviews-title">Which finding is new?</h2>
         </div>
         <div>
-          <p>In the <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/README.md#quick-start">offline demo</a>, the inventory sorts synthetic reports by directory name. For <code>src/informe final.py</code>, that puts <code>later</code> before <code>older</code>. I explicitly choose <code>older</code> as the earlier review and <code>later</code> as the later one. Reopening the pair verifies both fingerprints and reveals a new finding about the subtotal.</p>
+          <p>In the <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/README.md#quick-start">comparison demo</a>, the inventory sorts synthetic reports by directory name. For <code>src/informe final.py</code>, that puts <code>later</code> before <code>older</code>. I explicitly choose <code>older</code> as the earlier review and <code>later</code> as the later one. Reopening the pair verifies both fingerprints and reveals a new finding about the subtotal.</p>
           <p>Two findings can even point to the same line. In a separate comparison, confirming one match and ruling out the other kept the new issue visible. I can record that decision and its rationale and reuse it with the same reports.</p>
         </div>
       </section>
@@ -156,18 +196,19 @@
       <section class="case-step split" id="sources" aria-labelledby="sources-title">
         <div>
           <p class="kicker">Python 3.12</p>
-          <h2 id="sources-title">Try it locally</h2>
+          <h2 id="sources-title">Tests and results</h2>
         </div>
         <div>
-          <h3>Stable CLI · v2.0.0</h3>
-          <p>In v2.0.0, a single CLI with subcommands replaced eleven root scripts. The implementations now live in Python packages. Frozen reviews can still use their archived controller and dependencies. From the root of <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.0.0/docs/release-notes-v2.0.0.md">v2.0.0</a>, inspect a saved run.</p>
+          <h3>Advanced CLI since v2.0.0</h3>
+          <p><a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.2.0/docs/release-notes-v2.0.0.md">v2.0.0</a> consolidated eleven scripts into one CLI. It’s still available in v2.2.0. From the extracted source directory, inspect an archived synthetic run.</p>
           <pre><code>python3 -B -m code_review_orchestrator <span>inspect-run --run</span> <span>examples/inspect_run/aprobada</span> <span>--format json</span></code></pre>
-          <h3>Experimental evaluation · main after <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/pull/81">PR #81</a></h3>
-          <p>From the root of <code>main</code> including the study, recalculate metrics from frozen labels and predictions using only the standard library. This runs offline without credentials or model downloads. The public package leaves out the original models, data generators and parameter sweeps. It never trains models or generates new predictions.</p>
+          <h3>Experimental evaluation · <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/pull/81">PR #81</a></h3>
+          <p>From the same directory, recalculate metrics from frozen labels and predictions using only the standard library. This runs offline without credentials or model downloads. The public package leaves out the original models, data generators and parameter sweeps. It never trains models or generates new predictions.</p>
           <pre><code>python3 -B -m evals.review_scope</code></pre>
           <p class="proof"><a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/evals/review_scope/README.md">Study and results</a> <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/evals/review_scope/docs/methodology.md">Methodology</a></p>
-          <h3>Checks on the integrated tree</h3>
-          <p>On <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/49138198810/job/151156758147">main</a>, 1,076 tests passed, including 34 evaluator tests. The 13 integrations skipped there all passed in the <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/49135173139/job/151147161336">PR’s rootless Podman job</a> on the same Git tree.</p>
+          <h3>Verifying v2.2.0</h3>
+          <p>On <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/51369181801">main</a>, the suite discovered 1,119 tests. It passed 1,106 and skipped 13 integrations. All 13 passed separately with rootless Podman in <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/51366868034">PR #90</a> on the same Git tree.</p>
+          <p>I kept the sequential runner. A <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.2.0/docs/engineering/test-suite-performance/README.md">parallel prototype</a> ran faster locally, but regrouping tests hid a cleanup failure.</p>
         </div>
       </section>
     </main>

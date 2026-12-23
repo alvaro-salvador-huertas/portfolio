@@ -13,7 +13,7 @@
     <link rel="preload" href="../assets/fonts/manrope-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../styles.css">
     <link rel="stylesheet" href="../data-crime-scene/case-study.css">
-    <link rel="stylesheet" href="case-study.css">
+    <link rel="stylesheet" href="case-study.css?v=20261223-cro">
     <script src="case-study.js" defer></script>
   </head>
   <body class="case-page orchestrator-case">
@@ -32,13 +32,14 @@
       </header>
       <div class="case-hero site-shell">
         <h1 translate="no">Code Review Orchestrator</h1>
-        <p>¿Qué necesito comprobar antes de aceptar el código que propone un agente de IA?</p>
+        <p>¿Qué código vería la IA si le pidiera revisar mi último cambio? ¿Qué quedaría fuera?</p>
         <nav aria-label="Caso técnico">
           <ul class="case-index">
-            <li><a href="#pr-review">Flujo de revisión</a></li>
+            <li><a href="#pr-review">Demo local</a></li>
+            <li><a href="#evidence">Archivos excluidos</a></li>
             <li><a href="#story">ShiftLab</a></li>
             <li><a href="#scope">Experimento de IA</a></li>
-            <li><a href="#sources">Reproducir resultados</a></li>
+            <li><a href="#sources">Pruebas y resultados</a></li>
           </ul>
         </nav>
       </div>
@@ -46,16 +47,55 @@
     <main class="site-shell" id="main" tabindex="-1">
       <section class="case-step split" id="pr-review" aria-labelledby="pr-review-title">
         <div>
-          <p class="kicker">Python · v2.0.0</p>
-          <h2 id="pr-review-title">Separar la propuesta de la verificación</h2>
-          <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator">Ver repositorio ↗</a>
+          <p class="kicker">Python 3.12 · Git · v2.2.0</p>
+          <h2 id="pr-review-title">El subtotal pasa de 1 a 0. ¿Es un error?</h2>
+          <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/releases/tag/v2.2.0">Descargar v2.2.0 ↗</a>
+          <p>El parche confirma el cambio. Para juzgarlo me falta la regla de cálculo. Diseñé esta herramienta con ayuda de ChatGPT y Codex para comprobar qué evidencia tengo antes de pedir una revisión.</p>
         </div>
         <div>
-          <p>Desarrollé esta herramienta con ayuda de IA para poder reconstruir por qué acepté un cambio. En una tarea de Python, un agente trabaja sobre una copia. Un evaluador independiente ejecuta las pruebas de aceptación. El revisor recibe el cambio y las evidencias guardadas. <strong>Yo decido si lo incorporo.</strong></p>
-          <h3>¿Qué va a ver el revisor?</h3>
-          <p>Para revisar una PR, describo en castellano qué quiero comprobar. El planificador propone hasta tres archivos de Python, Java o C++ y criterios explícitos. Puedo ajustar ambos e inspeccionar el código y el diff entre dos commits fijos, el ancestro común y el candidato, antes de autorizar la llamada al modelo. La revisión estática no ejecuta el código.</p>
+          <figure class="local-patch">
+            <figcaption>Extracto real de la demo sintética</figcaption>
+            <pre><code>./cro demo</code></pre>
+            <pre lang="es"><code>Extracto del parche · src/informe final.py
+<span class="removed">  | -subtotal = 1</span>
+<span class="added">  | +subtotal = 0</span></code></pre>
+          </figure>
+          <p>Ejecuta la orden desde la carpeta extraída. Si el archivo no es ejecutable, usa <code>python3 cro demo</code>. Funciona sin conexión ni credenciales.</p>
+        </div>
+        <div>
+          <h3>En tu repositorio, dos decisiones</h3>
+          <pre class="preview-command"><code>./cro preview "../mi proyecto"</code></pre>
+        </div>
+        <div>
+          <p>Indica la raíz de tu repositorio Git. La CLI compara el último commit con su primer padre y omite los cambios sin confirmar. Necesitas ambos commits en local. En la terminal elige de uno a tres archivos y escribe una pregunta.</p>
+          <p><strong>Las versiones completas pueden contener datos privados.</strong> Lee el detalle con <code>d</code>, guarda la vista con <code>g</code> o sal con <code>s</code>. Ninguna de estas acciones envía código, lo ejecuta ni llama a un modelo.</p>
+        </div>
+      </section>
+      <section class="case-step split" id="evidence" aria-labelledby="evidence-title">
+        <div>
+          <p class="kicker">Alcance de revisión · <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/pull/85">PR #85</a></p>
+          <h2 id="evidence-title">Cinco archivos, uno elegible</h2>
+          <figure class="file-scope">
+            <div aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <figcaption>1 elegible · 3 superan los 24 KiB por versión · 1 excluido por extensión</figcaption>
+          </figure>
+        </div>
+        <div>
+          <p>Con <code>plan_pr_review.py</code> podía revisar cómo se mostraban las exclusiones. ¿Eran correctas? Para responder necesitaba <code>review_diff.py</code>, el propio clasificador. Tanto ese archivo como dos pruebas superaban el límite. La guía en Markdown también quedó fuera.</p>
+          <p>En ese caso limitaría la pregunta a la presentación o buscaría el clasificador por separado. <strong>Una vista válida puede ser insuficiente.</strong></p>
+        </div>
+      </section>
+      <section class="case-step split" aria-labelledby="checks-title">
+        <div>
+          <p class="kicker">Arquitectura</p>
+          <h2 id="checks-title">Separar la revisión de la ejecución</h2>
+          <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.2.0/README.es.md">Ver la guía y el código ↗</a>
+        </div>
+        <div>
+          <h3>Revisión asistida por IA</h3>
+          <p>En el flujo avanzado puedo autorizar a un planificador para que proponga archivos y criterios. Antes de autorizar al revisor compruebo las versiones y el parche. Los identificadores de Git fijan el código. Las huellas SHA-256 permiten comprobar si los materiales guardados han cambiado.</p>
           <h3 id="isolation"><span id="isolation-title">El aislamiento empieza al buscar las pruebas</span></h3>
-          <p>Localizar las pruebas puede implicar importar el proyecto. Por eso, en el flujo de Python compatible, tanto la búsqueda como la evaluación se ejecutan en <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.0.0/docs/aislamiento-evaluador-python.md">Podman rootless</a>, sin red, con entradas de solo lectura y cuotas de salida. Si falla el aislamiento, el proceso se detiene. Los agentes y otros ejecutores independientes quedan fuera de ese entorno.</p>
+          <p>En una tarea de Python, un agente trabaja en una copia. El evaluador independiente puede importar código al buscar pruebas, así que aíslo tanto el descubrimiento como la ejecución con <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.2.0/docs/aislamiento-evaluador-python.md" hreflang="es">Podman rootless</a>, sin red externa, con entradas de solo lectura y cuotas de salida. Si falla el aislamiento, el proceso se detiene. Los agentes quedan fuera de ese entorno. Yo decido si integro el cambio.</p>
         </div>
       </section>
       <section class="case-step split" id="story" aria-labelledby="step-1-title">
@@ -79,7 +119,7 @@
           <h2 id="compare-reviews-title">¿Qué hallazgo es nuevo?</h2>
         </div>
         <div>
-          <p>En la <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/README.md#quick-start" hreflang="en">demo sin conexión</a>, el inventario ordena los informes sintéticos por nombre de directorio. Por eso, al buscar <code>src/informe final.py</code>, aparece <code>later</code> antes que <code>older</code>. Yo indico expresamente que <code>older</code> es la revisión anterior y <code>later</code> la posterior. Al reabrir la pareja, el comparador verifica ambas huellas y muestra un hallazgo nuevo sobre el subtotal.</p>
+          <p>En la <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/README.md#quick-start" hreflang="en">demo de comparación</a>, el inventario ordena los informes sintéticos por nombre de directorio. Por eso, al buscar <code>src/informe final.py</code>, aparece <code>later</code> antes que <code>older</code>. Yo indico expresamente que <code>older</code> es la revisión anterior y <code>later</code> la posterior. Al reabrir la pareja, el comparador verifica ambas huellas y muestra un hallazgo nuevo sobre el subtotal.</p>
           <p>Incluso puede haber dos hallazgos en la misma línea. En otra comparación, confirmar una coincidencia y descartar la otra permitió mantener visible el problema nuevo. Puedo guardar la decisión y el motivo para reutilizarlos con esos mismos informes.</p>
         </div>
       </section>
@@ -156,18 +196,19 @@
       <section class="case-step split" id="sources" aria-labelledby="sources-title">
         <div>
           <p class="kicker">Python 3.12</p>
-          <h2 id="sources-title">Cómo probarlo en local</h2>
+          <h2 id="sources-title">Pruebas y resultados</h2>
         </div>
         <div>
-          <h3>CLI estable · v2.0.0</h3>
-          <p>En v2.0.0, una única CLI con subcomandos sustituyó a los once scripts de la raíz. Las implementaciones se agrupan en paquetes Python. Para reproducir revisiones históricas se conservan el controlador original y sus dependencias. Desde la raíz de <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.0.0/docs/notas-v2.0.0.md">v2.0.0</a> se puede consultar una ejecución guardada.</p>
+          <h3>CLI avanzada desde v2.0.0</h3>
+          <p>En <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.2.0/docs/notas-v2.0.0.md">v2.0.0</a> se unificaron once scripts en una CLI. Sigue disponible en v2.2.0. Desde la raíz de la versión descargada puedes consultar una ejecución sintética archivada.</p>
           <pre><code>python3 -B -m code_review_orchestrator <span>inspect-run --run</span> <span>examples/inspect_run/aprobada</span> <span>--format json</span></code></pre>
-          <h3>Evaluación experimental · main tras la <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/pull/81">PR #81</a></h3>
-          <p>Desde la raíz de una copia de <code>main</code> que incluya el estudio, el evaluador recalcula las métricas con etiquetas y predicciones congeladas. Solo necesita la biblioteca estándar. Funciona sin conexión, credenciales ni descargas de modelos. El paquete público excluye los modelos originales, los generadores de datos y los barridos de parámetros. No entrena modelos ni genera predicciones.</p>
+          <h3>Evaluación experimental · <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/pull/81">PR #81</a></h3>
+          <p>Desde la misma carpeta, el evaluador recalcula las métricas con etiquetas y predicciones congeladas. Solo necesita la biblioteca estándar. Funciona sin conexión, credenciales ni descargas de modelos. El paquete público excluye los modelos originales, los generadores de datos y los barridos de parámetros. No entrena modelos ni genera predicciones.</p>
           <pre><code>python3 -B -m evals.review_scope</code></pre>
           <p class="proof"><a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/evals/review_scope/README.md" hreflang="en">Estudio y resultados</a> <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/evals/review_scope/docs/methodology.md" hreflang="en">Metodología</a></p>
-          <h3>Pruebas sobre el código integrado</h3>
-          <p>En <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/49138198810/job/151156758147">main</a> pasaron 1.076 pruebas, incluidas las 34 del evaluador. Las 13 integraciones que se omitieron allí pasaron en el <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/49135173139/job/151147161336">job de Podman rootless de la PR</a> sobre el mismo árbol Git.</p>
+          <h3>Validación de v2.2.0</h3>
+          <p>En <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/51369181801">main</a> se detectaron 1.119 pruebas. Pasaron 1.106 y se omitieron las 13 integraciones. Las 13 pasaron por separado con Podman rootless en la <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/51366868034">PR #90</a>, sobre el mismo árbol Git.</p>
+          <p>Mantuve la suite secuencial. Un <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.2.0/docs/engineering/test-suite-performance/README.md" hreflang="en">prototipo paralelo</a> reducía el tiempo local, pero al reagrupar las pruebas ocultaba un error de limpieza.</p>
         </div>
       </section>
     </main>

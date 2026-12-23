@@ -75,24 +75,24 @@
       "es": "Uso Python para reproducir fallos y comprobar con pruebas independientes los cambios que proponen los agentes de IA. En un experimento de revisión de código, medí con qué frecuencia cada método encontraba todos los archivos necesarios. Los resultados no justificaban adoptar el nuevo método."
     },
     "orchestrator.status": {
-      "en": "Stable release · v2.0.0",
-      "es": "Versión estable · v2.0.0"
+      "en": "Stable release · v2.2.0",
+      "es": "Versión estable · v2.2.0"
     },
     "orchestrator.problem": {
-      "en": "How do I check a code change proposed by an AI agent?",
-      "es": "¿Cómo compruebo un cambio de código propuesto por un agente de IA?"
+      "en": "What code would an AI reviewer miss?",
+      "es": "¿Qué código quedaría fuera de una revisión con IA?"
     },
     "orchestrator.summary": {
-      "en": "I built a Python tool that runs independent tests in isolation, lets me inspect the diff before review and saves the evidence behind each decision.",
-      "es": "Creé una herramienta en Python que ejecuta pruebas independientes en un entorno aislado, me permite inspeccionar el diff antes de la revisión y guarda las evidencias de cada decisión."
+      "en": "I built a Python CLI that shows which files a reviewer would see and why others are missing. Try ./cro demo offline. I use rootless Podman to test Python changes separately.",
+      "es": "Creé una herramienta en Python para ver qué archivos recibiría el revisor y por qué se excluyen otros. Prueba ./cro demo sin conexión. Evalúo los cambios de Python por separado con Podman rootless."
     },
     "orchestrator.release": {
-      "en": "Release v2.0.0",
-      "es": "Versión v2.0.0"
+      "en": "Download v2.2.0",
+      "es": "Descargar v2.2.0"
     },
     "orchestrator.research": {
-      "en": "Can a reviewer get every file they need with a three-file limit? I evaluated file selection in three offline studies with 390 synthetic requests.",
-      "es": "¿Puede el revisor recibir todos los archivos que necesita si el límite es de tres? Evalué la selección de archivos en tres estudios sin conexión con 390 consultas sintéticas."
+      "en": "With a three-file limit, two methods found the complete set in just 2 of 48 synthetic cases each. I kept file selection manual in the guided preview.",
+      "es": "Probé dos métodos para elegir tres archivos. Cada uno encontró los tres necesarios en solo 2 de 48 casos sintéticos. Mantuve la selección manual en la vista guiada."
     },
     "orchestrator.evaluation": {
       "en": "Explore the experiment",
@@ -155,8 +155,8 @@
       "es": "Registros conservados en cada etapa"
     },
     "orchestrator.caption": {
-      "en": "Benchmark exercises: illustrative flow, not a recorded run.",
-      "es": "Ejercicios de benchmark: esquema ilustrativo, no una ejecución real."
+      "en": "Python task · How an agent’s proposal is checked (illustration).",
+      "es": "Tarea de Python · Cómo se comprueba la propuesta de un agente (esquema)."
     },
     "git.status": {
       "en": "AI agent prototype",
