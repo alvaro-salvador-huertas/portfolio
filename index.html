@@ -10,7 +10,7 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="assets/fonts/manrope-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css?v=20261214-profile">
-    <script src="language.js?v=20261214-profile" defer></script>
+    <script src="language.js?v=20261223-cro" defer></script>
     <link rel="stylesheet" href="motion.css?v=20261214-profile">
     <script src="motion.js?v=20261214-profile" defer></script>
   </head>
@@ -77,25 +77,25 @@
                     </header>
                     <div class="project-layout">
                       <div class="project-copy">
-                        <p class="project-status" data-i18n="orchestrator.status">Stable release · v2.0.0</p>
-                        <p class="project-problem" data-i18n="orchestrator.problem">How do I check a code change proposed by an AI agent?</p>
-                        <p class="project-summary" data-i18n="orchestrator.summary">I built a Python tool that runs independent tests in isolation, lets me inspect the diff before review and saves the evidence behind each decision.</p>
+                        <p class="project-status" data-i18n="orchestrator.status">Stable release · v2.2.0</p>
+                        <p class="project-problem" data-i18n="orchestrator.problem">What code would an AI reviewer miss?</p>
+                        <p class="project-summary" data-i18n="orchestrator.summary">I built a Python CLI that shows which files a reviewer would see and why others are missing. Try ./cro demo offline. I use rootless Podman to test Python changes separately.</p>
                         <ul class="tech-list" aria-label="code-review-orchestrator technologies" data-i18n-aria-label="orchestrator.technologies">
                           <li>Python</li><li>Codex CLI</li><li>Podman rootless</li><li>unittest</li><li>JSON</li>
                         </ul>
                         <ul class="project-links" aria-label="code-review-orchestrator resources" data-i18n-aria-label="orchestrator.resources">
                           <li><a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator"><span data-i18n="repository">View repository</span> <span class="link-arrow" aria-hidden="true">↗</span></a></li>
                           <li><a href="code-review-orchestrator/en.html" data-i18n-href="orchestrator.caseStudyHref" hreflang="en" data-i18n-hreflang="orchestrator.caseLanguage"><span data-i18n="orchestrator.caseStudy">View case study</span> <span class="link-arrow" aria-hidden="true">↗</span></a></li>
-                          <li><a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/releases/tag/v2.0.0" hreflang="en"><span data-i18n="orchestrator.release">Release v2.0.0</span> <span class="link-arrow" aria-hidden="true">↗</span></a></li>
+                          <li><a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/releases/tag/v2.2.0" hreflang="en"><span data-i18n="orchestrator.release">Download v2.2.0</span> <span class="link-arrow" aria-hidden="true">↗</span></a></li>
                         </ul>
                       </div>
                       <div class="orchestrator-evidence">
                         <h4 translate="no" data-i18n="orchestrator.evidenceTitle">Intelligent Review Scope</h4>
-                        <p data-i18n="orchestrator.research">Can a reviewer get every file they need with a three-file limit? I evaluated file selection in three offline studies with 390 synthetic requests.</p>
+                        <p data-i18n="orchestrator.research">With a three-file limit, two methods found the complete set in just 2 of 48 synthetic cases each. I kept file selection manual in the guided preview.</p>
                         <p><a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/evals/review_scope/README.md" hreflang="en"><span data-i18n="orchestrator.evaluation">Explore the experiment</span> <span aria-hidden="true">↗</span></a></p>
                       </div>
                       <figure class="project-visual orchestrator-visual" aria-labelledby="orchestrator-caption">
-                        <figcaption id="orchestrator-caption" data-i18n="orchestrator.caption">Benchmark exercises: illustrative flow, not a recorded run.</figcaption>
+                        <figcaption id="orchestrator-caption" data-i18n="orchestrator.caption">Python task · How an agent’s proposal is checked (illustration).</figcaption>
                         <!-- Simplified benchmark workflow, not the JSON task or a replay of an observed execution.
                              A second attempt is conditional and consumes the remaining budget. -->
                         <svg class="diagram-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><marker id="orchestrator-tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="m1 1 6 3-6 3"/></marker></defs></svg>
