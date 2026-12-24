@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light">
     <meta name="theme-color" content="#173449">
-    <meta name="description" content="Cómo compruebo cambios de agentes de IA con Python y Podman, y qué aprendí al evaluar la selección de archivos en 390 consultas sintéticas.">
+    <meta name="description" content="Cómo inspeccionar un cambio de Git antes de compartir código con la IA. Demo sin cuenta de Code Review Orchestrator para Ubuntu 24.04 amd64.">
     <title>Code Review Orchestrator · Caso técnico | Álvaro Salvador Huertas</title>
     <link rel="alternate" hreflang="es" href="index.html">
     <link rel="alternate" hreflang="en" href="en.html">
@@ -13,7 +13,7 @@
     <link rel="preload" href="../assets/fonts/manrope-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../styles.css">
     <link rel="stylesheet" href="../data-crime-scene/case-study.css">
-    <link rel="stylesheet" href="case-study.css?v=20261223-cro">
+    <link rel="stylesheet" href="case-study.css?v=20261224-cro">
     <script src="case-study.js" defer></script>
   </head>
   <body class="case-page orchestrator-case">
@@ -32,7 +32,7 @@
       </header>
       <div class="case-hero site-shell">
         <h1 translate="no">Code Review Orchestrator</h1>
-        <p>¿Qué código vería la IA si le pidiera revisar mi último cambio? ¿Qué quedaría fuera?</p>
+        <p>¿Qué parte de mi último cambio recibiría un revisor de IA? ¿Qué le faltaría para responder?</p>
         <nav aria-label="Caso técnico">
           <ul class="case-index">
             <li><a href="#pr-review">Demo local</a></li>
@@ -47,28 +47,29 @@
     <main class="site-shell" id="main" tabindex="-1">
       <section class="case-step split" id="pr-review" aria-labelledby="pr-review-title">
         <div>
-          <p class="kicker">Python 3.12 · Git · v2.2.0</p>
+          <p class="kicker">CRO Desktop · v2.3.0 · Ubuntu 24.04 amd64</p>
           <h2 id="pr-review-title">El subtotal pasa de 1 a 0. ¿Es un error?</h2>
-          <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/releases/tag/v2.2.0">Descargar v2.2.0 ↗</a>
-          <p>El parche confirma el cambio. Para juzgarlo me falta la regla de cálculo. Diseñé esta herramienta con ayuda de ChatGPT y Codex para comprobar qué evidencia tengo antes de pedir una revisión.</p>
         </div>
         <div>
-          <figure class="local-patch">
-            <figcaption>Extracto real de la demo sintética</figcaption>
-            <pre><code>./cro demo</code></pre>
-            <pre lang="es"><code>Extracto del parche · src/informe final.py
-<span class="removed">  | -subtotal = 1</span>
-<span class="added">  | +subtotal = 0</span></code></pre>
-          </figure>
-          <p>Ejecuta la orden desde la carpeta extraída. Si el archivo no es ejecutable, usa <code>python3 cro demo</code>. Funciona sin conexión ni credenciales.</p>
+          <p>El parche confirma el cambio. Para decidir si es correcto, necesito saber qué representa ese 1. Podría ser un coste fijo por pedido. Esa regla no aparece en el archivo de la demo.</p>
+          <p>Diseñé Code Review Orchestrator con ayuda de ChatGPT y Codex para comprobar qué información tiene el revisor antes de decidir si comparto el código.</p>
         </div>
         <div>
-          <h3>En tu repositorio, dos decisiones</h3>
-          <pre class="preview-command"><code>./cro preview "../mi proyecto"</code></pre>
+          <h3>Probar la demo sin cuenta</h3>
+          <a class="ubuntu-release" href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/releases/tag/v2.3.0" hreflang="en">Ver descarga para Ubuntu <span aria-hidden="true">↗</span></a>
         </div>
+        <p>Instala <code>cro-desktop_2.3.0_amd64.deb</code> desde la página de la versión y abre Code Review Orchestrator. Pulsa <strong>«Probar demo»</strong> → <strong>«Ver informe de ejemplo»</strong> → <strong>«Después · Línea 1»</strong>. Verás la línea que cita el informe. El ejemplo es simulado y se queda en tu equipo.</p>
+        <figure class="desktop-report">
+          <a href="../assets/projects/cro-desktop-v230.png">
+            <img src="../assets/projects/cro-desktop-v230.png" width="1336" height="708" alt="CRO muestra un hallazgo simulado sobre subtotal = 0 y un botón para abrir la línea 1 de la versión posterior.">
+            <span>Abrir imagen completa (1336 × 708)</span>
+          </a>
+          <figcaption>Informe simulado de la demo. Pulsa «Después · Línea 1» en la aplicación para comprobar la cita.</figcaption>
+        </figure>
+        <h3>En tu repositorio</h3>
         <div>
-          <p>Indica la raíz de tu repositorio Git. La CLI compara el último commit con su primer padre y omite los cambios sin confirmar. Necesitas ambos commits en local. En la terminal elige de uno a tres archivos y escribe una pregunta.</p>
-          <p><strong>Las versiones completas pueden contener datos privados.</strong> Lee el detalle con <code>d</code>, guarda la vista con <code>g</code> o sal con <code>s</code>. Ninguna de estas acciones envía código, lo ejecuta ni llama a un modelo.</p>
+          <p>Al abrir el proyecto, CRO fija el último commit y su primer padre. Deja fuera los cambios sin confirmar. Puedes consultar las exclusiones, seleccionar hasta tres archivos y escribir una pregunta. Antes de enviar nada, revisa el parche y las versiones completas seleccionadas. Si falta contexto, puedes detenerte o acotar la pregunta.</p>
+          <p>La revisión con IA es opcional. Requiere instalar y autenticar Codex CLI por separado. Solo «Autorizar y enviar una vez» permite compartir las versiones completas seleccionadas, el parche, tu pregunta, las instrucciones y el esquema de respuesta con el proveedor configurado. Puede consumir cuota. Las vistas guardadas y los registros contienen código que puede ser privado.</p>
         </div>
       </section>
       <section class="case-step split" id="evidence" aria-labelledby="evidence-title">
@@ -89,13 +90,14 @@
         <div>
           <p class="kicker">Arquitectura</p>
           <h2 id="checks-title">Separar la revisión de la ejecución</h2>
-          <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.2.0/README.es.md">Ver la guía y el código ↗</a>
+          <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.3.0/README.es.md">Ver la guía y el código ↗</a>
         </div>
         <div>
           <h3>Revisión asistida por IA</h3>
+          <p>CRO comprueba que cada cita aparece en la línea indicada de la versión seleccionada. Decidir si esa línea demuestra un error sigue siendo una tarea humana. La revisión de escritorio es estática y no ejecuta el proyecto ni sus pruebas.</p>
           <p>En el flujo avanzado puedo autorizar a un planificador para que proponga archivos y criterios. Antes de autorizar al revisor compruebo las versiones y el parche. Los identificadores de Git fijan el código. Las huellas SHA-256 permiten comprobar si los materiales guardados han cambiado.</p>
           <h3 id="isolation"><span id="isolation-title">El aislamiento empieza al buscar las pruebas</span></h3>
-          <p>En una tarea de Python, un agente trabaja en una copia. El evaluador independiente puede importar código al buscar pruebas, así que aíslo tanto el descubrimiento como la ejecución con <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.2.0/docs/aislamiento-evaluador-python.md" hreflang="es">Podman rootless</a>, sin red externa, con entradas de solo lectura y cuotas de salida. Si falla el aislamiento, el proceso se detiene. Los agentes quedan fuera de ese entorno. Yo decido si integro el cambio.</p>
+          <p>En una tarea de Python, un agente trabaja en una copia. El evaluador independiente puede importar código al buscar pruebas, así que aíslo tanto el descubrimiento como la ejecución con <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.3.0/docs/aislamiento-evaluador-python.md" hreflang="es">Podman rootless</a>, sin red externa, con entradas de solo lectura y cuotas de salida. Si falla el aislamiento, el proceso se detiene. Los agentes quedan fuera de ese entorno. Yo decido si integro el cambio.</p>
         </div>
       </section>
       <section class="case-step split" id="story" aria-labelledby="step-1-title">
@@ -200,15 +202,18 @@
         </div>
         <div>
           <h3>CLI avanzada desde v2.0.0</h3>
-          <p>En <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.2.0/docs/notas-v2.0.0.md">v2.0.0</a> se unificaron once scripts en una CLI. Sigue disponible en v2.2.0. Desde la raíz de la versión descargada puedes consultar una ejecución sintética archivada.</p>
+          <p>En <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.0.0/docs/notas-v2.0.0.md">v2.0.0</a> se unificaron once scripts en una CLI. Desde la raíz del código fuente, ejecuta <code>./cro demo</code> para probar la vista en la terminal. La CLI funciona sin Qt.</p>
+          <p>También puedes consultar una ejecución sintética archivada.</p>
           <pre><code>python3 -B -m code_review_orchestrator <span>inspect-run --run</span> <span>examples/inspect_run/aprobada</span> <span>--format json</span></code></pre>
           <h3>Evaluación experimental · <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/pull/81">PR #81</a></h3>
           <p>Desde la misma carpeta, el evaluador recalcula las métricas con etiquetas y predicciones congeladas. Solo necesita la biblioteca estándar. Funciona sin conexión, credenciales ni descargas de modelos. El paquete público excluye los modelos originales, los generadores de datos y los barridos de parámetros. No entrena modelos ni genera predicciones.</p>
           <pre><code>python3 -B -m evals.review_scope</code></pre>
           <p class="proof"><a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/evals/review_scope/README.md" hreflang="en">Estudio y resultados</a> <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/evals/review_scope/docs/methodology.md" hreflang="en">Metodología</a></p>
-          <h3>Validación de v2.2.0</h3>
-          <p>En <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/51369181801">main</a> se detectaron 1.119 pruebas. Pasaron 1.106 y se omitieron las 13 integraciones. Las 13 pasaron por separado con Podman rootless en la <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/51366868034">PR #90</a>, sobre el mismo árbol Git.</p>
+          <h3>Rendimiento de las pruebas</h3>
           <p>Mantuve la suite secuencial. Un <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.2.0/docs/engineering/test-suite-performance/README.md" hreflang="en">prototipo paralelo</a> reducía el tiempo local, pero al reagrupar las pruebas ocultaba un error de limpieza.</p>
+          <h3>Validación de v2.3.0</h3>
+          <p>En Ubuntu 24.04, la integración continua instaló el paquete, abrió la ventana con el lanzador del sistema y comprobó el recorrido con un revisor simulado. También probó la reinstalación y la retirada. La prueba cubre el funcionamiento de la aplicación. La calidad de las respuestas de un modelo real queda sin medir.</p>
+          <p class="proof"><a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/51417329185">Paquete de Ubuntu</a> <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/51417329217">Suite de main</a> <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/51415604648/job/158870700531">Podman en la PR #91</a></p>
         </div>
       </section>
     </main>

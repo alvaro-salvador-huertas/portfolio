@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light">
     <meta name="theme-color" content="#173449">
-    <meta name="description" content="How I check AI-generated changes with Python and rootless Podman, and what 390 synthetic requests revealed about selecting files for code review.">
+    <meta name="description" content="Inspect a Git change before sharing code with an AI reviewer. Try the Code Review Orchestrator demo on Ubuntu 24.04 amd64 without an account.">
     <title>Code Review Orchestrator · Case study | Álvaro Salvador Huertas</title>
     <link rel="alternate" hreflang="es" href="index.html">
     <link rel="alternate" hreflang="en" href="en.html">
@@ -13,7 +13,7 @@
     <link rel="preload" href="../assets/fonts/manrope-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../styles.css">
     <link rel="stylesheet" href="../data-crime-scene/case-study.css">
-    <link rel="stylesheet" href="case-study.css?v=20261223-cro">
+    <link rel="stylesheet" href="case-study.css?v=20261224-cro">
     <script src="case-study.js" defer></script>
   </head>
   <body class="case-page orchestrator-case">
@@ -32,7 +32,7 @@
       </header>
       <div class="case-hero site-shell">
         <h1 translate="no">Code Review Orchestrator</h1>
-        <p>If I asked an AI to review my last change, what would it see? What would it miss?</p>
+        <p>Which parts of my latest commit would an AI reviewer see? What else would it need to answer my question?</p>
         <nav aria-label="Case study">
           <ul class="case-index">
             <li><a href="#pr-review">Local demo</a></li>
@@ -47,28 +47,29 @@
     <main class="site-shell" id="main" tabindex="-1">
       <section class="case-step split" id="pr-review" aria-labelledby="pr-review-title">
         <div>
-          <p class="kicker">Python 3.12 · Git · v2.2.0</p>
+          <p class="kicker">CRO Desktop · v2.3.0 · Ubuntu 24.04 amd64</p>
           <h2 id="pr-review-title">The subtotal starts at 0 instead of 1. Is that a bug?</h2>
-          <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/releases/tag/v2.2.0">Download v2.2.0 ↗</a>
-          <p>The patch confirms the change. To judge it, I need the calculation rule. I designed this tool with help from ChatGPT and Codex to check what evidence I have before requesting a review.</p>
         </div>
         <div>
-          <figure class="local-patch">
-            <figcaption>Actual excerpt from the synthetic demo</figcaption>
-            <pre><code>./cro demo</code></pre>
-            <pre lang="es"><code>Extracto del parche · src/informe final.py
-<span class="removed">  | -subtotal = 1</span>
-<span class="added">  | +subtotal = 0</span></code></pre>
-          </figure>
-          <p>Run the command in the extracted folder. If the file isn’t executable, use <code>python3 cro demo</code>. It works offline without credentials. Output is in Spanish.</p>
+          <p>The patch confirms the change. To judge it, I need to know what the 1 represents. It could be a flat fee per order. The demo file leaves that rule unspecified.</p>
+          <p>I designed Code Review Orchestrator with help from ChatGPT and Codex so I could see what evidence the reviewer would have before deciding whether to share the code.</p>
         </div>
         <div>
-          <h3>Two choices in your own repository</h3>
-          <pre class="preview-command"><code>./cro preview "../my project"</code></pre>
+          <h3>Try the demo without an account</h3>
+          <a class="ubuntu-release" href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/releases/tag/v2.3.0" hreflang="en">View Ubuntu download <span aria-hidden="true">↗</span></a>
         </div>
+        <p>Install <code>cro-desktop_2.3.0_amd64.deb</code> from the release page and open Code Review Orchestrator. The interface is in Spanish. Select <strong lang="es">“Probar demo”</strong> → <strong lang="es">“Ver informe de ejemplo”</strong> → <strong lang="es">“Después · Línea 1”</strong> to open the line cited in the report. The example is simulated and runs locally.</p>
+        <figure class="desktop-report">
+          <a href="../assets/projects/cro-desktop-v230.png">
+            <img src="../assets/projects/cro-desktop-v230.png" width="1336" height="708" alt="CRO displays a simulated finding about subtotal = 0 and a button to open line 1 in the updated file.">
+            <span>Open full-size image (1336 × 708)</span>
+          </a>
+          <figcaption>Simulated demo report. In the app, select “<span lang="es">Después · Línea 1</span>” to check the citation.</figcaption>
+        </figure>
+        <h3>Using your own repository</h3>
         <div>
-          <p>Use the root of your Git working tree. The CLI compares the last commit with its first parent and leaves out uncommitted edits. Both commits must be available locally. In a terminal, pick one to three files and enter a question.</p>
-          <p><strong>Full file versions may contain private data.</strong> Press <code>d</code> for details, <code>g</code> to save or <code>s</code> to stop. None of these actions shares code, runs it or calls a model.</p>
+          <p>When you open a project, CRO pins the latest commit and its first parent. Uncommitted edits stay out of the comparison. You can inspect exclusions, select up to three files and ask a question. Check the patch and the selected files in full before sending anything. If the context is incomplete, you can stop or narrow the question.</p>
+          <p>AI review is optional. It requires a separate installation of Codex CLI and an authenticated session. Only “<span lang="es">Autorizar y enviar una vez</span>” lets CRO share the selected file versions in full, the patch, your question, the instructions and the response schema with the configured provider. Usage may incur charges. Saved previews and review records contain source code.</p>
         </div>
       </section>
       <section class="case-step split" id="evidence" aria-labelledby="evidence-title">
@@ -89,13 +90,14 @@
         <div>
           <p class="kicker">Architecture</p>
           <h2 id="checks-title">Keeping review and execution separate</h2>
-          <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.2.0/README.md">Read the guide and explore the code ↗</a>
+          <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.3.0/README.md">Read the guide and explore the code ↗</a>
         </div>
         <div>
           <h3>AI-assisted review</h3>
+          <p>CRO checks that each quotation appears on the cited line in the selected file version. A person still has to decide whether it demonstrates a bug. Desktop review is static. It runs neither the project nor its tests.</p>
           <p>In the advanced workflow I can authorize a planner to suggest files and criteria. I check both versions and the patch before I authorize a separate call to the reviewer. Git IDs pin the code. SHA-256 fingerprints help detect changes to saved materials.</p>
           <h3 id="isolation"><span id="isolation-title">Even test discovery can run code</span></h3>
-          <p>For a Python task, an agent works on a copy. The independent evaluator may import code during test discovery, so I isolate both discovery and execution with <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.2.0/docs/aislamiento-evaluador-python.md" hreflang="es">rootless Podman</a>, read-only inputs, output quotas and no external network. If isolation fails, the workflow stops. Agents run outside this boundary. I decide whether to merge.</p>
+          <p>For a Python task, an agent works on a copy. The independent evaluator may import code during test discovery, so I isolate both discovery and execution with <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.3.0/docs/aislamiento-evaluador-python.md" hreflang="es">rootless Podman</a>, read-only inputs, output quotas and no external network. If isolation fails, the workflow stops. Agents run outside this boundary. I decide whether to merge.</p>
         </div>
       </section>
       <section class="case-step split" id="story" aria-labelledby="step-1-title">
@@ -200,15 +202,18 @@
         </div>
         <div>
           <h3>Advanced CLI since v2.0.0</h3>
-          <p><a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.2.0/docs/release-notes-v2.0.0.md">v2.0.0</a> consolidated eleven scripts into one CLI. It’s still available in v2.2.0. From the extracted source directory, inspect an archived synthetic run.</p>
+          <p><a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.0.0/docs/release-notes-v2.0.0.md">v2.0.0</a> consolidated eleven scripts into one CLI. From the source directory, run <code>./cro demo</code> to preview a change in the terminal. The CLI works without Qt.</p>
+          <p>You can also inspect an archived synthetic run.</p>
           <pre><code>python3 -B -m code_review_orchestrator <span>inspect-run --run</span> <span>examples/inspect_run/aprobada</span> <span>--format json</span></code></pre>
           <h3>Experimental evaluation · <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/pull/81">PR #81</a></h3>
           <p>From the same directory, recalculate metrics from frozen labels and predictions using only the standard library. This runs offline without credentials or model downloads. The public package leaves out the original models, data generators and parameter sweeps. It never trains models or generates new predictions.</p>
           <pre><code>python3 -B -m evals.review_scope</code></pre>
           <p class="proof"><a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/evals/review_scope/README.md">Study and results</a> <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/evals/review_scope/docs/methodology.md">Methodology</a></p>
-          <h3>Verifying v2.2.0</h3>
-          <p>On <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/51369181801">main</a>, the suite discovered 1,119 tests. It passed 1,106 and skipped 13 integrations. All 13 passed separately with rootless Podman in <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/51366868034">PR #90</a> on the same Git tree.</p>
+          <h3>Test suite performance</h3>
           <p>I kept the sequential runner. A <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.2.0/docs/engineering/test-suite-performance/README.md">parallel prototype</a> ran faster locally, but regrouping tests hid a cleanup failure.</p>
+          <h3>Verifying v2.3.0</h3>
+          <p>On Ubuntu 24.04, CI installed the package, opened a visible window through the desktop launcher and exercised the workflow with a simulated reviewer. It also tested reinstallation and removal. These checks cover application behaviour. They do not measure the quality of a live model’s answers.</p>
+          <p class="proof"><a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/51417329185">Ubuntu package</a> <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/51417329217">Test suite on main</a> <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/51415604648/job/158870700531">Podman on PR #91</a></p>
         </div>
       </section>
     </main>
