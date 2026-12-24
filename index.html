@@ -55,8 +55,8 @@
             <span class="section-rule" aria-hidden="true"></span>
           </div>
           <div class="about-layout">
-            <p class="intro-lead" data-i18n="about.intro">I’m looking for an internship in software engineering or applied AI where I can contribute to a team and learn from experienced engineers.</p>
-            <p class="intro-copy" id="focus-title" data-i18n="about.focus">When an AI agent suggests a fix, I use Python to reproduce the bug and test the change independently. I’m also interested in what the agent gets to see in the first place. I tested two ways to pick files for a code review. Neither found the full set often enough, so I still choose the files myself.</p>
+            <p class="intro-lead" data-i18n="about.intro">I’m looking for an internship in software engineering or applied AI.</p>
+            <p class="intro-copy" id="focus-title" data-i18n="about.focus">When an AI agent suggests a fix, I use Python to reproduce the bug and test the change independently.</p>
           </div>
         </div>
       </section>
@@ -171,8 +171,8 @@
                       <div class="project-copy">
                         <p class="project-status" data-i18n="shift.status">Public code · local application</p>
                         <p class="project-problem" data-i18n="shift.problem">Does training on altered images help a classifier recognize noisy digits?</p>
-                        <p class="project-summary" data-i18n="shift.summary">I compared five classifiers on real handwritten digits, keeping training, validation and test images separate. I simulated noise, blur and changes in contrast. On 360 test images with added noise (σ = 0.05), logistic regression got 95.83% right without data augmentation during training and 97.78% with it.</p>
-                        <p class="project-summary" data-i18n="shift.limits">You can explore saved predictions for each image and reproducible JSON reports without retraining. The sample is small and lacks usable writer IDs, so I couldn’t check performance on handwriting from people outside the training set. I haven’t tested these models in production.</p>
+                        <p class="project-summary" data-i18n="shift.summary">I compared five classifiers on real handwritten digits, keeping training, validation and test images separate. I simulated noise, blur and changes in contrast. On 360 test images with added Gaussian noise (σ = 0.05), logistic regression got 95.83% right without data augmentation during training and 97.78% with it.</p>
+                        <p class="project-summary" data-i18n="shift.limits">You can explore saved predictions for each image and reproducible JSON reports without retraining. The sample is small, and load_digits doesn’t identify the writers. Even with separate training and test images, I couldn’t tell how well the models would read handwriting from people whose samples weren’t in the training set. I haven’t tested these models in production.</p>
                         <ul class="tech-list" aria-label="ShiftLab technologies" data-i18n-aria-label="shift.technologies">
                           <li>Python</li><li>scikit-learn</li><li>Streamlit</li><li>Plotly</li>
                         </ul>

@@ -67,12 +67,12 @@
       "es": "Ver proyectos"
     },
     "about.intro": {
-      "en": "I’m looking for an internship in software engineering or applied AI where I can contribute to a team and learn from experienced engineers.",
-      "es": "Busco prácticas en ingeniería de software o IA aplicada. Quiero aportar lo que sé a un equipo y aprender de ingenieros con experiencia."
+      "en": "I’m looking for an internship in software engineering or applied AI.",
+      "es": "Busco prácticas en ingeniería de software o IA aplicada."
     },
     "about.focus": {
-      "en": "When an AI agent suggests a fix, I use Python to reproduce the bug and test the change independently. I’m also interested in what the agent gets to see in the first place. I tested two ways to pick files for a code review. Neither found the full set often enough, so I still choose the files myself.",
-      "es": "Cuando un agente de IA propone una corrección, uso Python para reproducir el fallo y probar el cambio por mi cuenta. También me interesa qué información recibe el agente. Probé dos métodos para elegir los archivos de una revisión, pero ambos dejaban fuera archivos importantes con demasiada frecuencia. Por eso sigo eligiéndolos a mano."
+      "en": "When an AI agent suggests a fix, I use Python to reproduce the bug and test the change independently.",
+      "es": "Cuando un agente de IA propone una corrección, uso Python para reproducir el fallo y probar el cambio por mi cuenta."
     },
     "orchestrator.status": {
       "en": "Stable release · v2.3.0",
@@ -335,12 +335,12 @@
       "es": "¿Ayuda el aumento de datos a reconocer dígitos con ruido?"
     },
     "shift.summary": {
-      "en": "I compared five classifiers on real handwritten digits, keeping training, validation and test images separate. I simulated noise, blur and changes in contrast. On 360 test images with added noise (σ = 0.05), logistic regression got 95.83% right without data augmentation during training and 97.78% with it.",
-      "es": "Comparé cinco clasificadores con dígitos manuscritos reales y simulé ruido, desenfoque y cambios de contraste. Usé imágenes distintas para entrenar, validar y hacer la prueba final. En las 360 imágenes de prueba con ruido (σ = 0,05), la regresión logística acertó el 95,83 % de los dígitos. Al incluir versiones modificadas de las imágenes en el entrenamiento, acertó el 97,78 %."
+      "en": "I compared five classifiers on real handwritten digits, keeping training, validation and test images separate. I simulated noise, blur and changes in contrast. On 360 test images with added Gaussian noise (σ = 0.05), logistic regression got 95.83% right without data augmentation during training and 97.78% with it.",
+      "es": "Comparé cinco clasificadores con dígitos manuscritos reales y simulé ruido, desenfoque y cambios de contraste. Usé imágenes distintas para entrenar, validar y hacer la prueba final. En las 360 imágenes de prueba con ruido gaussiano (σ = 0,05), la regresión logística acertó el 95,83 % de los dígitos sin aumento de datos y el 97,78 % al incluir versiones modificadas de las imágenes en el entrenamiento."
     },
     "shift.limits": {
-      "en": "You can explore saved predictions for each image and reproducible JSON reports without retraining. The sample is small and lacks usable writer IDs, so I couldn’t check performance on handwriting from people outside the training set. I haven’t tested these models in production.",
-      "es": "Puedes consultar las predicciones por imagen y los informes JSON reproducibles sin volver a entrenar. La muestra es pequeña y no permite identificar quién escribió cada dígito. No pude comprobar qué tal leerían los modelos la letra de otras personas. Queda por ver cómo funcionarían en producción."
+      "en": "You can explore saved predictions for each image and reproducible JSON reports without retraining. The sample is small, and load_digits doesn’t identify the writers. Even with separate training and test images, I couldn’t tell how well the models would read handwriting from people whose samples weren’t in the training set. I haven’t tested these models in production.",
+      "es": "Puedes consultar las predicciones por imagen y los informes JSON reproducibles sin volver a entrenar. La muestra es pequeña y load_digits no indica quién escribió cada dígito. Aunque usé imágenes distintas para entrenar y evaluar los modelos, no pude comprobar cómo rendirían con la letra de personas que no hubieran participado en el entrenamiento. Queda por ver cómo funcionarían en producción."
     },
     "shift.technologies": {
       "en": "ShiftLab technologies",
