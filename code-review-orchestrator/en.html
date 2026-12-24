@@ -13,7 +13,7 @@
     <link rel="preload" href="../assets/fonts/manrope-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../styles.css">
     <link rel="stylesheet" href="../data-crime-scene/case-study.css">
-    <link rel="stylesheet" href="case-study.css?v=20261224-cro">
+    <link rel="stylesheet" href="case-study.css?v=20261224-demo">
     <script src="case-study.js" defer></script>
   </head>
   <body class="case-page orchestrator-case">
@@ -32,121 +32,142 @@
       </header>
       <div class="case-hero site-shell">
         <h1 translate="no">Code Review Orchestrator</h1>
-        <p>Which parts of my latest commit would an AI reviewer see? What else would it need to answer my question?</p>
+        <p>Before I share a commit with an AI reviewer, I want to know whether it’ll see the code it needs to answer my question.</p>
         <nav aria-label="Case study">
           <ul class="case-index">
+            <li><a href="#demo">Watch video</a></li>
             <li><a href="#pr-review">Local demo</a></li>
             <li><a href="#evidence">Excluded files</a></li>
             <li><a href="#story">ShiftLab</a></li>
-            <li><a href="#scope">AI experiment</a></li>
+            <li><a href="#scope">File selection</a></li>
             <li><a href="#sources">Tests and results</a></li>
           </ul>
         </nav>
       </div>
     </div>
     <main class="site-shell" id="main" tabindex="-1">
+      <section class="case-step desktop-demo" id="demo" aria-labelledby="demo-title">
+        <div>
+          <h2 id="demo-title">CRO in 38 seconds</h2>
+          <p id="demo-intro">I prepare a review in a sample repository, then open a simulated report from CRO’s built-in demo. The video is in Spanish.</p>
+        </div>
+        <div>
+          <video controls playsinline preload="none" width="1920" height="1080"
+                 aria-labelledby="demo-title" aria-describedby="demo-intro"
+                 poster="../assets/projects/cro-desktop-demo-v2.3.0.webp"
+                 src="../assets/projects/cro-desktop-demo-v2.3.0.mp4"></video>
+          <div class="demo-links">
+            <details>
+              <summary>Video description</summary>
+              <p>I open <code>checkout-service</code> and select two Python files. CRO excludes a Markdown file because of its extension. I ask whether the €1 fee per order still applies. I inspect the patch and compare both versions of the code without sending anything.</p>
+              <p>In a separate example, the simulated report shows the starting subtotal changing from 1 to 0. I select <span lang="es">“Después · Línea 1”</span> (After, line 1) to jump to the cited line. No AI model reviewed the code.</p>
+            </details>
+            <a href="../assets/projects/cro-desktop-demo-v2.3.0.mp4">Open MP4 (16.6 MB)</a>
+          </div>
+        </div>
+      </section>
       <section class="case-step split" id="pr-review" aria-labelledby="pr-review-title">
         <div>
           <p class="kicker">CRO Desktop · v2.3.0 · Ubuntu 24.04 amd64</p>
-          <h2 id="pr-review-title">The subtotal starts at 0 instead of 1. Is that a bug?</h2>
+          <h2 id="pr-review-title">The subtotal now starts at 0 instead of 1</h2>
         </div>
         <div>
-          <p>The patch confirms the change. To judge it, I need to know what the 1 represents. It could be a flat fee per order. The demo file leaves that rule unspecified.</p>
-          <p>I designed Code Review Orchestrator with help from ChatGPT and Codex so I could see what evidence the reviewer would have before deciding whether to share the code.</p>
+          <p>The demo report points to the exact line where the starting value changed. If that 1 was a flat fee per order, we’d be undercharging customers. The file doesn’t say what the 1 was for, so I’d need to check the billing rule before calling this a bug.</p>
+          <p>I designed Code Review Orchestrator (CRO) with help from ChatGPT and Codex so I could check what the reviewer would see before deciding whether to share my code.</p>
         </div>
         <div>
           <h3>Try the demo without an account</h3>
-          <a class="ubuntu-release" href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/releases/tag/v2.3.0" hreflang="en">View Ubuntu download <span aria-hidden="true">↗</span></a>
+          <a class="ubuntu-release" href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/releases/tag/v2.3.0" hreflang="en">Download for Ubuntu <span aria-hidden="true">↗</span></a>
         </div>
-        <p>Install <code>cro-desktop_2.3.0_amd64.deb</code> from the release page and open Code Review Orchestrator. The interface is in Spanish. Select <strong lang="es">“Probar demo”</strong> → <strong lang="es">“Ver informe de ejemplo”</strong> → <strong lang="es">“Después · Línea 1”</strong> to open the line cited in the report. The example is simulated and runs locally.</p>
+        <p>Download <code>cro-desktop_2.3.0_amd64.deb</code> from the release page, install it and open Code Review Orchestrator. The interface is in Spanish. Choose <strong lang="es">“Probar demo”</strong>, then <strong lang="es">“Ver informe de ejemplo”</strong> and finally <strong lang="es">“Después · Línea 1”</strong>. The demo simulates a review on your machine without sending any code.</p>
         <figure class="desktop-report">
           <a href="../assets/projects/cro-desktop-v230.png">
             <img src="../assets/projects/cro-desktop-v230.png" width="1336" height="708" alt="CRO displays a simulated finding about subtotal = 0 and a button to open line 1 in the updated file.">
             <span>Open full-size image (1336 × 708)</span>
           </a>
-          <figcaption>Simulated demo report. In the app, select “<span lang="es">Después · Línea 1</span>” to check the citation.</figcaption>
+          <figcaption>In the app, “<span lang="es">Después · Línea 1</span>” takes you from the report to the line it cites.</figcaption>
         </figure>
-        <h3>Using your own repository</h3>
+        <h3>What you share in a real review</h3>
         <div>
-          <p>When you open a project, CRO pins the latest commit and its first parent. Uncommitted edits stay out of the comparison. You can inspect exclusions, select up to three files and ask a question. Check the patch and the selected files in full before sending anything. If the context is incomplete, you can stop or narrow the question.</p>
-          <p>AI review is optional. It requires a separate installation of Codex CLI and an authenticated session. Only “<span lang="es">Autorizar y enviar una vez</span>” lets CRO share the selected file versions in full, the patch, your question, the instructions and the response schema with the configured provider. Usage may incur charges. Saved previews and review records contain source code.</p>
+          <p>Open a repository and CRO pins the latest commit and its first parent for comparison. Uncommitted edits stay out. You can see which files CRO excluded, pick one to three files and enter a question. The preview shows the patch and the full versions of the files you picked. If something’s missing, you can narrow your question or stop there.</p>
+          <p>For an AI review, install Codex CLI separately and sign in. CRO only sends code when you choose “<span lang="es">Autorizar y enviar una vez</span>”. That authorizes a single request to your configured provider with the full file versions, patch, question, instructions and response schema. The request can count against your quota and may incur charges. Keep saved previews and logs private because they contain source code.</p>
         </div>
       </section>
       <section class="case-step split" id="evidence" aria-labelledby="evidence-title">
         <div>
-          <p class="kicker">Review scope · <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/pull/85">PR #85</a></p>
-          <h2 id="evidence-title">Five files, one eligible</h2>
+          <p class="kicker">Excluded files · <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/pull/85">PR #85</a></p>
+          <h2 id="evidence-title">Only one of five files passed the filter</h2>
           <figure class="file-scope">
             <div aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-            <figcaption>1 eligible · 3 over 24 KiB per version · 1 excluded by file type</figcaption>
+            <figcaption>1 available · 3 over the 24 KiB limit per version · 1 excluded by extension</figcaption>
           </figure>
         </div>
         <div>
-          <p>With <code>plan_pr_review.py</code>, I could check how exclusions appeared. Were they correct? That required <code>review_diff.py</code>, the classifier itself. It exceeded the size limit, as did two test files. The Markdown guide was also excluded.</p>
-          <p>I would narrow the question to presentation or inspect the classifier separately. <strong>A valid preview can still be incomplete.</strong></p>
+          <p>On PR #85, CRO excluded <code>review_diff.py</code>, the very file that decides what to include in a review. It exceeded the 24 KiB limit per version, as did both test files. The Markdown guide had an unsupported extension. That left me with <code>plan_pr_review.py</code>, which displays the reasons for each exclusion.</p>
+          <p>That was enough to check how each exclusion was displayed. <strong>I’d have to inspect the filter separately to tell whether it excluded the right files.</strong></p>
         </div>
       </section>
       <section class="case-step split" aria-labelledby="checks-title">
         <div>
           <p class="kicker">Architecture</p>
-          <h2 id="checks-title">Keeping review and execution separate</h2>
+          <h2 id="checks-title">What CRO can check</h2>
           <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.3.0/README.md">Read the guide and explore the code ↗</a>
         </div>
         <div>
-          <h3>AI-assisted review</h3>
-          <p>CRO checks that each quotation appears on the cited line in the selected file version. A person still has to decide whether it demonstrates a bug. Desktop review is static. It runs neither the project nor its tests.</p>
-          <p>In the advanced workflow I can authorize a planner to suggest files and criteria. I check both versions and the patch before I authorize a separate call to the reviewer. Git IDs pin the code. SHA-256 fingerprints help detect changes to saved materials.</p>
+          <h3>Static review</h3>
+          <p>The desktop app checks each quote against the cited line in the selected file version without running the project or its tests. In the demo, CRO can confirm that the line reads “subtotal = 0”. I still have to decide whether that’s a bug.</p>
+          <p>In the advanced workflow, I can authorize a planning agent to suggest files and review criteria. I check both versions and the patch before I authorize a separate call to the reviewer. Git IDs pin the code, and SHA-256 fingerprints let me check for changes to saved materials. The combined size limit is 160 KiB.</p>
           <h3 id="isolation"><span id="isolation-title">Even test discovery can run code</span></h3>
-          <p>For a Python task, an agent works on a copy. The independent evaluator may import code during test discovery, so I isolate both discovery and execution with <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.3.0/docs/aislamiento-evaluador-python.md" hreflang="es">rootless Podman</a>, read-only inputs, output quotas and no external network. If isolation fails, the workflow stops. Agents run outside this boundary. I decide whether to merge.</p>
+          <p>When I give an agent a Python task, it works on a copy of the project. The independent evaluator can import code just by looking for tests, so I run both discovery and the tests themselves in <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.3.0/docs/aislamiento-evaluador-python.md" hreflang="es">rootless Podman</a>. The container has read-only inputs, limits on output and no external network access. If isolation fails, the run stops. The agents run outside the container, and I decide whether to merge.</p>
         </div>
       </section>
       <section class="case-step split" id="story" aria-labelledby="step-1-title">
         <div>
           <p class="kicker">ShiftLab · PR #2</p>
-          <h2 id="step-1-title">Three files or a partial export?</h2>
+          <h2 id="step-1-title">Why ShiftLab left incomplete exports</h2>
           <a href="https://github.com/alvaro-salvador-huertas/shift-lab/pull/2">View the change ↗</a>
         </div>
         <div>
-          <p>In ShiftLab, <code>--from-results</code> had to rebuild three reports from saved JSON without retraining or changing the threshold or counts. This review predates the isolated evaluator.</p>
-          <h3 id="step-2-title">A finding to reproduce</h3>
-          <p>The reviewer flagged a case where an invalid Unicode character could leave a partial export. Once reproduced, the fix was to <strong>encode all three outputs as UTF-8 before creating the directory</strong>.</p>
-          <p id="step-3-title">A regression test covered the failure. All 61 ShiftLab tests passed, the second review found no issues and the historical input produced all three reports with the original threshold and counts. The change landed in <a href="https://github.com/alvaro-salvador-huertas/shift-lab/commit/5d3ad83ef20c7ad009cb2044b71dbd6c52fd3ddc"><code>5d3ad83</code></a>.</p>
-          <h3 id="step-4-title">One more check before merging</h3>
-          <p>In <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.0.0/docs/evaluacion-review-diff.md#revisión-antes-del-merge-de-shiftlab-3" hreflang="es">ShiftLab #3</a>, the reviewer reported no findings but suggested one more check. What if the destination appeared while the input was loading? The AI assistant tested that scenario on the pinned candidate. The exporter raised <code>FileExistsError</code> and preserved the existing file. Once CI passed, I gave the go-ahead to merge.</p>
+          <p>I added <code>--from-results</code> to ShiftLab to regenerate three reports from a saved JSON file. The command had to preserve the original threshold and counts without retraining the model. This review predates CRO’s isolated evaluator.</p>
+          <h3 id="step-2-title">A Unicode error during export</h3>
+          <p>The reviewer pointed out that an invalid Unicode character could interrupt the export after some files had already been written. I reproduced the failure and changed the exporter to <strong>encode all three outputs as UTF-8 before creating the destination directory</strong>.</p>
+          <p id="step-3-title">I added a regression test, and all 61 ShiftLab tests passed. The second review found no issues. Running the command on the archived JSON produced all three reports with the original threshold and counts. The fix was merged in <a href="https://github.com/alvaro-salvador-huertas/shift-lab/commit/5d3ad83ef20c7ad009cb2044b71dbd6c52fd3ddc"><code>5d3ad83</code></a>.</p>
+          <h3 id="step-4-title">What if the destination appears during the export?</h3>
+          <p>On <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.0.0/docs/evaluacion-review-diff.md#revisión-antes-del-merge-de-shiftlab-3" hreflang="es">ShiftLab PR #3</a>, the reviewer reported no issues but suggested checking what would happen if a file appeared at the destination while the exporter was loading the JSON. The AI assistant tried it on the same commit CRO had reviewed. The exporter raised <code>FileExistsError</code> and left the existing file intact. Once CI passed, I approved the merge.</p>
         </div>
       </section>
       <section class="case-step split" id="compare-reviews" aria-labelledby="compare-reviews-title">
         <div>
           <p class="kicker">Archived reviews</p>
-          <h2 id="compare-reviews-title">Which finding is new?</h2>
+          <h2 id="compare-reviews-title">Telling new findings from old ones</h2>
         </div>
         <div>
-          <p>In the <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/README.md#quick-start">comparison demo</a>, the inventory sorts synthetic reports by directory name. For <code>src/informe final.py</code>, that puts <code>later</code> before <code>older</code>. I explicitly choose <code>older</code> as the earlier review and <code>later</code> as the later one. Reopening the pair verifies both fingerprints and reveals a new finding about the subtotal.</p>
-          <p>Two findings can even point to the same line. In a separate comparison, confirming one match and ruling out the other kept the new issue visible. I can record that decision and its rationale and reuse it with the same reports.</p>
+          <p>The <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/README.md#quick-start">comparison demo</a> lists simulated reports by directory name. Search for <code>src/informe final.py</code> and you’ll see <code>later</code> listed before <code>older</code>. I want to see what changed over time, so I select <code>older</code> first, then <code>later</code>. When I reopen the comparison, CRO verifies both fingerprints and shows a new finding about the subtotal.</p>
+          <p>In a separate comparison, two findings pointed to the same line. Only one matched the issue in the earlier report. Confirming that match and ruling out the other kept the new issue visible. I can save the decision along with my reasoning and reuse it when I compare those same reports.</p>
         </div>
       </section>
       <section class="case-step" id="scope" aria-labelledby="scope-title">
         <p class="kicker">Intelligent Review Scope · Offline experiment</p>
-        <h2 id="scope-title">Can a system find every file a reviewer needs with a three-file limit?</h2>
-        <p class="lead">After v2.0.0, I studied file selection on 390 synthetic requests. Each study used its own held-out set. Positive requests had a reviewable target. A complete answer had to include every required file. For negatives, the right response was to abstain.</p>
+        <h2 id="scope-title">Picking the right files with only three slots</h2>
+        <p class="lead">After v2.0.0, I tested file selection on 390 synthetic review requests across three studies. Each had its own held-out test set. For positive requests, the goal was to find every file needed for the review. For negative requests, no selection of up to three files was sufficient. Some requests were ambiguous, while others required four files. I tracked responses and abstentions in the first two studies only.</p>
         <div class="study-pair">
           <div>
             <h3>Retrieval · 84 requests</h3>
-            <p>Using file paths alone, TF-IDF found all required files for <strong>21/60</strong> positive requests. Including the changed code raised that to <strong>29/60</strong>. A fixed score combining text and code signals (B5) reached <strong>39/60</strong>. A supervised pairwise ranker matched that count.</p>
+            <p>I started with TF-IDF, which gives uncommon terms more weight. Searching file paths alone turned up every required file for <strong>21/60</strong> positive requests. Including the changed code brought that to <strong>29/60</strong>, the same score as BM25. B5, a fixed formula combining text and code signals, reached <strong>39/60</strong>. A supervised model trained to rank files in pairs matched B5.</p>
           </div>
           <div>
-            <h3>When to answer · 162 requests</h3>
-            <p>The lexical ranking (B5) put every required file in the top three for <strong>72/100</strong> positive requests. Both policies answered the same 62 out of 100 and abstained on the rest. Filtering those three files before sending them (C0) delivered <strong>38/100</strong> complete sets. Sending all three (C2) delivered <strong>46/100</strong>.</p>
-            <p>The wider selection increased extra files on positive requests from 30 to 89. Both policies answered 21/62 negative requests.</p>
+            <h3>Which files to send · 162 requests</h3>
+            <p>For <strong>72/100</strong> positive requests, B5 had already ranked every required file in the top three. Both policies I tested answered the same 62 of the 100 positive requests. C0 filtered the list before sending it and delivered complete sets for <strong>38/100</strong> positives. C2 sent all three files whenever it answered, bringing that to <strong>46/100</strong>.</p>
+            <p>Those eight extra complete sets came at a cost. Across positive requests, the number of extra files sent rose from 30 to 89. Both policies also answered 21/62 negative requests.</p>
           </div>
         </div>
         <div class="primary">
           <h3>Functional coverage · 144 requests</h3>
-          <p>The greedy selector picked up to three files from a pool of up to eight, adding the file that contributed most at each step. The baseline chosen during development combined rankings in round-robin order. For tasks requiring three files, the preregistered goal was to beat its complete selection rate by ten percentage points.</p>
-          <p class="result">Both methods completed 2/48 tasks. The target was missed.</p>
-          <p><strong>I kept the greedy selector experimental.</strong> The results didn’t justify using it to choose files for live reviews.</p>
+          <p>Each method could select up to three files from a pool of at most eight. At each step the greedy selector picked the file that covered the most gaps left by earlier picks. The baseline I’d chosen during development drew from several ranked lists in turn. On requests that needed exactly three files, my preregistered target was to beat the baseline’s rate of complete selections by ten percentage points.</p>
+          <p class="result">The two methods tied. Each found all three files on 2/48 requests.</p>
+          <p><strong>I kept the greedy selector experimental.</strong> It missed the target, so file selection in the guided preview is still manual.</p>
           <figure class="scope-figure">
-            <figcaption>Each symbol represents one of the 48 tasks that required three files.</figcaption>
+            <figcaption>Each symbol shows how the greedy selector did on one of the 48 requests that needed three files.</figcaption>
             <div class="scope-grid">
               <svg class="scope-map" viewBox="0 0 284 92" aria-hidden="true" focusable="false">
                 <defs>
@@ -186,13 +207,13 @@
                 <li><svg width="20" height="20" aria-hidden="true"><use href="#hit"/></svg><strong>2</strong> Complete selection</li>
               </ul>
             </div>
-            <p>All three files reached the candidate pool in 24 tasks. That put the ceiling at 24/48 for a perfect selector. The greedy selector completed 2 and missed the other 22.</p>
+            <p>Only 24 requests had all three files in the candidate pool. That meant even a perfect selector could get at most 24/48 right. The greedy selector found the full set in 2 of those 24 cases and missed at least one file in the other 22.</p>
           </figure>
-          <h3>Why higher recall can still leave a review incomplete</h3>
-          <p>Finding two of three files earns two thirds recall but leaves the reviewer one file short. Across all 112 positives, greedy coverage completed <strong>45/112</strong> versus <strong>33/112</strong> for B5. Macro Recall@3 (the average across requests) rose from 49.70% to 60.57% (+10.86 percentage points before rounding). This secondary comparison used a different baseline and included one- and two-file tasks.</p>
-          <h3>A correct file for a weak reason</h3>
-          <p>For <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/evals/review_scope/docs/findings.md"><code>lib/Strands2.cpp</code></a>, the archived trace cited the digit 2 in a generated identifier. The relevant operation was multiplication by 90. The file matched the label, but that clue didn’t explain the calculation.</p>
-          <p>Synthetic names can give away clues. Human evaluation is still pending, and we don’t yet know how well the selector would work on real repositories.</p>
+          <h3>What Recall@3 tells me</h3>
+          <p>If I find two of the three files a reviewer needs, my recall is two thirds even though the set is incomplete. For this secondary comparison, I switched the baseline to B5 and included requests that needed only one or two files. Across all 112 positives, the greedy selector found complete sets for <strong>45/112</strong> requests compared with <strong>33/112</strong> for B5. Mean Recall@3 across requests rose from 49.70% to 60.57% (+10.86 percentage points before rounding).</p>
+          <h3>A misleading clue in the right file</h3>
+          <p>One request called for three calculations, including the total length of thread in a given number of balls of yarn. The selector correctly picked <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/evals/review_scope/docs/findings.md"><code>lib/Strands2.cpp</code></a>, where the code multiplies the number of balls by 90. Yet the trace pointed to the digit 2 in an automatically generated name.</p>
+          <p>Synthetic names can give away clues by accident. I haven’t tested how well the selector works on real repositories or whether people find it useful in a review.</p>
         </div>
       </section>
       <section class="case-step split" id="sources" aria-labelledby="sources-title">
@@ -201,18 +222,18 @@
           <h2 id="sources-title">Tests and results</h2>
         </div>
         <div>
-          <h3>Advanced CLI since v2.0.0</h3>
-          <p><a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.0.0/docs/release-notes-v2.0.0.md">v2.0.0</a> consolidated eleven scripts into one CLI. From the source directory, run <code>./cro demo</code> to preview a change in the terminal. The CLI works without Qt.</p>
-          <p>You can also inspect an archived synthetic run.</p>
+          <h3>Using the command line</h3>
+          <p>The <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.0.0/docs/release-notes-v2.0.0.md">v2.0.0</a> release combined eleven scripts into one command-line interface (CLI). Run <code>./cro demo</code> from the repository root to try the terminal preview without Qt.</p>
+          <p>You can also inspect a saved run with simulated inputs.</p>
           <pre><code>python3 -B -m code_review_orchestrator <span>inspect-run --run</span> <span>examples/inspect_run/aprobada</span> <span>--format json</span></code></pre>
-          <h3>Experimental evaluation · <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/pull/81">PR #81</a></h3>
-          <p>From the same directory, recalculate metrics from frozen labels and predictions using only the standard library. This runs offline without credentials or model downloads. The public package leaves out the original models, data generators and parameter sweeps. It never trains models or generates new predictions.</p>
+          <h3>Reproducing the metrics · <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/pull/81">PR #81</a></h3>
+          <p>Run the command below from the same directory to recalculate the metrics from the archived labels and predictions. It runs offline with the Python standard library and needs no credentials. The evaluator doesn’t train models or make new predictions. The public package leaves out the original models, data generators and parameter sweeps.</p>
           <pre><code>python3 -B -m evals.review_scope</code></pre>
           <p class="proof"><a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/evals/review_scope/README.md">Study and results</a> <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/evals/review_scope/docs/methodology.md">Methodology</a></p>
-          <h3>Test suite performance</h3>
-          <p>I kept the sequential runner. A <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.2.0/docs/engineering/test-suite-performance/README.md">parallel prototype</a> ran faster locally, but regrouping tests hid a cleanup failure.</p>
-          <h3>Verifying v2.3.0</h3>
-          <p>On Ubuntu 24.04, CI installed the package, opened a visible window through the desktop launcher and exercised the workflow with a simulated reviewer. It also tested reinstallation and removal. These checks cover application behaviour. They do not measure the quality of a live model’s answers.</p>
+          <h3>Why I still run the tests in sequence</h3>
+          <p>A <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.2.0/docs/engineering/test-suite-performance/README.md">parallel prototype</a> ran faster on my machine, but regrouping the tests hid a cleanup error. I discarded it after a three-test example showed that only the sequential runner caught the failure.</p>
+          <h3>What CI checked in v2.3.0</h3>
+          <p>On Ubuntu 24.04, CI installed the package, opened a window through the desktop launcher and ran through the app with a simulated reviewer. It also checked reinstallation and removal. Measuring the quality of the answers would take a separate test with a real model.</p>
           <p class="proof"><a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/51417329185">Ubuntu package</a> <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/51417329217">Test suite on main</a> <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/51415604648/job/158870700531">Podman on PR #91</a></p>
         </div>
       </section>

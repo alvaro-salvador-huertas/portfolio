@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light">
     <meta name="theme-color" content="#173449">
-    <meta name="description" content="Cómo inspeccionar un cambio de Git antes de compartir código con la IA. Demo sin cuenta de Code Review Orchestrator para Ubuntu 24.04 amd64.">
+    <meta name="description" content="Cómo compruebo qué archivos recibirá el revisor de IA antes de compartir código. La demo de Code Review Orchestrator para Ubuntu 24.04 amd64 funciona sin cuenta.">
     <title>Code Review Orchestrator · Caso técnico | Álvaro Salvador Huertas</title>
     <link rel="alternate" hreflang="es" href="index.html">
     <link rel="alternate" hreflang="en" href="en.html">
@@ -13,7 +13,7 @@
     <link rel="preload" href="../assets/fonts/manrope-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../styles.css">
     <link rel="stylesheet" href="../data-crime-scene/case-study.css">
-    <link rel="stylesheet" href="case-study.css?v=20261224-cro">
+    <link rel="stylesheet" href="case-study.css?v=20261224-demo">
     <script src="case-study.js" defer></script>
   </head>
   <body class="case-page orchestrator-case">
@@ -32,121 +32,142 @@
       </header>
       <div class="case-hero site-shell">
         <h1 translate="no">Code Review Orchestrator</h1>
-        <p>¿Qué parte de mi último cambio recibiría un revisor de IA? ¿Qué le faltaría para responder?</p>
+        <p>Antes de pedirle a una IA que revise mi último cambio, quiero saber si va a ver el código que necesita.</p>
         <nav aria-label="Caso técnico">
           <ul class="case-index">
+            <li><a href="#demo">Ver vídeo</a></li>
             <li><a href="#pr-review">Demo local</a></li>
             <li><a href="#evidence">Archivos excluidos</a></li>
             <li><a href="#story">ShiftLab</a></li>
-            <li><a href="#scope">Experimento de IA</a></li>
+            <li><a href="#scope">Selección de archivos</a></li>
             <li><a href="#sources">Pruebas y resultados</a></li>
           </ul>
         </nav>
       </div>
     </div>
     <main class="site-shell" id="main" tabindex="-1">
+      <section class="case-step desktop-demo" id="demo" aria-labelledby="demo-title">
+        <div>
+          <h2 id="demo-title">CRO en 38 segundos</h2>
+          <p id="demo-intro">Así preparo una revisión en un repositorio de prueba. Al final, abro el informe simulado de la demo integrada en CRO.</p>
+        </div>
+        <div>
+          <video controls playsinline preload="none" width="1920" height="1080"
+                 aria-labelledby="demo-title" aria-describedby="demo-intro"
+                 poster="../assets/projects/cro-desktop-demo-v2.3.0.webp"
+                 src="../assets/projects/cro-desktop-demo-v2.3.0.mp4"></video>
+          <div class="demo-links">
+            <details>
+              <summary>Leer descripción</summary>
+              <p>Abro <code>checkout-service</code> y marco dos archivos de Python. CRO excluye un archivo Markdown por su extensión. Pregunto si se mantiene el cargo de un euro por pedido. En la vista previa comparo el parche y las dos versiones del código sin enviar nada.</p>
+              <p>En un ejemplo independiente, el informe simulado muestra que el subtotal inicial pasa de 1 a 0. Pulso «Después · Línea 1» para ver la línea citada. Ningún modelo de IA ha revisado el código.</p>
+            </details>
+            <a href="../assets/projects/cro-desktop-demo-v2.3.0.mp4">Abrir MP4 (16,6 MB)</a>
+          </div>
+        </div>
+      </section>
       <section class="case-step split" id="pr-review" aria-labelledby="pr-review-title">
         <div>
           <p class="kicker">CRO Desktop · v2.3.0 · Ubuntu 24.04 amd64</p>
-          <h2 id="pr-review-title">El subtotal pasa de 1 a 0. ¿Es un error?</h2>
+          <h2 id="pr-review-title">El subtotal inicial pasa de 1 a 0</h2>
         </div>
         <div>
-          <p>El parche confirma el cambio. Para decidir si es correcto, necesito saber qué representa ese 1. Podría ser un coste fijo por pedido. Esa regla no aparece en el archivo de la demo.</p>
-          <p>Diseñé Code Review Orchestrator con ayuda de ChatGPT y Codex para comprobar qué información tiene el revisor antes de decidir si comparto el código.</p>
+          <p>La demo señala la línea exacta donde cambia el subtotal. Si el 1 correspondía a un coste fijo por pedido, al quitarlo estaríamos cobrando de menos. Pero el archivo no dice de dónde sale ese 1. Para decidir si hay un error, tendría que consultar la regla de facturación.</p>
+          <p>Diseñé Code Review Orchestrator (CRO) con ayuda de ChatGPT y Codex para comprobar qué vería el revisor antes de decidir si comparto el código.</p>
         </div>
         <div>
           <h3>Probar la demo sin cuenta</h3>
-          <a class="ubuntu-release" href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/releases/tag/v2.3.0" hreflang="en">Ver descarga para Ubuntu <span aria-hidden="true">↗</span></a>
+          <a class="ubuntu-release" href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/releases/tag/v2.3.0" hreflang="en">Descargar para Ubuntu <span aria-hidden="true">↗</span></a>
         </div>
-        <p>Instala <code>cro-desktop_2.3.0_amd64.deb</code> desde la página de la versión y abre Code Review Orchestrator. Pulsa <strong>«Probar demo»</strong> → <strong>«Ver informe de ejemplo»</strong> → <strong>«Después · Línea 1»</strong>. Verás la línea que cita el informe. El ejemplo es simulado y se queda en tu equipo.</p>
+        <p>Descarga <code>cro-desktop_2.3.0_amd64.deb</code> desde la página de la versión, instálalo y abre Code Review Orchestrator. Pulsa <strong>«Probar demo»</strong>, luego <strong>«Ver informe de ejemplo»</strong> y, por último, <strong>«Después · Línea 1»</strong>. La demo simula la revisión en tu equipo sin enviar código.</p>
         <figure class="desktop-report">
           <a href="../assets/projects/cro-desktop-v230.png">
-            <img src="../assets/projects/cro-desktop-v230.png" width="1336" height="708" alt="CRO muestra un hallazgo simulado sobre subtotal = 0 y un botón para abrir la línea 1 de la versión posterior.">
+            <img src="../assets/projects/cro-desktop-v230.png" width="1336" height="708" alt="El informe simulado de CRO señala «subtotal = 0» y ofrece un botón para abrir la línea 1 del archivo modificado.">
             <span>Abrir imagen completa (1336 × 708)</span>
           </a>
-          <figcaption>Informe simulado de la demo. Pulsa «Después · Línea 1» en la aplicación para comprobar la cita.</figcaption>
+          <figcaption>«Después · Línea 1» te lleva del informe a la línea citada en el archivo.</figcaption>
         </figure>
-        <h3>En tu repositorio</h3>
+        <h3>Qué se envía al revisar tu código</h3>
         <div>
-          <p>Al abrir el proyecto, CRO fija el último commit y su primer padre. Deja fuera los cambios sin confirmar. Puedes consultar las exclusiones, seleccionar hasta tres archivos y escribir una pregunta. Antes de enviar nada, revisa el parche y las versiones completas seleccionadas. Si falta contexto, puedes detenerte o acotar la pregunta.</p>
-          <p>La revisión con IA es opcional. Requiere instalar y autenticar Codex CLI por separado. Solo «Autorizar y enviar una vez» permite compartir las versiones completas seleccionadas, el parche, tu pregunta, las instrucciones y el esquema de respuesta con el proveedor configurado. Puede consumir cuota. Las vistas guardadas y los registros contienen código que puede ser privado.</p>
+          <p>Al abrir un repositorio, CRO fija el último commit y su primer padre para compararlos. Los cambios sin confirmar quedan fuera. Puedes ver qué archivos ha excluido, elegir entre uno y tres y escribir tu pregunta. La vista previa muestra el parche y las versiones completas de los archivos elegidos. Si falta información, aún puedes acotar la pregunta o parar ahí.</p>
+          <p>Para pedir una revisión con IA, instala Codex CLI por separado e inicia sesión. CRO solo envía el código si pulsas «Autorizar y enviar una vez». El proveedor configurado recibe las versiones completas, el parche, tu pregunta, las instrucciones y el esquema de respuesta. El envío puede consumir cuota y generar costes. Guarda las vistas previas y los registros en privado porque contienen código.</p>
         </div>
       </section>
       <section class="case-step split" id="evidence" aria-labelledby="evidence-title">
         <div>
-          <p class="kicker">Alcance de revisión · <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/pull/85">PR #85</a></p>
-          <h2 id="evidence-title">Cinco archivos, uno elegible</h2>
+          <p class="kicker">Archivos excluidos · <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/pull/85">PR #85</a></p>
+          <h2 id="evidence-title">De cinco archivos solo podía elegir uno</h2>
           <figure class="file-scope">
             <div aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-            <figcaption>1 elegible · 3 superan los 24 KiB por versión · 1 excluido por extensión</figcaption>
+            <figcaption>1 disponible · 3 superan los 24 KiB por versión · 1 excluido por su extensión</figcaption>
           </figure>
         </div>
         <div>
-          <p>Con <code>plan_pr_review.py</code> podía revisar cómo se mostraban las exclusiones. ¿Eran correctas? Para responder necesitaba <code>review_diff.py</code>, el propio clasificador. Tanto ese archivo como dos pruebas superaban el límite. La guía en Markdown también quedó fuera.</p>
-          <p>En ese caso limitaría la pregunta a la presentación o buscaría el clasificador por separado. <strong>Una vista válida puede ser insuficiente.</strong></p>
+          <p>En la PR #85, CRO dejó fuera <code>review_diff.py</code>, justo donde se decide qué archivos entran en la revisión. Tanto ese archivo como los dos de pruebas superaban el límite de 24 KiB por versión. La guía en Markdown quedó fuera por su extensión. Solo podía seleccionar <code>plan_pr_review.py</code>, que muestra los motivos de las exclusiones.</p>
+          <p>Eso me bastaba para revisar cómo se presentaba cada exclusión. <strong>Para saber si el filtro había descartado los archivos correctos, tendría que examinarlo por separado.</strong></p>
         </div>
       </section>
       <section class="case-step split" aria-labelledby="checks-title">
         <div>
           <p class="kicker">Arquitectura</p>
-          <h2 id="checks-title">Separar la revisión de la ejecución</h2>
+          <h2 id="checks-title">Qué comprueba CRO en cada caso</h2>
           <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.3.0/README.es.md">Ver la guía y el código ↗</a>
         </div>
         <div>
-          <h3>Revisión asistida por IA</h3>
-          <p>CRO comprueba que cada cita aparece en la línea indicada de la versión seleccionada. Decidir si esa línea demuestra un error sigue siendo una tarea humana. La revisión de escritorio es estática y no ejecuta el proyecto ni sus pruebas.</p>
-          <p>En el flujo avanzado puedo autorizar a un planificador para que proponga archivos y criterios. Antes de autorizar al revisor compruebo las versiones y el parche. Los identificadores de Git fijan el código. Las huellas SHA-256 permiten comprobar si los materiales guardados han cambiado.</p>
-          <h3 id="isolation"><span id="isolation-title">El aislamiento empieza al buscar las pruebas</span></h3>
-          <p>En una tarea de Python, un agente trabaja en una copia. El evaluador independiente puede importar código al buscar pruebas, así que aíslo tanto el descubrimiento como la ejecución con <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.3.0/docs/aislamiento-evaluador-python.md" hreflang="es">Podman rootless</a>, sin red externa, con entradas de solo lectura y cuotas de salida. Si falla el aislamiento, el proceso se detiene. Los agentes quedan fuera de ese entorno. Yo decido si integro el cambio.</p>
+          <h3>Revisión estática</h3>
+          <p>La aplicación de escritorio compara lo que cita el revisor con la línea correspondiente de la versión elegida, sin ejecutar el proyecto ni sus pruebas. En el ejemplo del subtotal, CRO puede confirmar que la línea dice «subtotal = 0». Decidir si esa línea demuestra que hay un error me corresponde a mí.</p>
+          <p>En el flujo avanzado puedo autorizar a un agente a proponer archivos y criterios de revisión. Compruebo las dos versiones y el parche antes de autorizar por separado al revisor. Los materiales pueden ocupar hasta 160 KiB en conjunto. Los identificadores de Git fijan las versiones del código y las huellas SHA-256 permiten detectar cambios en los materiales guardados.</p>
+          <h3 id="isolation"><span id="isolation-title">Buscar pruebas también puede ejecutar código</span></h3>
+          <p>Cuando encargo una tarea de Python a un agente, trabaja en una copia del proyecto. El evaluador independiente puede importar código con solo buscar las pruebas. Por eso uso <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.3.0/docs/aislamiento-evaluador-python.md" hreflang="es">Podman sin privilegios</a> para aislar tanto la búsqueda como la ejecución. El contenedor no tiene acceso a la red externa, las entradas son de solo lectura y la salida tiene un límite. Si falla el aislamiento, el proceso se detiene. Los agentes se ejecutan fuera del contenedor y yo decido si integro el cambio.</p>
         </div>
       </section>
       <section class="case-step split" id="story" aria-labelledby="step-1-title">
         <div>
           <p class="kicker">ShiftLab · PR #2</p>
-          <h2 id="step-1-title">¿Tres archivos o una exportación a medias?</h2>
+          <h2 id="step-1-title">Una exportación que se quedaba a medias</h2>
           <a href="https://github.com/alvaro-salvador-huertas/shift-lab/pull/2">Ver el cambio ↗</a>
         </div>
         <div>
-          <p>En ShiftLab, la opción <code>--from-results</code> debía regenerar tres informes a partir de un JSON guardado, sin reentrenar ni alterar el umbral o los recuentos. Esta revisión fue anterior al evaluador aislado.</p>
-          <h3 id="step-2-title">Un hallazgo que había que reproducir</h3>
-          <p>El revisor señaló que un carácter Unicode no válido podía dejar la exportación a medias. Tras reproducir el fallo, la solución fue <strong>codificar las tres salidas en UTF-8 antes de crear el directorio</strong>.</p>
-          <p id="step-3-title">Una prueba de regresión cubrió el fallo. Pasaron las 61 pruebas de ShiftLab, la segunda revisión terminó sin hallazgos y el JSON histórico produjo los tres informes con el umbral y los recuentos originales. El cambio se integró en <a href="https://github.com/alvaro-salvador-huertas/shift-lab/commit/5d3ad83ef20c7ad009cb2044b71dbd6c52fd3ddc"><code>5d3ad83</code></a>.</p>
-          <h3 id="step-4-title">Una comprobación más antes del merge</h3>
-          <p>En la <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.0.0/docs/evaluacion-review-diff.md#revisión-antes-del-merge-de-shiftlab-3">PR #3 de ShiftLab</a>, el revisor no detectó problemas, pero sugirió una comprobación más. ¿Qué pasaría si apareciese el destino durante la carga? El asistente de IA probó ese caso sobre el commit candidato fijado. El exportador lanzó <code>FileExistsError</code> y conservó el archivo existente. Cuando pasó la CI, di el visto bueno al merge.</p>
+          <p>Añadí <code>--from-results</code> a ShiftLab para regenerar tres informes a partir de un JSON guardado. El comando debía conservar el umbral y los recuentos originales sin volver a entrenar el modelo. Esta revisión fue anterior al evaluador aislado de CRO.</p>
+          <h3 id="step-2-title">El fallo al escribir los archivos</h3>
+          <p>El revisor avisó de que un carácter Unicode no válido podía interrumpir la exportación cuando ya se habían escrito algunos archivos. Reproduje el fallo y cambié el orden de las operaciones para <strong>codificar las tres salidas en UTF-8 antes de crear la carpeta de destino</strong>.</p>
+          <p id="step-3-title">Añadí una prueba de regresión y pasaron las 61 pruebas de ShiftLab. La segunda revisión terminó sin hallazgos. Con el JSON histórico, el comando generó los tres informes y conservó el umbral y los recuentos originales. El cambio se integró en <a href="https://github.com/alvaro-salvador-huertas/shift-lab/commit/5d3ad83ef20c7ad009cb2044b71dbd6c52fd3ddc"><code>5d3ad83</code></a>.</p>
+          <h3 id="step-4-title">Si el destino aparece durante la carga</h3>
+          <p>En la <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.0.0/docs/evaluacion-review-diff.md#revisión-antes-del-merge-de-shiftlab-3">PR #3 de ShiftLab</a>, el revisor no encontró errores, pero sugirió comprobar qué ocurriría si alguien creara un archivo en la ruta de destino mientras se leía el JSON. El asistente de IA probó ese caso sobre el mismo commit que había revisado CRO. El exportador lanzó <code>FileExistsError</code> y dejó intacto el archivo. Cuando pasaron las pruebas de integración continua, autoricé el merge.</p>
         </div>
       </section>
       <section class="case-step split" id="compare-reviews" aria-labelledby="compare-reviews-title">
         <div>
           <p class="kicker">Revisiones guardadas</p>
-          <h2 id="compare-reviews-title">¿Qué hallazgo es nuevo?</h2>
+          <h2 id="compare-reviews-title">Cómo distingo un problema nuevo de uno ya conocido</h2>
         </div>
         <div>
-          <p>En la <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/README.md#quick-start" hreflang="en">demo de comparación</a>, el inventario ordena los informes sintéticos por nombre de directorio. Por eso, al buscar <code>src/informe final.py</code>, aparece <code>later</code> antes que <code>older</code>. Yo indico expresamente que <code>older</code> es la revisión anterior y <code>later</code> la posterior. Al reabrir la pareja, el comparador verifica ambas huellas y muestra un hallazgo nuevo sobre el subtotal.</p>
-          <p>Incluso puede haber dos hallazgos en la misma línea. En otra comparación, confirmar una coincidencia y descartar la otra permitió mantener visible el problema nuevo. Puedo guardar la decisión y el motivo para reutilizarlos con esos mismos informes.</p>
+          <p>En la <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/README.md#quick-start" hreflang="en">demo de comparación</a>, CRO ordena los informes simulados por nombre de carpeta. Al buscar <code>src/informe final.py</code>, aparece <code>later</code> antes que <code>older</code>. Para compararlos en orden cronológico, elijo primero <code>older</code> y después <code>later</code>. Cuando vuelvo a abrir la comparación, CRO verifica las huellas de ambos informes y muestra un nuevo hallazgo sobre el subtotal.</p>
+          <p>En otra comparación había dos hallazgos en la misma línea. Solo uno coincidía con el del informe anterior. Al confirmar esa coincidencia y descartar la otra, el problema nuevo quedó visible. Puedo guardar la decisión y el motivo para la próxima vez que compare esos dos informes.</p>
         </div>
       </section>
       <section class="case-step" id="scope" aria-labelledby="scope-title">
-        <p class="kicker">Intelligent Review Scope · Evaluación experimental</p>
-        <h2 id="scope-title">¿Puede el sistema encontrar todos los archivos necesarios si solo puede proponer tres?</h2>
-        <p class="lead">Después de v2.0.0, estudié la selección de archivos con 390 consultas sintéticas. Cada estudio tenía su propio conjunto de evaluación. Las consultas positivas tenían un objetivo revisable y había que encontrar todos los archivos imprescindibles. En las negativas, lo adecuado era abstenerse.</p>
+        <p class="kicker">Intelligent Review Scope · Experimento sin conexión</p>
+        <h2 id="scope-title">Cómo elegir tres archivos para una revisión</h2>
+        <p class="lead">Después de publicar la v2.0.0, probé varios métodos de selección con 390 consultas sintéticas repartidas en tres estudios. Cada uno tenía su propio conjunto de evaluación. En las consultas positivas había que encontrar todos los archivos necesarios para responder. En las negativas, ninguna selección de hasta tres archivos bastaba. Algunas peticiones eran ambiguas y otras requerían cuatro archivos. Solo en los dos primeros estudios medí cuándo respondía el sistema y cuándo se abstenía.</p>
         <div class="study-pair">
           <div>
-            <h3>Recuperación · 84 consultas</h3>
-            <p>Con solo las rutas, TF-IDF encontró todos los archivos necesarios en <strong>21/60</strong> consultas positivas. Al incluir el código modificado, llegó a <strong>29/60</strong>. Una puntuación fija que combina señales del texto y del código (B5) alcanzó <strong>39/60</strong>. El modelo supervisado por pares igualó esa cifra.</p>
+            <h3>Búsqueda de archivos · 84 consultas</h3>
+            <p>Con TF-IDF, que da más peso a los términos poco frecuentes, encontré todos los archivos necesarios en <strong>21/60</strong> consultas positivas al buscar solo en las rutas. Al incluir el código modificado llegué a <strong>29/60</strong>, el mismo resultado que con BM25. B5, una fórmula fija que combina pistas del texto y del código, acertó en <strong>39/60</strong>. El modelo supervisado que aprendía a ordenar archivos comparándolos por parejas igualó a B5.</p>
           </div>
           <div>
-            <h3>Cuándo responder · 162 consultas</h3>
-            <p>El ranking léxico (B5) situó todos los archivos necesarios entre los tres primeros en <strong>72/100</strong> consultas positivas. Las dos políticas respondieron a las mismas 62 de las 100 y se abstuvieron en las demás. Al filtrar esos tres archivos antes de enviarlos (C0), se entregaron <strong>38/100</strong> selecciones completas. Al enviar los tres (C2), se llegó a <strong>46/100</strong>.</p>
-            <p>Con la selección más amplia, los archivos adicionales en consultas positivas pasaron de 30 a 89. Ambas políticas respondieron a 21/62 consultas negativas.</p>
+            <h3>Qué archivos enviar · 162 consultas</h3>
+            <p>En <strong>72/100</strong> consultas positivas, B5 ya situaba todos los archivos necesarios entre los tres primeros. Las dos reglas que probé respondieron a las mismas 62 de las 100 consultas positivas. C0 filtraba la lista antes de enviarla y entregó el conjunto completo en <strong>38/100</strong> consultas. C2 enviaba los tres archivos siempre que respondía y llegó a <strong>46/100</strong>.</p>
+            <p>Al enviar los tres, recuperé ocho selecciones completas, pero el número de archivos adicionales en consultas positivas pasó de 30 a 89. Las dos reglas respondieron a 21/62 consultas negativas.</p>
           </div>
         </div>
         <div class="primary">
-          <h3>Cobertura funcional · 144 consultas</h3>
-          <p>De un máximo de ocho candidatos, el selector voraz elegía en cada paso el archivo que más aportaba, hasta reunir tres. La referencia elegida en desarrollo combina listas por turnos. Para las tareas que exigían tres archivos, el objetivo prerregistrado era superar su tasa de selecciones completas en diez puntos porcentuales.</p>
-          <p class="result">Ambos métodos resolvieron 2/48 tareas. No se alcanzó el objetivo.</p>
-          <p><strong>Mantuve el selector voraz en fase experimental.</strong> Los resultados no justificaban usarlo para elegir archivos en revisiones reales.</p>
+          <h3>Cobertura de la tarea · 144 consultas</h3>
+          <p>Cada método podía elegir hasta tres archivos de una lista de ocho candidatos como máximo. El selector voraz escogía en cada paso el archivo que mejor cubría lo que faltaba de la consulta. Como referencia elegí durante el desarrollo un método que tomaba archivos por turnos de varias listas. En las tareas que requerían tres archivos, el objetivo que registré antes de la prueba era superar en diez puntos porcentuales la tasa de selecciones completas del método de referencia.</p>
+          <p class="result">Los dos métodos empataron. Cada uno encontró los tres archivos en 2/48 tareas.</p>
+          <p><strong>Dejé el selector voraz en fase experimental.</strong> Al no alcanzar el objetivo, mantuve la selección manual en la vista guiada.</p>
           <figure class="scope-figure">
-            <figcaption>Cada símbolo representa una de las 48 tareas que exigían tres archivos.</figcaption>
+            <figcaption>Cada símbolo representa una de las 48 tareas que exigían tres archivos. El gráfico muestra qué hizo el selector voraz.</figcaption>
             <div class="scope-grid">
               <svg class="scope-map" viewBox="0 0 284 92" aria-hidden="true" focusable="false">
                 <defs>
@@ -186,13 +207,13 @@
                 <li><svg width="20" height="20" aria-hidden="true"><use href="#hit"/></svg><strong>2</strong> Selección completa</li>
               </ul>
             </div>
-            <p>En 24 tareas estaban los tres archivos entre los candidatos. Ese era el máximo posible para un selector perfecto (24/48). El selector voraz resolvió 2 y falló en las otras 22.</p>
+            <p>Solo en 24 tareas llegaron los tres archivos a la lista de candidatos. Incluso un selector perfecto habría acertado como máximo en 24/48. De esas 24 tareas, el selector voraz completó 2 y dejó fuera algún archivo necesario en las otras 22.</p>
           </figure>
-          <h3>Cómo puede subir el recall y quedar incompleta la revisión</h3>
-          <p>Encontrar dos de tres archivos da un recall de dos tercios, pero al revisor le sigue faltando un archivo. En las 112 positivas, el selector voraz completó <strong>45/112</strong> frente a <strong>33/112</strong> de B5. El Recall@3 macro (la media por consulta) subió del 49,70 % al 60,57 % (+10,86 puntos porcentuales antes de redondear). Esta comparación secundaria usa otra referencia e incluye las tareas de uno y dos archivos.</p>
-          <h3>Un acierto con una pista engañosa</h3>
-          <p>Para <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/evals/review_scope/docs/findings.md" hreflang="en"><code>lib/Strands2.cpp</code></a>, el registro citaba el dígito 2 de un identificador generado artificialmente. La operación relevante era multiplicar por 90. El archivo era el correcto, pero esa pista no explicaba el cálculo.</p>
-          <p>Los nombres sintéticos pueden dar pistas accidentales. La evaluación humana sigue pendiente y queda por comprobar si los resultados se trasladan a repositorios reales.</p>
+          <h3>Qué mide Recall@3</h3>
+          <p>Si encuentro dos de los tres archivos necesarios, el recall es de dos tercios, aunque la selección esté incompleta. Para esta comparación secundaria usé B5 como referencia e incluí también las tareas que requerían uno o dos archivos. En las 112 consultas positivas, el selector voraz reunió el conjunto completo en <strong>45/112</strong> casos frente a <strong>33/112</strong> con B5. El Recall@3 medio por consulta pasó del 49,70 % al 60,57 % (+10,86 puntos porcentuales antes de redondear).</p>
+          <h3>La pista equivocada en el archivo correcto</h3>
+          <p>Una consulta pedía tres operaciones. Una de ellas consistía en calcular cuántos metros de hilo había en varios ovillos. El selector acertó al elegir <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/evals/review_scope/docs/findings.md" hreflang="en"><code>lib/Strands2.cpp</code></a>, donde se multiplica el número de ovillos por 90. Sin embargo, la pista que figuraba en el registro era el 2 de un nombre generado automáticamente.</p>
+          <p>Los nombres sintéticos pueden dar pistas por casualidad. Queda por comprobar cómo funcionaría el selector en repositorios reales y si les resultaría útil a quienes revisan el código.</p>
         </div>
       </section>
       <section class="case-step split" id="sources" aria-labelledby="sources-title">
@@ -201,19 +222,19 @@
           <h2 id="sources-title">Pruebas y resultados</h2>
         </div>
         <div>
-          <h3>CLI avanzada desde v2.0.0</h3>
-          <p>En <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.0.0/docs/notas-v2.0.0.md">v2.0.0</a> se unificaron once scripts en una CLI. Desde la raíz del código fuente, ejecuta <code>./cro demo</code> para probar la vista en la terminal. La CLI funciona sin Qt.</p>
-          <p>También puedes consultar una ejecución sintética archivada.</p>
+          <h3>La herramienta de línea de comandos</h3>
+          <p>Desde la <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.0.0/docs/notas-v2.0.0.md">v2.0.0</a>, una sola interfaz de línea de comandos (CLI) reúne once scripts y funciona sin Qt. Para ver la demo en la terminal, ejecuta <code>./cro demo</code> desde la raíz del repositorio.</p>
+          <p>También puedes consultar una ejecución simulada que ya está guardada.</p>
           <pre><code>python3 -B -m code_review_orchestrator <span>inspect-run --run</span> <span>examples/inspect_run/aprobada</span> <span>--format json</span></code></pre>
-          <h3>Evaluación experimental · <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/pull/81">PR #81</a></h3>
-          <p>Desde la misma carpeta, el evaluador recalcula las métricas con etiquetas y predicciones congeladas. Solo necesita la biblioteca estándar. Funciona sin conexión, credenciales ni descargas de modelos. El paquete público excluye los modelos originales, los generadores de datos y los barridos de parámetros. No entrena modelos ni genera predicciones.</p>
+          <h3>Cómo reproducir las métricas · <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/pull/81">PR #81</a></h3>
+          <p>Desde la misma carpeta puedes recalcular las métricas con las etiquetas y predicciones guardadas. Basta con la biblioteca estándar de Python. El evaluador funciona sin conexión ni credenciales y no entrena modelos ni genera predicciones. El paquete público no incluye los modelos originales, los generadores de datos ni los barridos de parámetros.</p>
           <pre><code>python3 -B -m evals.review_scope</code></pre>
           <p class="proof"><a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/evals/review_scope/README.md" hreflang="en">Estudio y resultados</a> <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/evals/review_scope/docs/methodology.md" hreflang="en">Metodología</a></p>
-          <h3>Rendimiento de las pruebas</h3>
-          <p>Mantuve la suite secuencial. Un <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.2.0/docs/engineering/test-suite-performance/README.md" hreflang="en">prototipo paralelo</a> reducía el tiempo local, pero al reagrupar las pruebas ocultaba un error de limpieza.</p>
-          <h3>Validación de v2.3.0</h3>
-          <p>En Ubuntu 24.04, la integración continua instaló el paquete, abrió la ventana con el lanzador del sistema y comprobó el recorrido con un revisor simulado. También probó la reinstalación y la retirada. La prueba cubre el funcionamiento de la aplicación. La calidad de las respuestas de un modelo real queda sin medir.</p>
-          <p class="proof"><a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/51417329185">Paquete de Ubuntu</a> <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/51417329217">Suite de main</a> <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/51415604648/job/158870700531">Podman en la PR #91</a></p>
+          <h3>Por qué sigo ejecutando las pruebas en serie</h3>
+          <p>Un <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.2.0/docs/engineering/test-suite-performance/README.md" hreflang="en">prototipo en paralelo</a> tardaba menos en mi equipo, pero al reagrupar las pruebas ocultaba un error de limpieza. Lo descarté porque, con los mismos tres casos de prueba, solo la ejecución en serie detectaba el fallo al terminar.</p>
+          <h3>Qué se comprobó en la v2.3.0</h3>
+          <p>En Ubuntu 24.04, la integración continua instaló el paquete, abrió la ventana desde el lanzador del sistema y recorrió la aplicación con un revisor simulado. También comprobó la reinstalación y la desinstalación. Para medir la calidad de las respuestas haría falta probar un modelo real.</p>
+          <p class="proof"><a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/51417329185">Paquete de Ubuntu</a> <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/51417329217">Pruebas de main</a> <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/51415604648/job/158870700531">Podman en la PR #91</a></p>
         </div>
       </section>
     </main>

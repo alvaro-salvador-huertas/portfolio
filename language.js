@@ -2,9 +2,17 @@
    Translate only leaf text and explicitly declared attributes. */
 (() => {
   const messages = {
+    "orchestrator.video": {
+      "en": "Watch the demo (38s)",
+      "es": "Ver la demo (38 s)"
+    },
+    "orchestrator.videoHref": {
+      "en": "code-review-orchestrator/en.html#demo",
+      "es": "code-review-orchestrator/#demo"
+    },
     "orchestrator.caseStudy": {
-      "en": "View case study",
-      "es": "Ver caso técnico"
+      "en": "Read the case study",
+      "es": "Leer el caso técnico"
     },
     "orchestrator.caseStudyHref": {
       "en": "code-review-orchestrator/en.html",
@@ -15,8 +23,8 @@
       "es": "Álvaro Salvador Huertas - Ingeniería de software e IA aplicada"
     },
     "page.description": {
-      "en": "I’m a third-year Computer Engineering student at the University of Granada. I build developer tools and run reproducible experiments to evaluate AI systems.",
-      "es": "Estudio tercero de Ingeniería Informática en la Universidad de Granada. Desarrollo herramientas para programadores y evalúo sistemas de IA con experimentos reproducibles."
+      "en": "I’m a third-year Computer Engineering student at the University of Granada. I build code review tools and run reproducible experiments to understand where AI models go wrong.",
+      "es": "Estudio tercero de Ingeniería Informática en la Universidad de Granada. Creo herramientas para revisar código y diseño experimentos reproducibles para entender cuándo fallan los modelos de IA."
     },
     "skip": {
       "en": "Skip to content",
@@ -59,44 +67,44 @@
       "es": "Contacto"
     },
     "hero.description": {
-      "en": "I’m a third-year Computer Engineering student at the University of Granada. I build developer tools and run reproducible experiments to evaluate AI systems.",
-      "es": "Estudio tercero de Ingeniería Informática en la Universidad de Granada. Desarrollo herramientas para programadores y evalúo sistemas de IA con experimentos reproducibles."
+      "en": "I’m a third-year Computer Engineering student at the University of Granada. I build code review tools and run reproducible experiments to understand where AI models go wrong.",
+      "es": "Estudio tercero de Ingeniería Informática en la Universidad de Granada. Creo herramientas para revisar código y diseño experimentos reproducibles para entender cuándo fallan los modelos de IA."
     },
     "hero.projects": {
       "en": "View projects",
       "es": "Ver proyectos"
     },
     "about.intro": {
-      "en": "I’m looking for a software engineering or applied AI internship where I can contribute to a team and learn from experienced engineers.",
-      "es": "Busco prácticas en ingeniería de software o IA aplicada para contribuir al trabajo de un equipo y aprender de ingenieros con experiencia."
+      "en": "I’m looking for an internship in software engineering or applied AI.",
+      "es": "Busco prácticas en ingeniería de software o IA aplicada."
     },
     "about.focus": {
-      "en": "I use Python to reproduce failures and independently test changes suggested by AI agents. In a code review experiment, I measured how often each method found every file the reviewer needed. The results didn’t justify adopting the new method.",
-      "es": "Uso Python para reproducir fallos y comprobar con pruebas independientes los cambios que proponen los agentes de IA. En un experimento de revisión de código, medí con qué frecuencia cada método encontraba todos los archivos necesarios. Los resultados no justificaban adoptar el nuevo método."
+      "en": "When an AI agent suggests a fix, I use Python to reproduce the bug and test the change independently.",
+      "es": "Cuando un agente de IA propone una corrección, uso Python para reproducir el fallo y probar el cambio por mi cuenta."
     },
     "orchestrator.status": {
       "en": "Stable release · v2.3.0",
       "es": "Versión estable · v2.3.0"
     },
     "orchestrator.problem": {
-      "en": "Which parts of a change will the AI reviewer see?",
-      "es": "¿Qué código verá la IA y qué quedará fuera?"
+      "en": "Which parts of my commit will the AI reviewer see?",
+      "es": "¿Qué parte de mi último commit verá el revisor de IA?"
     },
     "orchestrator.summary": {
-      "en": "I built a desktop app for inspecting Git changes before sharing code with an AI reviewer. The Ubuntu demo lets you jump from a simulated finding to the exact line it cites, with no account required.",
-      "es": "Creé una aplicación de escritorio para inspeccionar cambios de Git antes de compartirlos con la IA. La demo para Ubuntu permite saltar de un hallazgo simulado a la línea exacta del archivo sin crear una cuenta."
+      "en": "I built a desktop app that shows you which files a review would include before you share any code. In the Ubuntu demo, you can follow a simulated finding straight to the line it cites. You don’t need an account.",
+      "es": "Creé una aplicación de escritorio para ver qué archivos entran en la revisión antes de compartir el código. En la demo para Ubuntu puedes ir del informe simulado a la línea exacta que cita, sin crear una cuenta."
     },
     "orchestrator.release": {
-      "en": "View Ubuntu download",
-      "es": "Ver descarga para Ubuntu"
+      "en": "Download for Ubuntu",
+      "es": "Descargar para Ubuntu"
     },
     "orchestrator.research": {
-      "en": "With a three-file limit, two methods found the complete set in just 2 of 48 synthetic cases each. I kept file selection manual in the guided preview.",
-      "es": "Probé dos métodos para elegir tres archivos. Cada uno encontró los tres necesarios en solo 2 de 48 casos sintéticos. Mantuve la selección manual en la vista guiada."
+      "en": "I tried two ways of choosing up to three files. Each found all three required files in just 2 of 48 synthetic cases, so I kept file selection manual in the guided preview.",
+      "es": "Probé dos métodos con 48 consultas sintéticas que requerían tres archivos. Cada uno encontró los tres solo dos veces, así que mantuve la selección manual en la vista guiada."
     },
     "orchestrator.evaluation": {
-      "en": "Explore the experiment",
-      "es": "Ver experimento"
+      "en": "See the results",
+      "es": "Ver resultados (inglés)"
     },
     "orchestrator.caseLanguage": {
       "en": "en",
@@ -123,12 +131,12 @@
       "es": "Pruebas independientes"
     },
     "orchestrator.testsAction": {
-      "en": "Evaluate the candidate in rootless Podman",
-      "es": "Evalúan el candidato en Podman rootless"
+      "en": "Check the change in rootless Podman",
+      "es": "Comprueban el cambio en Podman sin privilegios"
     },
     "orchestrator.reviewGate": {
-      "en": "Only with passing tests and valid evidence",
-      "es": "Solo con pruebas superadas y evidencia válida"
+      "en": "Only if tests pass and the evidence is valid",
+      "es": "Solo si pasan las pruebas y la evidencia es válida"
     },
     "orchestrator.reviewer": {
       "en": "Reviewer agent",
@@ -139,24 +147,24 @@
       "es": "Examina el código y la evidencia"
     },
     "orchestrator.controller": {
-      "en": "Python controller’s decision",
-      "es": "Decisión del controlador Python"
+      "en": "Python controller",
+      "es": "Controlador en Python"
     },
     "orchestrator.decision": {
-      "en": "Approve without integrating, request a correction or stop",
-      "es": "Aprobar sin incorporar, pedir una corrección o detener"
+      "en": "Approves without merging, requests a fix or stops the run",
+      "es": "Aprueba sin integrar, pide una corrección o detiene el proceso"
     },
     "orchestrator.budget": {
-      "en": "Up to 2 attempts in total. A correction needs remaining budget and valid evidence; technical errors stop the run.",
-      "es": "Hasta 2 intentos en total. Una corrección requiere presupuesto disponible y evidencia válida; los errores técnicos detienen la ejecución."
+      "en": "Up to 2 attempts. A retry requires valid evidence and enough budget. Technical errors stop the run.",
+      "es": "Hay hasta 2 intentos. Para repetir hacen falta presupuesto y evidencia válida. Un error técnico detiene el proceso."
     },
     "orchestrator.records": {
-      "en": "Logs retained at each stage",
-      "es": "Registros conservados en cada etapa"
+      "en": "Each step is logged",
+      "es": "Cada paso queda registrado"
     },
     "orchestrator.caption": {
-      "en": "Python task · How an agent’s proposal is checked (illustration).",
-      "es": "Tarea de Python · Cómo se comprueba la propuesta de un agente (esquema)."
+      "en": "How CRO tests an agent’s Python changes separately from static review.",
+      "es": "Cómo comprueba CRO los cambios en Python que propone un agente. Estas pruebas se ejecutan aparte de la revisión estática."
     },
     "git.status": {
       "en": "AI agent prototype",
@@ -164,7 +172,7 @@
     },
     "git.summary": {
       "en": "I built this terminal assistant to answer Git questions using Codex CLI and local notes.",
-      "es": "He creado este asistente para consultar dudas sobre Git desde la terminal, con Codex CLI y notas locales."
+      "es": "Creé este asistente para resolver dudas sobre Git desde la terminal con Codex CLI y notas locales."
     },
     "git.technologies": {
       "en": "git-docs-agent technologies",
@@ -203,16 +211,16 @@
       "es": "Respuesta con fuentes"
     },
     "development": {
-      "en": "I use Codex to help develop these projects. I review the code and check how it behaves.",
-      "es": "Uso Codex como apoyo para desarrollar estos proyectos. Reviso el código y compruebo cómo funciona."
+      "en": "I use Codex to help me develop these projects. I review the code and check how it works.",
+      "es": "Desarrollo estos proyectos con ayuda de Codex. Reviso el código y compruebo cómo funciona."
     },
     "skills.title": {
       "en": "Skills",
       "es": "Competencias"
     },
     "skills.workspace": {
-      "en": "Explore the methods, code and results behind my projects.",
-      "es": "Consulta los métodos, el código y los resultados de mis proyectos."
+      "en": "See how I used these skills in my projects.",
+      "es": "Así he aplicado estas competencias en mis proyectos."
     },
     "learning.title": {
       "en": "Currently learning",
@@ -231,8 +239,8 @@
       "es": "Español e inglés"
     },
     "languages.level": {
-      "en": "Native proficiency in both",
-      "es": "Dominio nativo de ambos"
+      "en": "Native Spanish · C2 English",
+      "es": "Español nativo · Inglés C2"
     },
     "contact.title": {
       "en": "Let’s talk.",
@@ -267,12 +275,12 @@
       "es": "Fuentes"
     },
     "git.caption": {
-      "en": "Illustrative workflow with an example answer.",
-      "es": "Esquema ilustrativo con una respuesta de ejemplo."
+      "en": "An example answer and the notes it draws on.",
+      "es": "Ejemplo de respuesta con las notas en las que se basa."
     },
     "crime.caseStudy": {
-      "en": "View case study",
-      "es": "Ver caso técnico"
+      "en": "How I tested a queue for simultaneous requests",
+      "es": "Cómo probé una cola para solicitudes simultáneas"
     },
     "crime.caseStudyHref": {
       "en": "data-crime-scene/en.html",
@@ -283,12 +291,12 @@
       "es": "Código y demo públicos"
     },
     "crime.problem": {
-      "en": "An interactive machine learning lab for investigating data leakage and comparing evaluation procedures.",
-      "es": "Laboratorio interactivo de machine learning para investigar fugas de información y comparar procedimientos de evaluación."
+      "en": "What if a model predicting returns can see what happened after checkout?",
+      "es": "¿Qué pasa si un modelo que predice devoluciones ya sabe qué ocurrió después de la compra?"
     },
     "crime.summary": {
-      "en": "Guided, Laboratory and Detective modes combine real training on synthetic data, eight case files with evidence and interventions, and reproducible JSON reports. The project puts experimental design, model evaluation and automated testing into practice.",
-      "es": "Los modos Guiado, Laboratorio y Detective combinan entrenamiento real sobre datos sintéticos, ocho expedientes con evidencias e intervenciones e informes JSON reproducibles. El proyecto aplica diseño experimental, evaluación de modelos y pruebas automatizadas."
+      "en": "I built a machine learning lab to explore data leakage. Guided Mode and Laboratory let you train models on synthetic data and compare ways of evaluating them. In Detective Mode, you can weigh the evidence in eight cases and test your diagnosis. You can save reproducible JSON reports.",
+      "es": "Creé un laboratorio de aprendizaje automático para investigar fugas de información. En Guiado y Laboratorio puedes entrenar modelos con datos sintéticos y comparar formas de evaluarlos. En Detective analizas las pistas de ocho expedientes y pones a prueba tu diagnóstico. Puedes guardar informes reproducibles en JSON."
     },
     "crime.technologies": {
       "en": "Data Crime Scene technologies",
@@ -315,12 +323,12 @@
       "es": "276 pruebas automatizadas"
     },
     "crime.imageAlt": {
-      "en": "Data Crime Scene’s Guided Mode: mode selector and initial case brief, with the prediction objective and timing. Interface in Spanish.",
-      "es": "Modo Guiado de Data Crime Scene: selector de modos e informe inicial del expediente, con el objetivo y el momento de predicción."
+      "en": "The Spanish Guided Mode screen shows the mode selector and the first case. The model has to predict at checkout whether a customer will return an order.",
+      "es": "El modo Guiado muestra el selector de modos y el primer expediente. El modelo debe predecir en el momento de la compra si el cliente devolverá el pedido."
     },
     "crime.caption": {
-      "en": "Guided Mode · real application screenshot, before running the experiment.",
-      "es": "Recorrido guiado · captura real de la aplicación, antes de ejecutar el experimento."
+      "en": "Guided Mode before the first experiment runs.",
+      "es": "Modo Guiado antes de ejecutar el primer experimento."
     },
     "crime.imageLink": {
       "en": "View full-size screenshot (in Spanish)",
@@ -331,16 +339,16 @@
       "es": "Código público · aplicación local"
     },
     "shift.problem": {
-      "en": "How do image classifiers behave when their inputs change?",
-      "es": "¿Cómo se comportan los clasificadores cuando cambian sus imágenes de entrada?"
+      "en": "Does training on altered images help a classifier recognize noisy digits?",
+      "es": "¿Ayuda el aumento de datos a reconocer dígitos con ruido?"
     },
     "shift.summary": {
-      "en": "I built a robustness lab comparing five classifiers on handwritten digits under noise, blur and contrast changes, with and without training augmentation. It separates training, validation and test, and provides per-image predictions and reproducible JSON reports.",
-      "es": "He creado un laboratorio de robustez que compara cinco clasificadores sobre dígitos manuscritos con ruido, desenfoque y cambios de contraste, con y sin aumentación del entrenamiento. Separa entrenamiento, validación y test, y conserva predicciones por imagen e informes JSON reproducibles."
+      "en": "I compared five classifiers on real handwritten digits, keeping training, validation and test images separate. I simulated noise, blur and changes in contrast. On 360 test images with added Gaussian noise (σ = 0.05), logistic regression got 95.83% right without data augmentation during training and 97.78% with it.",
+      "es": "Comparé cinco clasificadores con dígitos manuscritos reales y simulé ruido, desenfoque y cambios de contraste. Usé imágenes distintas para entrenar, validar y hacer la prueba final. En las 360 imágenes de prueba con ruido gaussiano (σ = 0,05), la regresión logística acertó el 95,83 % de los dígitos sin aumento de datos y el 97,78 % al incluir versiones modificadas de las imágenes en el entrenamiento."
     },
     "shift.limits": {
-      "en": "A small benchmark with synthetic image corruptions; it does not establish production robustness or generalisation to unseen writers. The interface explores archived results without retraining.",
-      "es": "Benchmark pequeño con degradaciones sintéticas: no acredita robustez en producción ni generalización a nuevos escritores. La interfaz permite explorar resultados archivados sin reentrenar."
+      "en": "You can explore saved predictions for each image and reproducible JSON reports without retraining. The sample is small, and load_digits doesn’t identify the writers. Even with separate training and test images, I couldn’t tell how well the models would read handwriting from people whose samples weren’t in the training set. I haven’t tested these models in production.",
+      "es": "Puedes consultar las predicciones por imagen y los informes JSON reproducibles sin volver a entrenar. La muestra es pequeña y load_digits no indica quién escribió cada dígito. Aunque usé imágenes distintas para entrenar y evaluar los modelos, no pude comprobar cómo rendirían con la letra de personas que no hubieran participado en el entrenamiento. Queda por ver cómo funcionarían en producción."
     },
     "shift.technologies": {
       "en": "ShiftLab technologies",
@@ -359,19 +367,19 @@
       "es": "Protocolo y datos"
     },
     "shift.tests": {
-      "en": "42 automated tests",
-      "es": "42 pruebas automatizadas"
+      "en": "42 automated tests at 85a87ab",
+      "es": "42 pruebas automatizadas en 85a87ab"
     },
     "shift.imageAlt": {
-      "en": "ShiftLab validation screen comparing five classifiers on clean and noisy digit images. Interface in Spanish; these are development results, not the final test.",
-      "es": "Pantalla de validación de ShiftLab: comparación de cinco clasificadores sobre dígitos limpios y con ruido. Son resultados de desarrollo, no del test final."
+      "en": "ShiftLab’s Spanish validation screen compares the accuracy of five classifiers on the original digits and on copies with added noise.",
+      "es": "En la pantalla de validación de ShiftLab, un gráfico compara el porcentaje de aciertos de cinco clasificadores con las imágenes originales y con ruido."
     },
     "shift.caption": {
-      "en": "Real validation screenshot, captured before the final test. Interface in Spanish.",
-      "es": "Captura real de validación, realizada antes del test final. Interfaz en español."
+      "en": "Validation results before the final test. The interface is in Spanish.",
+      "es": "Resultados de validación anteriores a la prueba final. Interfaz en español."
     },
     "shift.imageLink": {
-      "en": "View full-size screenshot",
+      "en": "View full-size screenshot (in Spanish)",
       "es": "Ver captura a tamaño completo"
     },
     "orchestrator.evidenceTitle": {
@@ -403,16 +411,16 @@
       "es": "Con Codex CLI coordino agentes de desarrollo y revisión. Un evaluador independiente ejecuta las pruebas de aceptación de los cambios en Python. Yo decido si los integro."
     },
     "skills.orchestrationLink1": {
-      "en": "Review workflow",
-      "es": "Flujo de revisión"
+      "en": "Static review in CRO",
+      "es": "Revisión estática en CRO"
     },
     "skills.ml": {
       "en": "Machine Learning & Evaluation",
       "es": "Machine learning y evaluación"
     },
     "skills.mlDetail": {
-      "en": "I trained and compared five classifier configurations on handwritten digits, testing how noise and blur affected predictions. I kept training, validation and test data separate.",
-      "es": "Entrené y comparé cinco configuraciones de clasificación de dígitos manuscritos. Medí el efecto del ruido y el desenfoque. Separé los datos de entrenamiento, validación y prueba."
+      "en": "In ShiftLab I used a majority-class baseline and trained logistic regression and SVM models with and without data augmentation. I tested all five classifiers on the same images.",
+      "es": "En ShiftLab usé como referencia un clasificador que siempre elige la clase más frecuente. Entrené modelos de regresión logística y SVM con y sin aumento de datos y comparé los cinco clasificadores con las mismas imágenes."
     },
     "skills.mlLink1": {
       "en": "ShiftLab protocol (Spanish)",
@@ -427,8 +435,8 @@
       "es": "Recuperación de información y ranking"
     },
     "skills.retrievalDetail": {
-      "en": "I compared BM25 with a supervised ranker on synthetic review requests. The public evaluator recomputes metrics from frozen predictions and labels for selections of up to three files.",
-      "es": "Comparé BM25 con un modelo de ranking supervisado en consultas sintéticas de revisión. El evaluador público recalcula métricas con predicciones y etiquetas congeladas, con un límite de tres archivos."
+      "en": "I compared BM25 with a supervised ranker on synthetic code review requests. The public evaluator uses saved predictions and labels to recompute the metrics for selections of up to three files.",
+      "es": "Comparé BM25 con un modelo de ranking supervisado en consultas sintéticas de revisión. El evaluador público usa las predicciones y etiquetas guardadas para recalcular las métricas de selecciones de hasta tres archivos."
     },
     "skills.retrievalLink1": {
       "en": "File selection results",
@@ -443,8 +451,8 @@
       "es": "Diseño experimental y estadística"
     },
     "skills.statisticsDetail": {
-      "en": "I compared two selectors on the same requests, resampling whole project families to estimate uncertainty. I counted complete file sets separately from average recall.",
-      "es": "Comparé dos métodos de selección con las mismas consultas. Para estimar la incertidumbre, apliqué bootstrap por familias de proyectos. Medí por separado el recall medio y la proporción de selecciones completas."
+      "en": "For each file selector, I measured average recall and how often it found the full set on the same requests. I resampled whole project families to estimate uncertainty.",
+      "es": "Probé dos métodos de selección con las mismas consultas. Medí por separado el recall medio y la frecuencia con que cada método encontraba todos los archivos. Para estimar la incertidumbre apliqué bootstrap por familias de proyectos."
     },
     "skills.statisticsLink1": {
       "en": "Paired comparisons",
@@ -459,8 +467,8 @@
       "es": "Ingeniería de software e integración continua"
     },
     "skills.qualityDetail": {
-      "en": "I reproduced a partial export failure in ShiftLab and added a regression test. GitHub Actions runs the test suite on pull requests.",
-      "es": "Reproduje un fallo que dejaba una exportación incompleta en ShiftLab y añadí una prueba de regresión. GitHub Actions ejecuta las pruebas en cada pull request."
+      "en": "I reproduced a bug that left ShiftLab exports incomplete and added a regression test. GitHub Actions runs the tests on pull requests.",
+      "es": "Reproduje un fallo que dejaba a medias las exportaciones de ShiftLab y añadí una prueba de regresión. GitHub Actions ejecuta las pruebas en cada pull request."
     },
     "skills.qualityLink1": {
       "en": "ShiftLab export failure",
