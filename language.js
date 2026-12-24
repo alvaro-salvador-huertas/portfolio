@@ -75,20 +75,20 @@
       "es": "Uso Python para reproducir fallos y comprobar con pruebas independientes los cambios que proponen los agentes de IA. En un experimento de revisión de código, medí con qué frecuencia cada método encontraba todos los archivos necesarios. Los resultados no justificaban adoptar el nuevo método."
     },
     "orchestrator.status": {
-      "en": "Stable release · v2.2.0",
-      "es": "Versión estable · v2.2.0"
+      "en": "Stable release · v2.3.0",
+      "es": "Versión estable · v2.3.0"
     },
     "orchestrator.problem": {
-      "en": "What code would an AI reviewer miss?",
-      "es": "¿Qué código quedaría fuera de una revisión con IA?"
+      "en": "Which parts of a change will the AI reviewer see?",
+      "es": "¿Qué código verá la IA y qué quedará fuera?"
     },
     "orchestrator.summary": {
-      "en": "I built a Python CLI that shows which files a reviewer would see and why others are missing. Try ./cro demo offline. I use rootless Podman to test Python changes separately.",
-      "es": "Creé una herramienta en Python para ver qué archivos recibiría el revisor y por qué se excluyen otros. Prueba ./cro demo sin conexión. Evalúo los cambios de Python por separado con Podman rootless."
+      "en": "I built a desktop app for inspecting Git changes before sharing code with an AI reviewer. The Ubuntu demo lets you jump from a simulated finding to the exact line it cites, with no account required.",
+      "es": "Creé una aplicación de escritorio para inspeccionar cambios de Git antes de compartirlos con la IA. La demo para Ubuntu permite saltar de un hallazgo simulado a la línea exacta del archivo sin crear una cuenta."
     },
     "orchestrator.release": {
-      "en": "Download v2.2.0",
-      "es": "Descargar v2.2.0"
+      "en": "View Ubuntu download",
+      "es": "Ver descarga para Ubuntu"
     },
     "orchestrator.research": {
       "en": "With a three-file limit, two methods found the complete set in just 2 of 48 synthetic cases each. I kept file selection manual in the guided preview.",

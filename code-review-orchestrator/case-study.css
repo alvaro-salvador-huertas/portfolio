@@ -70,43 +70,22 @@
   border: 1px solid var(--muted);
 }
 .file-scope figcaption { margin-top: 0.75rem; color: var(--muted); font-size: 0.9375rem; }
-.local-patch {
-  margin-bottom: 1.125rem;
-  padding: clamp(1rem, 3vw, 1.75rem);
-  border-radius: 8px;
-  background: var(--night);
-  color: #f1f6fa;
+#pr-review strong, #pr-review code, #sources p code, #sources pre span {
+  display: inline-block;
+  max-width: 100%;
 }
-.local-patch figcaption { color: #c7dce8; font-size: 0.875rem; font-weight: 650; }
-.orchestrator-case .local-patch pre {
-  padding: 0;
-  margin: 0.5rem 0 0;
-  font-size: clamp(1rem, 1.8vw, 1.375rem);
-}
-.orchestrator-case .local-patch pre + pre {
-  border-top: 1px solid #547283;
-  border-radius: 0;
-  margin-top: 1rem;
-  padding-top: 1rem;
-}
-.local-patch .removed { color: #ffd2ad; }
-.local-patch .added { color: #9cebd9; }
-.orchestrator-case .preview-command {
-  background: var(--wash);
-  border-left: 3px solid var(--accent);
-  color: var(--ink);
-  padding: 0.75rem 1rem;
-}
-.orchestrator-case .preview-command code,
-.orchestrator-case .local-patch code { font-size: inherit; }
-#pr-review .preview-command { margin-bottom: 0; }
+.ubuntu-release { display: inline-block; padding-block: 0.625rem; font-weight: 750; }
+.desktop-report { grid-column: 1 / -1; font-size: 0.9375rem; }
+.desktop-report a { display: block; font-weight: 700; }
+.desktop-report img { display: block; width: 100%; height: auto; margin-bottom: 0.75rem; cursor: zoom-in; }
+.desktop-report figcaption { color: var(--muted); }
+#pr-review > h3 { margin: 0; }
 @media (min-width: 901px) {
   #pr-review { row-gap: 2.5rem; }
+  .desktop-report a > span { float: right; margin-left: 1.5rem; text-decoration: underline; }
 }
 @media (max-width: 900px) {
-  #pr-review a + p { margin-top: 1rem; }
-}
-@media (max-width: 900px) {
+  .desktop-report figcaption { margin-top: 0.75rem; }
   .orchestrator-case .split, .orchestrator-case .case-hero, .study-pair, .scope-grid { grid-template-columns: minmax(0, 1fr); }
   .orchestrator-case .split h2 + a { padding-bottom: 0; }
   .orchestrator-case .case-hero h1 { max-width: 13ch; }
