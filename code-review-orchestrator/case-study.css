@@ -93,3 +93,43 @@
   .scope-map { max-width: 27rem; }
   .orchestrator-case .case-step h3 { text-wrap: balance; }
 }
+
+.desktop-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 1.5rem clamp(2rem, 5vw, 5rem);
+}
+.desktop-demo h2 + p { margin-top: 1rem; }
+.desktop-demo video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  background: var(--night);
+}
+.desktop-demo :is(video, summary):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 5px;
+}
+.demo-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: 0 1rem;
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+}
+.demo-links summary, .demo-links a {
+  padding-block: 0.625rem;
+  color: var(--accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+.demo-links summary { width: fit-content; }
+.demo-links summary + p { margin-top: 0.5rem; }
+.demo-links details[open] { flex-basis: 100%; }
+@media (max-width: 900px) {
+  .desktop-demo { grid-template-columns: minmax(0, 1fr); }
+}

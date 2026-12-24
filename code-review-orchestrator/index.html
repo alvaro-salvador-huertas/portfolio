@@ -13,7 +13,7 @@
     <link rel="preload" href="../assets/fonts/manrope-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../styles.css">
     <link rel="stylesheet" href="../data-crime-scene/case-study.css">
-    <link rel="stylesheet" href="case-study.css?v=20261224-cro">
+    <link rel="stylesheet" href="case-study.css?v=20261224-demo">
     <script src="case-study.js" defer></script>
   </head>
   <body class="case-page orchestrator-case">
@@ -35,6 +35,7 @@
         <p>Antes de pedirle a una IA que revise mi último cambio, quiero saber si va a ver el código que necesita.</p>
         <nav aria-label="Caso técnico">
           <ul class="case-index">
+            <li><a href="#demo">Ver vídeo</a></li>
             <li><a href="#pr-review">Demo local</a></li>
             <li><a href="#evidence">Archivos excluidos</a></li>
             <li><a href="#story">ShiftLab</a></li>
@@ -45,6 +46,26 @@
       </div>
     </div>
     <main class="site-shell" id="main" tabindex="-1">
+      <section class="case-step desktop-demo" id="demo" aria-labelledby="demo-title">
+        <div>
+          <h2 id="demo-title">CRO en 38 segundos</h2>
+          <p id="demo-intro">Así preparo una revisión en un repositorio de prueba. Al final, abro el informe simulado de la demo integrada en CRO.</p>
+        </div>
+        <div>
+          <video controls playsinline preload="none" width="1920" height="1080"
+                 aria-labelledby="demo-title" aria-describedby="demo-intro"
+                 poster="../assets/projects/cro-desktop-demo-v2.3.0.webp"
+                 src="../assets/projects/cro-desktop-demo-v2.3.0.mp4"></video>
+          <div class="demo-links">
+            <details>
+              <summary>Leer descripción</summary>
+              <p>Abro <code>checkout-service</code> y marco dos archivos de Python. CRO excluye un archivo Markdown por su extensión. Pregunto si se mantiene el cargo de un euro por pedido. En la vista previa comparo el parche y las dos versiones del código sin enviar nada.</p>
+              <p>En un ejemplo independiente, el informe simulado muestra que el subtotal inicial pasa de 1 a 0. Pulso «Después · Línea 1» para ver la línea citada. Ningún modelo de IA ha revisado el código.</p>
+            </details>
+            <a href="../assets/projects/cro-desktop-demo-v2.3.0.mp4">Abrir MP4 (16,6 MB)</a>
+          </div>
+        </div>
+      </section>
       <section class="case-step split" id="pr-review" aria-labelledby="pr-review-title">
         <div>
           <p class="kicker">CRO Desktop · v2.3.0 · Ubuntu 24.04 amd64</p>

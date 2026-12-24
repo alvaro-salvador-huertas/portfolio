@@ -2,6 +2,14 @@
    Translate only leaf text and explicitly declared attributes. */
 (() => {
   const messages = {
+    "orchestrator.video": {
+      "en": "Watch the demo (38s)",
+      "es": "Ver la demo (38 s)"
+    },
+    "orchestrator.videoHref": {
+      "en": "code-review-orchestrator/en.html#demo",
+      "es": "code-review-orchestrator/#demo"
+    },
     "orchestrator.caseStudy": {
       "en": "Read the case study",
       "es": "Leer el caso técnico"
