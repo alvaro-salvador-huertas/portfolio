@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light">
     <meta name="theme-color" content="#173449">
-    <meta name="description" content="Data Crime Scene case study: local concurrent request measurements, rejection versus FIFO and integration with the queue disabled by default.">
+    <meta name="description" content="I tested whether a queue could handle 20 requests without anyone having to retry. Here’s how many experiments finished locally and how long the results took to arrive.">
     <title>Data Crime Scene · Case study | Álvaro Salvador Huertas</title>
     <link rel="alternate" hreflang="es" href="index.html">
     <link rel="alternate" hreflang="en" href="en.html">
@@ -31,37 +31,37 @@
       </header>
       <div class="case-hero site-shell">
         <h1 translate="no">Data Crime Scene</h1>
-        <p>Accept the request. Respect the turn.</p>
-        <nav aria-label="Data Crime Scene · Case study | Álvaro Salvador Huertas"><ul class="case-index">
-          <li><a href="#problem">The problem</a></li>
-          <li><a href="#comparison">The comparison</a></li>
-          <li><a href="#decision">The decision</a></li>
+        <p>Why did the app make you try again?</p>
+        <nav aria-label="Case study sections"><ul class="case-index">
+          <li><a href="#problem">Chrome test</a></li>
+          <li><a href="#comparison">Rejection vs. FIFO</a></li>
+          <li><a href="#decision">Guided Mode</a></li>
         </ul></nav>
       </div>
     </div>
     <main class="site-shell" id="main" tabindex="-1">
-      <article aria-label="Data Crime Scene · Case study | Álvaro Salvador Huertas">
+      <article aria-label="Data Crime Scene case study">
         <section class="case-step" id="problem" aria-labelledby="problem-title">
-          <h2 id="problem-title">1. What I measured</h2>
+          <h2 id="problem-title">1. One experiment at a time</h2>
           <div class="case-context">
             <div>
-              <p>What happens when a group requests experiments at the same time? I measured how many requests returned results and how long they waited. The observed problem was rejection while a calculation was active: anyone left out had to click again.</p>
-              <p><strong>These were simulated requests run locally, with real experiments on synthetic data. No real users took part, and the hosted demo’s capacity was not measured.</strong></p>
+              <p>I built Data Crime Scene with help from Codex to explore how model evaluations can go wrong. Each process could run just one experiment at a time. If you clicked “Ejecutar experimento” while another experiment was running, the app rejected your request and you had to try again.</p>
+              <p><strong>I simulated requests locally and measured how many came back with a result and how long that took. The app ran real experiments on synthetic data. No users took part, and I didn’t test the capacity of the hosted demo.</strong></p>
               <h3>Initial Chrome test · 7 November 2026</h3>
-              <p>Using independent browser contexts, batches of 5 and 10 returned one result per batch; the remaining requests were rejected. Each level was repeated three times. The 20 sessions were prepared, but the load generator exceeded its preventive memory threshold before any experiments were launched.</p>
-              <p>That attempt at 20 does not demonstrate a lack of server capacity. The policy allowed only one active calculation; a larger machine alone would not resolve those rejections.</p>
+              <p>I synchronized clicks across separate Chrome sessions in batches of 5 and 10. I ran three batches of each size. Each time, one session got a result and the app rejected the remaining requests.</p>
+              <p>I also opened 20 sessions, but the load generator hit its memory safety limit before it could start any experiments. That run couldn’t tell me whether the server could handle 20 requests. Even on a faster machine, the app would still turn down requests that arrived while it was busy.</p>
             </div>
             <figure>
-              <img class="project-screenshot" src="../assets/projects/data-crime-scene-guided.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="Data Crime Scene Guided Mode before running: mode selector and initial case brief. Interface in Spanish.">
-              <figcaption>Product context: the start of Guided Mode, before running an experiment. Interface in Spanish.</figcaption>
+              <img class="project-screenshot" src="../assets/projects/data-crime-scene-guided.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="The Spanish Guided Mode screen shows the mode selector, the first case and seed 42. The button to run the experiment is on the left.">
+              <figcaption>In the first case, the model has to predict at checkout whether a customer will return an order. This is the screen you see before you run the experiment.</figcaption>
             </figure>
           </div>
         </section>
         <section class="case-step" id="comparison" aria-labelledby="comparison-title">
-          <h2 id="comparison-title">2. What I compared</h2>
-          <h3>Later HTTP comparison · 9 November 2026</h3>
-          <p>I compared immediate rejection and a bounded FIFO queue using the same lightweight HTTP client and experiment engine. This campaign used neither Chrome nor the Streamlit interface. The selector shows the future series with distinct seeds (42…61 depending on batch size), with no cache reuse between requesters.</p>
-          <p>Each level sums three independent batches, each starting with a new process, cold cache and empty budget. Both policies received the same configurations, with their order alternated. This does not represent a continuous workshop.</p>
+          <h2 id="comparison-title">2. What happens when requests can wait?</h2>
+          <h3>HTTP test · 9 November 2026</h3>
+          <p>I used a lightweight HTTP client to send requests straight to the prototype, bypassing Chrome and the Streamlit interface. I kept the client and the experiment engine the same and changed how the prototype handled new requests. It could reject them immediately when busy or hold them in a bounded queue and run them in the order they arrived (FIFO).</p>
+          <p>The table covers the “future” case. Each request in a batch used a different seed, from 42 through 61 for a batch of 20, so requests couldn’t reuse each other’s cached results. I ran three independent batches per size and policy, matching the configurations and alternating which policy ran first. Every batch started with a fresh process, an empty cache and the full quota available.</p>
           <section class="case-comparison" aria-labelledby="batch-title">
             <h3 id="batch-title">Results by batch size</h3>
             <div class="batch-controls" hidden>
@@ -71,26 +71,26 @@
               </select>
             </div>
             <div class="comparison-results" role="status" aria-live="polite" aria-atomic="true">
-              <p class="comparison-totals" id="comparison-totals">3 batches of 20 requests: 60 requests in total per policy.</p>
+              <p class="comparison-totals" id="comparison-totals">3 batches of 20 requests (60 in total per policy).</p>
               <div class="policy-results">
                 <section class="policy-result" data-result="reject" aria-labelledby="reject-title">
-                  <h4 id="reject-title">Rejection · results</h4>
+                  <h4 id="reject-title">Results with immediate rejection</h4>
                   <p class="result-count">10/60</p>
-                  <p class="result-time">Last JSON received: 1.34 s (observed maximum among successful results).</p>
+                  <p class="result-time">The longest wait for a JSON response was 1.34 s.</p>
                 </section>
                 <section class="policy-result" data-result="fifo" aria-labelledby="fifo-title">
-                  <h4 id="fifo-title">FIFO · results</h4>
+                  <h4 id="fifo-title">Results with FIFO</h4>
                   <p class="result-count">60/60</p>
-                  <p class="result-time">Last JSON received: 62.03 s (observed maximum among successful results).</p>
+                  <p class="result-time">The longest wait for a JSON response was 62.03 s.</p>
                 </section>
               </div>
             </div>
-            <p class="comparison-note">At the FIFO level of 20, 8 jobs in each batch waited for the quota to renew. Accepting a job removes the need to resubmit it; the wait remains.</p>
+            <p class="comparison-note">In the three batches of 20, requests reached the server at slightly different times. With immediate rejection, 3 requests completed in the first batch, 4 in the second and 3 in the third. With FIFO, all 60 finished without a retry, though 8 in each batch had to wait for quota to free up.</p>
           </section>
           <div class="case-table-region" role="region" tabindex="0" aria-labelledby="table-caption" aria-label="Complete results table, scroll horizontally" aria-describedby="table-note">
             <table class="case-table">
-              <caption id="table-caption">Complete series · future with distinct seeds · three batches per level and policy</caption>
-              <thead><tr><th scope="col">Requests / batch</th><th scope="col">Total in 3 batches</th><th scope="col">Policy</th><th scope="col">Results</th><th scope="col">Rejected</th><th scope="col">Max. to receive JSON (s)</th></tr></thead>
+              <caption id="table-caption">“future” with distinct seeds · Three batches per size and policy</caption>
+              <thead><tr><th scope="col">Requests per batch</th><th scope="col">Total</th><th scope="col">Admission policy</th><th scope="col">Results</th><th scope="col">Rejected</th><th scope="col">Max. wait (s)</th></tr></thead>
             <tbody>
               <tr data-batch="1" data-policy="reject" data-results="3" data-max-seconds="0.257"><th scope="rowgroup" rowspan="2">1</th><td rowspan="2">3</td><th scope="row">Rejection</th><td>3/3</td><td>0</td><td>0.257</td></tr>
               <tr data-batch="1" data-policy="fifo" data-results="3" data-max-seconds="0.246"><th scope="row">FIFO</th><td>3/3</td><td>0</td><td>0.246</td></tr>
@@ -109,27 +109,27 @@
             </tbody>
             </table>
           </div>
-          <p class="case-footnote" id="table-note">On narrow screens, scroll the table; with a keyboard, focus it and use the arrow keys. Totals sum three batches, not a single batch. Table times retain the report’s three decimal places.</p>
-          <p class="case-footnote">Time runs from sending the request to retrieving its JSON in the client, including sequential polling, validation and download. It is the maximum among successful results, not pure training time or rejection time. For FIFO/20, the maximum to JSON availability on the server was 60.345 s; the maximum to retrieval by the client was 62.028 s. There were no engine errors, timeouts or lost results in completed batches.</p>
+          <p class="case-footnote" id="table-note">Times are shown to three decimal places, as in the report. On a narrow screen, scroll sideways to see the rest of the table. With a keyboard, press Tab to focus the table and use the arrow keys to scroll.</p>
+          <p class="case-footnote">I timed successful requests from the moment the client sent them until it received the JSON. That includes the time spent polling, validating and downloading results in sequence. In the FIFO batches of 20, the server took at most 60.345 s from accepting a request to making its JSON available. The longest wait from sending a request to receiving the result was 62.028 s with FIFO and 1.340 s with immediate rejection. The latter covers just 10 successful requests. There were no engine errors, timeouts or lost results in the completed batches.</p>
         </section>
         <section class="case-step" id="decision" aria-labelledby="decision-title">
-          <h2 id="decision-title">3. What I decided</h2>
+          <h2 id="decision-title">3. When I’d use the queue</h2>
           <div class="case-decision">
-            <p>I chose a bounded queue if the requirement is to accept 20 requests without manual retries. The prototype returned all results in these local batches without adding resources. For the current hosting, I would keep coordinated turns until integration is verified there; these data alone do not justify moving to AWS.</p>
+            <p>I chose the queue so that 20 requests could get through without anyone having to retry. The local prototype managed that with the same resources. For a workshop on the hosted demo, I’d still have people take turns until I’ve tested the queue there. These results alone wouldn’t justify a move to AWS.</p>
             <dl class="case-budget">
-          <div><dt>1</dt><dd>active calculation per process</dd></div>
+          <div><dt>1</dt><dd>active experiment per process</dd></div>
           <div><dt>12 / 60 s</dt><dd>starts in a rolling window</dd></div>
-          <div><dt>3 s</dt><dd>interval per session</dd></div>
+          <div><dt>3 s</dt><dd>minimum interval per session</dd></div>
             </dl>
-            <p>FIFO reserves one execution slot and 19 waiting places. Accepting a queued job does not yet consume quota: the job consumes it when it starts, including cache hits. The queue orders waiting work and preserves the limits; it does not add compute capacity.</p>
-            <h3>Local integration, disabled by default</h3>
-            <p>It was subsequently integrated into Guided Mode through a startup option: DCS_GUIDED_FIFO=1. Omitting it or using 0 preserves the original rejection policy. The integration shares the in-process budget with Laboratory and Detective, without an extra HTTP service; those other modes retain their rejection rules.</p>
-            <p>A local functional check with two Chrome contexts verified queuing, submitted configuration and retrieval of each requester’s own JSON. This was a separate integration check, not a new capacity campaign.</p>
-            <p><strong>Activation in the public demo has not been established. Hosting checks and a continuous workshop remain pending. The queue and budget are per process, with no coordination between replicas: restarting loses jobs and results; reloading loses the session’s access to a pending job.</strong></p>
+            <p>One job gets the execution slot and up to 19 can wait. A job counts against the quota when it starts, even on a cache hit. That’s how the queue can accept 20 requests while allowing only 12 starts in any 60-second window. The process still runs one experiment at a time.</p>
+            <h3>Enabling the queue in Guided Mode</h3>
+            <p>The queue is off by default. To try it in Guided Mode, set DCS_GUIDED_FIFO=1 when starting the demo via demo/streamlit_app.py. Leave it unset or set it to 0 to keep immediate rejection. The local entry point, app.py, ignores this option. All three modes share the process quota without an extra HTTP service. Laboratory and Detective still use their original rejection rules.</p>
+            <p>I then checked the integration locally in two independent Chrome sessions. Each downloaded its own JSON. In one session the seed on screen changed from 2026 to 2027 while the request was waiting, but the report kept the original seed (2026). This two-session check didn’t measure server capacity.</p>
+            <p><strong>I haven’t verified whether the public demo has the queue enabled or how it would hold up over a full workshop without restarts. Each process has its own queue and quota. Replicas don’t coordinate. Restarting a process wipes its jobs and results, and reloading the page cuts off your access to a pending job.</strong></p>
           </div>
           <aside class="case-sources" aria-labelledby="sources-title">
-            <h3 id="sources-title">Reports and evidence limits</h3>
-            <p>Sources in Spanish, pinned to commit c4c4d98:</p>
+            <h3 id="sources-title">Test reports</h3>
+            <p>The links point to the Spanish reports as saved in commit c4c4d98.</p>
             <ul>
             <li><a href="https://github.com/alvaro-salvador-huertas/data-crime-scene/blob/c4c4d98/docs/capacidad-demo.md" hreflang="es">Initial Chrome test</a><small>capacidad-demo.md</small></li>
             <li><a href="https://github.com/alvaro-salvador-huertas/data-crime-scene/blob/c4c4d98/docs/prototipo-cola.md" hreflang="es">Rejection and FIFO comparison</a><small>prototipo-cola.md</small></li>

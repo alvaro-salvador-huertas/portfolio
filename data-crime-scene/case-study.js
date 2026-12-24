@@ -20,15 +20,15 @@
     const batch = select.value;
     const total = Number(batch) * 3;
     totals.textContent = language === 'es'
-      ? `3 tandas de ${batch} solicitudes: ${total} solicitudes en total por política.`
-      : `3 batches of ${batch} requests: ${total} requests in total per policy.`;
+      ? `3 tandas de ${batch} ${batch === '1' ? 'solicitud' : 'solicitudes'} (${total} en total por política).`
+      : `3 batches of ${batch} ${batch === '1' ? 'request' : 'requests'} (${total} in total per policy).`;
     for (const policy of ['reject', 'fifo']) {
       const row = rows.find(row => row.dataset.batch === batch && row.dataset.policy === policy);
       const target = document.querySelector(`[data-result="${policy}"]`);
       target.querySelector('.result-count').textContent = `${row.dataset.results}/${total}`;
       target.querySelector('.result-time').textContent = language === 'es'
-        ? `Último JSON recibido: ${seconds.format(Number(row.dataset.maxSeconds))} s (máximo observado entre los resultados correctos).`
-        : `Last JSON received: ${seconds.format(Number(row.dataset.maxSeconds))} s (observed maximum among successful results).`;
+        ? `La espera más larga hasta recibir un JSON fue de ${seconds.format(Number(row.dataset.maxSeconds))} s.`
+        : `The longest wait for a JSON response was ${seconds.format(Number(row.dataset.maxSeconds))} s.`;
     }
   }
   select.addEventListener('change', update);

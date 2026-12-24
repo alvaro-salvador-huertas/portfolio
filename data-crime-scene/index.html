@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light">
     <meta name="theme-color" content="#173449">
-    <meta name="description" content="Caso técnico de Data Crime Scene: medición local de solicitudes simultáneas, comparación entre rechazo y FIFO y decisión de integración con la cola apagada por defecto.">
+    <meta name="description" content="Probé una cola para que Data Crime Scene pudiera aceptar 20 solicitudes sin obligar a nadie a reintentarlo. Medí en local cuántas obtenían resultado y cuánto tardaban.">
     <title>Data Crime Scene · Caso técnico | Álvaro Salvador Huertas</title>
     <link rel="alternate" hreflang="es" href="index.html">
     <link rel="alternate" hreflang="en" href="en.html">
@@ -31,37 +31,37 @@
       </header>
       <div class="case-hero site-shell">
         <h1 translate="no">Data Crime Scene</h1>
-        <p>Aceptar la solicitud. Respetar el turno.</p>
-        <nav aria-label="Data Crime Scene · Caso técnico | Álvaro Salvador Huertas"><ul class="case-index">
-          <li><a href="#problem">El problema</a></li>
-          <li><a href="#comparison">La comparación</a></li>
-          <li><a href="#decision">La decisión</a></li>
+        <p>¿Por qué había que volver a pulsar el botón?</p>
+        <nav aria-label="Secciones del caso"><ul class="case-index">
+          <li><a href="#problem">Prueba en Chrome</a></li>
+          <li><a href="#comparison">Rechazo y cola FIFO</a></li>
+          <li><a href="#decision">Integración en Guiado</a></li>
         </ul></nav>
       </div>
     </div>
     <main class="site-shell" id="main" tabindex="-1">
-      <article aria-label="Data Crime Scene · Caso técnico | Álvaro Salvador Huertas">
+      <article aria-label="Caso técnico de Data Crime Scene">
         <section class="case-step" id="problem" aria-labelledby="problem-title">
-          <h2 id="problem-title">1. Qué problema medí</h2>
+          <h2 id="problem-title">1. Un experimento a la vez</h2>
           <div class="case-context">
             <div>
-              <p>¿Qué ocurre si un grupo pide su experimento a la vez? Medí cuántas solicitudes obtienen resultado y cuánto esperan. El problema observado era el rechazo por cálculo activo: quien no entraba tenía que volver a pulsar.</p>
-              <p><strong>Fueron solicitudes simuladas en local, con experimentos reales sobre datos sintéticos. No participaron usuarios reales ni se midió la capacidad de la demo alojada.</strong></p>
+              <p>Desarrollé Data Crime Scene con ayuda de Codex para investigar errores al evaluar modelos de aprendizaje automático. Cada proceso solo podía ejecutar un experimento a la vez. Si pulsabas «Ejecutar experimento» mientras había otro en marcha, la aplicación rechazaba tu solicitud y tenías que volver a intentarlo.</p>
+              <p><strong>Simulé las solicitudes en mi equipo y medí cuántas obtenían resultado y cuánto tardaban. Los experimentos se ejecutaron de verdad con datos sintéticos. No participaron usuarios ni medí la capacidad de la demo pública.</strong></p>
               <h3>Prueba inicial en Chrome · 7 de noviembre de 2026</h3>
-              <p>Con contextos de navegador independientes, las tandas de 5 y 10 dieron un resultado por tanda; el resto recibió un rechazo. Se repitió cada nivel tres veces. Las 20 sesiones se prepararon, pero el generador superó su umbral preventivo de memoria antes de lanzar los experimentos.</p>
-              <p>Ese intento de 20 no demuestra falta de capacidad del servidor. La política solo permitía un cálculo activo; ampliar la máquina no resolvería por sí solo esos rechazos.</p>
+              <p>Abrí sesiones independientes de Chrome y coordiné los clics en tandas de 5 y de 10. Repetí cada prueba tres veces y en cada tanda solo una sesión obtuvo un resultado. La aplicación rechazó las demás solicitudes.</p>
+              <p>Llegué a preparar 20 sesiones, pero el generador de carga superó su límite preventivo de memoria antes de lanzar los experimentos. Con esa prueba no podía saber si el servidor habría soportado la carga. Lo que sí sabía era que, incluso en una máquina más potente, la aplicación seguiría rechazando solicitudes mientras estuviera ocupada.</p>
             </div>
             <figure>
-              <img class="project-screenshot" src="../assets/projects/data-crime-scene-guided.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="Modo Guiado de Data Crime Scene antes de ejecutar: selector de modos e informe inicial del expediente. Interfaz en español.">
-              <figcaption>Contexto del producto: inicio de Guiado, antes de ejecutar el experimento.</figcaption>
+              <img class="project-screenshot" src="../assets/projects/data-crime-scene-guided.webp" width="1440" height="1000" loading="lazy" decoding="async" alt="El modo Guiado muestra el selector de modos y el primer expediente con la semilla 42. El botón «Ejecutar experimento» está a la izquierda.">
+              <figcaption>En este expediente, el modelo tiene que predecir en el momento de la compra si el cliente devolverá el pedido. La captura muestra el caso antes de ejecutar el experimento.</figcaption>
             </figure>
           </div>
         </section>
         <section class="case-step" id="comparison" aria-labelledby="comparison-title">
-          <h2 id="comparison-title">2. Qué comparé</h2>
-          <h3>Comparación posterior por HTTP · 9 de noviembre de 2026</h3>
-          <p>Comparé rechazo inmediato y una cola FIFO acotada con el mismo cliente HTTP ligero y el mismo motor. Esta campaña no usó Chrome ni recorrió la interfaz de Streamlit. El selector muestra la serie future con semillas distintas (42…61 según el nivel), sin reutilización de caché entre solicitantes.</p>
-          <p>Cada nivel suma tres tandas independientes, con un proceso nuevo, caché fría y presupuesto vacío por tanda. Ambas políticas recibieron las mismas configuraciones y se alternó su orden. No representa un taller continuo.</p>
+          <h2 id="comparison-title">2. Qué cambia si las solicitudes esperan en una cola</h2>
+          <h3>Prueba por HTTP · 9 de noviembre de 2026</h3>
+          <p>Esta vez usé un cliente HTTP ligero para enviar las solicitudes directamente al prototipo, sin abrir Chrome ni pasar por la interfaz de Streamlit. Con el mismo cliente y el mismo motor comparé el rechazo inmediato con una cola de tamaño limitado que atendía las solicitudes por orden de llegada (FIFO).</p>
+          <p>La tabla recoge los resultados del caso «future». Cada solicitud de una misma tanda usó una semilla distinta (de la 42 a la 61 en las tandas de 20), así que ninguna reutilizó el resultado de otra. Probé las dos opciones con las mismas configuraciones y alterné el orden. Para cada tamaño hice tres tandas independientes por opción, siempre con un proceso nuevo, la caché vacía y todo el cupo disponible.</p>
           <section class="case-comparison" aria-labelledby="batch-title">
             <h3 id="batch-title">Resultados por tamaño de tanda</h3>
             <div class="batch-controls" hidden>
@@ -71,26 +71,26 @@
               </select>
             </div>
             <div class="comparison-results" role="status" aria-live="polite" aria-atomic="true">
-              <p class="comparison-totals" id="comparison-totals">3 tandas de 20 solicitudes: 60 solicitudes en total por política.</p>
+              <p class="comparison-totals" id="comparison-totals">3 tandas de 20 solicitudes (60 en total por política).</p>
               <div class="policy-results">
                 <section class="policy-result" data-result="reject" aria-labelledby="reject-title">
-                  <h4 id="reject-title">Rechazo · resultados</h4>
+                  <h4 id="reject-title">Resultados con rechazo inmediato</h4>
                   <p class="result-count">10/60</p>
-                  <p class="result-time">Último JSON recibido: 1,34 s (máximo observado entre los resultados correctos).</p>
+                  <p class="result-time">La espera más larga hasta recibir un JSON fue de 1,34 s.</p>
                 </section>
                 <section class="policy-result" data-result="fifo" aria-labelledby="fifo-title">
-                  <h4 id="fifo-title">FIFO · resultados</h4>
+                  <h4 id="fifo-title">Resultados con cola FIFO</h4>
                   <p class="result-count">60/60</p>
-                  <p class="result-time">Último JSON recibido: 62,03 s (máximo observado entre los resultados correctos).</p>
+                  <p class="result-time">La espera más larga hasta recibir un JSON fue de 62,03 s.</p>
                 </section>
               </div>
             </div>
-            <p class="comparison-note">En el nivel de 20 con FIFO, 8 trabajos de cada tanda esperaron la renovación del cupo. Aceptar el trabajo evita volver a enviarlo; la espera sigue existiendo.</p>
+            <p class="comparison-note">En las tres tandas de 20 solicitudes, el servidor las recibió en momentos ligeramente distintos. Con rechazo inmediato se completaron 3 en la primera tanda, 4 en la segunda y 3 en la tercera. Con FIFO se completaron las 60 sin reintentos, aunque en cada tanda 8 tuvieron que esperar a que volviera a haber cupo.</p>
           </section>
           <div class="case-table-region" role="region" tabindex="0" aria-labelledby="table-caption" aria-label="Tabla completa de resultados, desplazable horizontalmente" aria-describedby="table-note">
             <table class="case-table">
-              <caption id="table-caption">Serie completa · future con semillas distintas · tres tandas por nivel y política</caption>
-              <thead><tr><th scope="col">Solicitudes / tanda</th><th scope="col">Total en 3 tandas</th><th scope="col">Política</th><th scope="col">Resultados</th><th scope="col">Rechazadas</th><th scope="col">Máx. hasta recibir JSON (s)</th></tr></thead>
+              <caption id="table-caption">Caso «future» con semillas distintas · Tres tandas por tamaño y política</caption>
+              <thead><tr><th scope="col">Solicitudes por tanda</th><th scope="col">Total en 3 tandas</th><th scope="col">Política de admisión</th><th scope="col">Con resultado</th><th scope="col">Total de rechazos</th><th scope="col">Máx. hasta recibir el JSON (s)</th></tr></thead>
             <tbody>
               <tr data-batch="1" data-policy="reject" data-results="3" data-max-seconds="0.257"><th scope="rowgroup" rowspan="2">1</th><td rowspan="2">3</td><th scope="row">Rechazo</th><td>3/3</td><td>0</td><td>0,257</td></tr>
               <tr data-batch="1" data-policy="fifo" data-results="3" data-max-seconds="0.246"><th scope="row">FIFO</th><td>3/3</td><td>0</td><td>0,246</td></tr>
@@ -109,27 +109,27 @@
             </tbody>
             </table>
           </div>
-          <p class="case-footnote" id="table-note">En pantallas estrechas puedes desplazar la tabla; con teclado, enfócala y usa las flechas. Los totales suman tres tandas, no una sola. Los tiempos de la tabla conservan los tres decimales del informe.</p>
-          <p class="case-footnote">Tiempo desde el envío hasta recuperar el JSON en el cliente: incluye sondeo, validación y descarga secuenciales. Es el máximo entre resultados correctos, no tiempo puro de entrenamiento ni tiempo de rechazo. En FIFO/20, el JSON estuvo disponible en el servidor como máximo a los 60,345 s; el cliente lo recuperó como máximo a los 62,028 s. No hubo errores del motor, timeouts ni resultados perdidos en las tandas completadas.</p>
+          <p class="case-footnote" id="table-note">La tabla conserva los tres decimales del informe. En pantallas estrechas puedes desplazarla en horizontal. Si usas el teclado, pulsa Tab hasta llegar a la tabla y muévete con las flechas.</p>
+          <p class="case-footnote">Los tiempos solo incluyen solicitudes con resultado. Medí desde el envío hasta que el cliente recibió el JSON, incluido el tiempo que dedicó a consultar el estado, validar y descargar los resultados en secuencia. En las tandas de 20 con FIFO, el servidor tardó como máximo 60,345 s desde la aceptación hasta tener listo el JSON. De envío a recepción, el máximo fue de 62,028 s con FIFO y de 1,340 s con rechazo inmediato. Este último valor corresponde a las 10 solicitudes completadas. En las tandas que terminaron no hubo errores del motor, tiempos de espera agotados ni resultados perdidos.</p>
         </section>
         <section class="case-step" id="decision" aria-labelledby="decision-title">
-          <h2 id="decision-title">3. Qué decidí</h2>
+          <h2 id="decision-title">3. Cuándo usaría la cola</h2>
           <div class="case-decision">
-            <p>Elegí una cola acotada si el requisito es aceptar 20 solicitudes sin reintentos manuales. El prototipo entregó todos sus resultados en estas tandas locales sin ampliar recursos. Para el alojamiento actual mantendría turnos hasta verificar la integración allí; estos datos no justifican por sí solos migrar a AWS.</p>
+            <p>Elegí la cola para poder aceptar 20 solicitudes a la vez sin obligar a nadie a reintentarlo. El prototipo lo consiguió en local sin ampliar recursos. Para un taller con la demo pública mantendría los turnos hasta probarla allí. Estas cifras por sí solas no justifican migrar a AWS.</p>
             <dl class="case-budget">
-          <div><dt>1</dt><dd>cálculo activo por proceso</dd></div>
-          <div><dt>12 / 60 s</dt><dd>inicios en ventana móvil</dd></div>
-          <div><dt>3 s</dt><dd>de intervalo por sesión</dd></div>
+          <div><dt>1</dt><dd>experimento activo por proceso</dd></div>
+          <div><dt>12 / 60 s</dt><dd>inicios en una ventana móvil</dd></div>
+          <div><dt>3 s</dt><dd>de intervalo mínimo por sesión</dd></div>
             </dl>
-            <p>FIFO reserva un turno de ejecución y 19 plazas de espera. Aceptar en cola no consume todavía el cupo: el trabajo lo consume al comenzar, también si reutiliza caché. La cola ordena la espera y conserva los límites; no añade capacidad de cálculo.</p>
-            <h3>Integración local, apagada por defecto</h3>
-            <p>Después se integró en Guiado mediante una opción de arranque: DCS_GUIDED_FIFO=1. Omitirla o usar 0 conserva el rechazo original. La integración comparte presupuesto con Laboratorio y Detective dentro del proceso, sin un servicio HTTP adicional; esos otros modos conservan sus reglas de rechazo.</p>
-            <p>La comprobación funcional local con dos contextos de Chrome verificó cola, configuración enviada y descarga propia del resultado. Fue una verificación de integración separada, no una nueva campaña de capacidad.</p>
-            <p><strong>La activación en la demo pública no está acreditada. Falta verificar el alojamiento y un taller continuo. La cola y el presupuesto son por proceso, sin coordinación entre réplicas: reiniciar pierde trabajos y resultados; recargar pierde el acceso de la sesión al trabajo pendiente.</strong></p>
+            <p>La cola reserva un turno de ejecución y 19 plazas de espera. Cada trabajo consume cupo cuando empieza, incluso si aprovecha un resultado de la caché. Así pueden entrar 20 solicitudes aunque solo se permitan 12 inicios en cualquier periodo de 60 segundos. El proceso sigue ejecutando los experimentos de uno en uno.</p>
+            <h3>Cómo se activa en el modo Guiado</h3>
+            <p>La cola está desactivada por defecto. Para probarla en Guiado, arranca la demo con DCS_GUIDED_FIFO=1 al ejecutar demo/streamlit_app.py. Si omites la variable o le das el valor 0, se mantiene el rechazo inmediato. La entrada local app.py ignora esta opción. Los tres modos comparten el cupo del proceso sin un servicio HTTP adicional. Laboratorio y Detective conservan sus reglas de rechazo.</p>
+            <p>Después comprobé la integración en local con dos sesiones independientes de Chrome. Cada una descargó su propio JSON. En una de ellas, el informe conservó la semilla que se había enviado (2026) aunque el valor en pantalla cambió a 2027 mientras la solicitud estaba en cola. Esta prueba con dos sesiones no mide la capacidad del servidor.</p>
+            <p><strong>No he verificado si la cola está activa en la demo pública ni cómo funcionaría durante un taller completo sin reiniciar la aplicación. Cada proceso tiene su propia cola y su propio cupo, sin coordinación entre réplicas. Al reiniciar el proceso se pierden los trabajos y los resultados. Si recargas la página, pierdes el acceso al trabajo pendiente.</strong></p>
           </div>
           <aside class="case-sources" aria-labelledby="sources-title">
-            <h3 id="sources-title">Informes y límites de la evidencia</h3>
-            <p>Fuentes en español, fijadas al commit c4c4d98:</p>
+            <h3 id="sources-title">Informes de las pruebas</h3>
+            <p>Los enlaces apuntan a las versiones en español guardadas en el commit c4c4d98.</p>
             <ul>
             <li><a href="https://github.com/alvaro-salvador-huertas/data-crime-scene/blob/c4c4d98/docs/capacidad-demo.md" hreflang="es">Prueba inicial en Chrome</a><small>capacidad-demo.md</small></li>
             <li><a href="https://github.com/alvaro-salvador-huertas/data-crime-scene/blob/c4c4d98/docs/prototipo-cola.md" hreflang="es">Comparación de rechazo y FIFO</a><small>prototipo-cola.md</small></li>
