@@ -70,6 +70,43 @@
   border: 1px solid var(--muted);
 }
 .file-scope figcaption { margin-top: 0.75rem; color: var(--muted); font-size: 0.9375rem; }
+#review h3 + p { margin-bottom: 0.75rem; }
+.checkout-intro h2 + p, #review h2 + p { margin-top: 1rem; }
+.order {
+  display: flex;
+  flex-wrap: wrap;
+  align-self: center;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+}
+.order > div {
+  padding-inline: clamp(1rem, 3vw, 2rem);
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex: 0 0 100%;
+  padding-block: 0.25rem;
+  color: var(--muted);
+}
+.order > div:first-child { padding-top: 1.25rem; }
+.order .order-shipping { padding-bottom: 1.25rem; color: var(--accent); font-weight: 750; }
+.order dd { white-space: nowrap; font-weight: 700; }
+.order .order-total {
+  flex: 1 1 8rem;
+  flex-direction: column;
+  padding-block: 1rem;
+  gap: 0.125rem;
+  background: var(--wash);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 650;
+}
+.order .order-total:last-child { background: var(--night); color: var(--white); }
+.order-total dd { font-size: clamp(1.5rem, 2.4vw, 2rem); line-height: 1.3; letter-spacing: -0.035em; }
+#pr-review pre { font-size: clamp(0.875rem, 2vw, 1rem); }
 #pr-review strong, #pr-review code, #sources p code, #sources pre span {
   display: inline-block;
   max-width: 100%;
@@ -77,12 +114,19 @@
 .ubuntu-release { display: inline-block; padding-block: 0.625rem; font-weight: 750; }
 .desktop-report { grid-column: 1 / -1; font-size: 0.9375rem; }
 .desktop-report a { display: block; font-weight: 700; }
-.desktop-report img { display: block; width: 100%; height: auto; margin-bottom: 0.75rem; cursor: zoom-in; }
+.desktop-report img { display: block; width: 100%; height: auto; margin-bottom: 0.75rem; cursor: zoom-in; border-radius: 8px; }
 .desktop-report figcaption { color: var(--muted); }
-#pr-review > h3 { margin: 0; }
+.desktop-report summary {
+  width: fit-content;
+  padding-block: 0.625rem;
+  font-weight: 700;
+  color: var(--accent);
+  cursor: pointer;
+}
+.desktop-report[open] summary { margin-bottom: 0.75rem; }
 @media (min-width: 901px) {
-  #pr-review { row-gap: 2.5rem; }
-  .desktop-report a > span { float: right; margin-left: 1.5rem; text-decoration: underline; }
+  #pr-review { row-gap: 2rem; }
+  figure.desktop-report a > span { float: right; margin-left: 1.5rem; text-decoration: underline; }
 }
 @media (max-width: 900px) {
   .desktop-report figcaption { margin-top: 0.75rem; }
@@ -108,6 +152,7 @@
   border-radius: 8px;
   background: var(--night);
 }
+.desktop-report summary:focus-visible,
 .desktop-demo :is(video, summary):focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 5px;

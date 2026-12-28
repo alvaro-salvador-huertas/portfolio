@@ -83,16 +83,16 @@
       "es": "Cuando un agente de IA propone una corrección, uso Python para reproducir el fallo y probar el cambio por mi cuenta."
     },
     "orchestrator.status": {
-      "en": "Stable release · v2.3.0",
-      "es": "Versión estable · v2.3.0"
+      "en": "Stable release · v2.4.0",
+      "es": "Versión estable · v2.4.0"
     },
     "orchestrator.problem": {
       "en": "Which parts of my commit will the AI reviewer see?",
       "es": "¿Qué parte de mi último commit verá el revisor de IA?"
     },
     "orchestrator.summary": {
-      "en": "I built a desktop app that shows you which files a review would include before you share any code. In the Ubuntu demo, you can follow a simulated finding straight to the line it cites. You don’t need an account.",
-      "es": "Creé una aplicación de escritorio para ver qué archivos entran en la revisión antes de compartir el código. En la demo para Ubuntu puedes ir del informe simulado a la línea exacta que cita, sin crear una cuenta."
+      "en": "I built a desktop app that shows you exactly what the reviewer will receive before you approve sending it. Try either Ubuntu demo without an account and follow a simulated finding to the line of code it cites.",
+      "es": "Creé una aplicación de escritorio para ver exactamente qué recibirá el revisor antes de autorizar el envío. En las dos demos para Ubuntu puedes ir del informe simulado a la línea de código citada sin crear una cuenta."
     },
     "orchestrator.release": {
       "en": "Download for Ubuntu",

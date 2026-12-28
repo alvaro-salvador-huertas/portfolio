@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light">
     <meta name="theme-color" content="#173449">
-    <meta name="description" content="Inspect a Git change before sharing code with an AI reviewer. Try the Code Review Orchestrator demo on Ubuntu 24.04 amd64 without an account.">
+    <meta name="description" content="See exactly what an AI reviewer would receive before sharing your code. Try both CRO Desktop demos on Ubuntu without an account and follow each citation to the code.">
     <title>Code Review Orchestrator · Case study | Álvaro Salvador Huertas</title>
     <link rel="alternate" hreflang="es" href="index.html">
     <link rel="alternate" hreflang="en" href="en.html">
@@ -13,8 +13,8 @@
     <link rel="preload" href="../assets/fonts/manrope-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="../styles.css">
     <link rel="stylesheet" href="../data-crime-scene/case-study.css">
-    <link rel="stylesheet" href="case-study.css?v=20261224-demo">
-    <script src="case-study.js" defer></script>
+    <link rel="stylesheet" href="case-study.css?v=20261228-cro240">
+    <script src="case-study.js?v=20261228-cro240" defer></script>
   </head>
   <body class="case-page orchestrator-case">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -32,11 +32,12 @@
       </header>
       <div class="case-hero site-shell">
         <h1 translate="no">Code Review Orchestrator</h1>
-        <p>Before I share a commit with an AI reviewer, I want to know whether it’ll see the code it needs to answer my question.</p>
+        <p>Before I let an AI reviewer see my code, I check exactly what it will receive.</p>
         <nav aria-label="Case study">
           <ul class="case-index">
+            <li><a href="#pr-review">Three-file demo</a></li>
             <li><a href="#demo">Watch video</a></li>
-            <li><a href="#pr-review">Local demo</a></li>
+            <li><a href="#review">AI review</a></li>
             <li><a href="#evidence">Excluded files</a></li>
             <li><a href="#story">ShiftLab</a></li>
             <li><a href="#scope">File selection</a></li>
@@ -46,10 +47,52 @@
       </div>
     </div>
     <main class="site-shell" id="main" tabindex="-1">
+      <section class="case-step split" id="pr-review" aria-labelledby="pr-review-title">
+        <div class="checkout-intro">
+          <p class="kicker">CRO Desktop · v2.4.0 · Three-file demo</p>
+          <h2 id="pr-review-title">Why didn’t the shop charge €4.99 for shipping?</h2>
+          <p>The shop offers free shipping on orders of €50 or more <strong>after discounts</strong>. A €10 discount brings a €55 order down to €45, so the customer should pay for shipping.</p>
+          <p>Checkout now applies discounts, but line 6 of <code>src/checkout.py</code> still passes the original €55 to the function in <code>src/shipping.py</code>. That’s why the customer gets free shipping.</p>
+        </div>
+        <dl class="order">
+          <div><dt>Order</dt><dd>€55.00</dd></div>
+          <div><dt>Discount</dt><dd>−€10.00</dd></div>
+          <div><dt>After discount</dt><dd>€45.00</dd></div>
+          <div class="order-shipping"><dt>Missing shipping fee</dt><dd>+€4.99</dd></div>
+          <div class="order-total"><dt>Amount charged</dt><dd>€45.00</dd></div>
+          <div class="order-total"><dt>Correct total</dt><dd>€49.99</dd></div>
+        </dl>
+        <div>
+          <h3>Why the tests pass</h3>
+          <p>In <code>tests/test_checkout.py</code>, one order drops from €55 to €50 and another from €40 to €35. Neither crosses the threshold. I’d add this test, with amounts in cents, to catch the regression.</p>
+          <pre><code>assert total(5500, 1000) == 4999</code></pre>
+          <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.4.0/code_review_orchestrator/desktop/checkout_demo.py" hreflang="es">View the demo code ↗</a>
+        </div>
+        <div>
+          <h3>From the report to line 6</h3>
+          <p>Install <code>cro-desktop_2.4.0_amd64.deb</code> on Ubuntu 24.04 amd64. The interface is in Spanish. Choose <span lang="es">“Demo de 3 archivos”</span>, open <span lang="es">“Ver informe de ejemplo”</span> and select <strong lang="es">“Después · Línea 6”</strong> to see the call in the updated file.</p>
+          <p>Both demos work without an account. CRO checks the citations in two prewritten reports without sending data, calling a model or running the sample code.</p>
+          <a class="ubuntu-release" href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/releases/latest" hreflang="en">Download for Ubuntu <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure class="desktop-report">
+          <a href="../assets/projects/cro-desktop-v240-report.webp">
+            <img src="../assets/projects/cro-desktop-v240-report.webp" width="1391" height="710" loading="lazy" alt="Simulated report in CRO Desktop 2.4.0. The finding in src/checkout.py quotes shipping = shipping_fee(subtotal) and explains the missing €4.99 charge.">
+            <span>Open full-size report</span>
+          </a>
+          <figcaption>On line 6, <code>shipping_fee(subtotal)</code> should use <code>discounted</code>.</figcaption>
+        </figure>
+        <details class="desktop-report">
+          <summary>Show line 6 in <code>src/checkout.py</code></summary>
+          <a href="../assets/projects/cro-desktop-v240-line-6.webp">
+            <img src="../assets/projects/cro-desktop-v240-line-6.webp" width="1391" height="710" loading="lazy" alt="The updated file with line 6 highlighted. The preceding line subtracts the discount, but shipping_fee still receives the original subtotal.">
+            <span>Open full-size code view</span>
+          </a>
+        </details>
+      </section>
       <section class="case-step desktop-demo" id="demo" aria-labelledby="demo-title">
         <div>
           <h2 id="demo-title">CRO in 38 seconds</h2>
-          <p id="demo-intro">I prepare a review in a sample repository, then open a simulated report from CRO’s built-in demo. The video is in Spanish.</p>
+          <p id="demo-intro">In this Spanish-language video from v2.3.0, I prepare a review in a sample repository and open the simulated report for the subtotal demo. Version 2.4.0 keeps that demo and adds <a href="#pr-review">the three-file example</a>.</p>
         </div>
         <div>
           <video controls playsinline preload="none" width="1920" height="1080"
@@ -66,31 +109,24 @@
           </div>
         </div>
       </section>
-      <section class="case-step split" id="pr-review" aria-labelledby="pr-review-title">
+      <section class="case-step split" id="review" aria-labelledby="review-title">
         <div>
-          <p class="kicker">CRO Desktop · v2.3.0 · Ubuntu 24.04 amd64</p>
-          <h2 id="pr-review-title">The subtotal now starts at 0 instead of 1</h2>
-        </div>
-        <div>
-          <p>The demo report points to the exact line where the starting value changed. If that 1 was a flat fee per order, we’d be undercharging customers. The file doesn’t say what the 1 was for, so I’d need to check the billing rule before calling this a bug.</p>
+          <h2 id="review-title">What you share in a real review</h2>
           <p>I designed Code Review Orchestrator (CRO) with help from ChatGPT and Codex so I could check what the reviewer would see before deciding whether to share my code.</p>
         </div>
         <div>
-          <h3>Try the demo without an account</h3>
-          <a class="ubuntu-release" href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/releases/tag/v2.3.0" hreflang="en">Download for Ubuntu <span aria-hidden="true">↗</span></a>
-        </div>
-        <p>Download <code>cro-desktop_2.3.0_amd64.deb</code> from the release page, install it and open Code Review Orchestrator. The interface is in Spanish. Choose <strong lang="es">“Probar demo”</strong>, then <strong lang="es">“Ver informe de ejemplo”</strong> and finally <strong lang="es">“Después · Línea 1”</strong>. The demo simulates a review on your machine without sending any code.</p>
-        <figure class="desktop-report">
-          <a href="../assets/projects/cro-desktop-v230.png">
-            <img src="../assets/projects/cro-desktop-v230.png" width="1336" height="708" alt="CRO displays a simulated finding about subtotal = 0 and a button to open line 1 in the updated file.">
-            <span>Open full-size image (1336 × 708)</span>
-          </a>
-          <figcaption>In the app, “<span lang="es">Después · Línea 1</span>” takes you from the report to the line it cites.</figcaption>
-        </figure>
-        <h3>What you share in a real review</h3>
-        <div>
           <p>Open a repository and CRO pins the latest commit and its first parent for comparison. Uncommitted edits stay out. You can see which files CRO excluded, pick one to three files and enter a question. The preview shows the patch and the full versions of the files you picked. If something’s missing, you can narrow your question or stop there.</p>
           <p>For an AI review, install Codex CLI separately and sign in. CRO only sends code when you choose “<span lang="es">Autorizar y enviar una vez</span>”. That authorizes a single request to your configured provider with the full file versions, patch, question, instructions and response schema. The request can count against your quota and may incur charges. Keep saved previews and logs private because they contain source code.</p>
+        </div>
+        <div>
+          <h3>What I changed after release</h3>
+          <p>In v2.4.0 I added the shipping example to show why it helps to read the business rule and the tests alongside the checkout code.</p>
+          <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/pull/93">See the changes in PR #93 ↗</a>
+        </div>
+        <div>
+          <p>After I published CRO, someone tried the app and told me where they’d run into trouble. I reproduced a bug that cleared the current review when another folder failed to open. Now your question, selected files and preview stay in place.</p>
+          <p>I also separated Git status from the pinned comparison. CRO flags local edits and new commits without changing the two commits under review. If the Git status shown during authorization changes, you have to return to the preview and authorize the request again.</p>
+          <p>When you paste a question, CRO can pinpoint invisible or unsupported characters. You can inspect a suggested correction before applying it and undo it with Ctrl+Z.</p>
         </div>
       </section>
       <section class="case-step split" id="evidence" aria-labelledby="evidence-title">
@@ -111,14 +147,14 @@
         <div>
           <p class="kicker">Architecture</p>
           <h2 id="checks-title">What CRO can check</h2>
-          <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.3.0/README.md">Read the guide and explore the code ↗</a>
+          <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.4.0/README.md">Read the guide and explore the code ↗</a>
         </div>
         <div>
           <h3>Static review</h3>
-          <p>The desktop app checks each quote against the cited line in the selected file version without running the project or its tests. In the demo, CRO can confirm that the line reads “subtotal = 0”. I still have to decide whether that’s a bug.</p>
+          <p>The desktop app checks each quote against the cited line in the selected file version without running the project or its tests. In the subtotal demo, CRO can confirm that the line reads “subtotal = 0”. I still have to decide whether that’s a bug.</p>
           <p>In the advanced workflow, I can authorize a planning agent to suggest files and review criteria. I check both versions and the patch before I authorize a separate call to the reviewer. Git IDs pin the code, and SHA-256 fingerprints let me check for changes to saved materials. The combined size limit is 160 KiB.</p>
           <h3 id="isolation"><span id="isolation-title">Even test discovery can run code</span></h3>
-          <p>When I give an agent a Python task, it works on a copy of the project. The independent evaluator can import code just by looking for tests, so I run both discovery and the tests themselves in <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.3.0/docs/aislamiento-evaluador-python.md" hreflang="es">rootless Podman</a>. The container has read-only inputs, limits on output and no external network access. If isolation fails, the run stops. The agents run outside the container, and I decide whether to merge.</p>
+          <p>When I give an agent a Python task, it works on a copy of the project. The independent evaluator can import code just by looking for tests, so I run both discovery and the tests themselves in <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.4.0/docs/aislamiento-evaluador-python.md" hreflang="es">rootless Podman</a>. The container has read-only inputs, limits on output and no external network access. If isolation fails, the run stops. The agents run outside the container, and I decide whether to merge.</p>
         </div>
       </section>
       <section class="case-step split" id="story" aria-labelledby="step-1-title">
@@ -222,6 +258,16 @@
           <h2 id="sources-title">Tests and results</h2>
         </div>
         <div>
+          <h3>How I verified <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/releases/tag/v2.4.0">v2.4.0</a></h3>
+          <p>Of 1,184 distinct tests, 1,135 passed in the regular CI run. CI skipped the remaining 49. I verified the 36 GUI tests locally, and a separate job on PR #94 ran all 13 integration tests with real Podman containers.</p>
+          <p>On Ubuntu 24.04 amd64, GitHub Actions used APT to test both a clean install and an upgrade from v2.3.0. In each case it opened both demos and checked that saved previews and review logs survived reinstallation and removal.</p>
+          <p>A check with a simulated reviewer confirmed that a change in Git status invalidated the authorization. This tests when CRO can send code. Assessing the quality of the response would take a real model.</p>
+          <p class="proof">
+            <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/52253916139">Test suite on main</a>
+            <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/52252768979/job/161587673931">Podman on PR #94</a>
+            <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/52252768992">PR #94 package</a>
+            <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/52253916125">Package on main</a>
+          </p>
           <h3>Using the command line</h3>
           <p>The <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.0.0/docs/release-notes-v2.0.0.md">v2.0.0</a> release combined eleven scripts into one command-line interface (CLI). Run <code>./cro demo</code> from the repository root to try the terminal preview without Qt.</p>
           <p>You can also inspect a saved run with simulated inputs.</p>
@@ -232,9 +278,6 @@
           <p class="proof"><a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/evals/review_scope/README.md">Study and results</a> <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/d1db11e4c0c15848e4ab1c99c0d84c3b0ff672bb/evals/review_scope/docs/methodology.md">Methodology</a></p>
           <h3>Why I still run the tests in sequence</h3>
           <p>A <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/blob/v2.2.0/docs/engineering/test-suite-performance/README.md">parallel prototype</a> ran faster on my machine, but regrouping the tests hid a cleanup error. I discarded it after a three-test example showed that only the sequential runner caught the failure.</p>
-          <h3>What CI checked in v2.3.0</h3>
-          <p>On Ubuntu 24.04, CI installed the package, opened a window through the desktop launcher and ran through the app with a simulated reviewer. It also checked reinstallation and removal. Measuring the quality of the answers would take a separate test with a real model.</p>
-          <p class="proof"><a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/51417329185">Ubuntu package</a> <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/51417329217">Test suite on main</a> <a href="https://github.com/alvaro-salvador-huertas/code-review-orchestrator/actions/runs/51415604648/job/158870700531">Podman on PR #91</a></p>
         </div>
       </section>
     </main>
